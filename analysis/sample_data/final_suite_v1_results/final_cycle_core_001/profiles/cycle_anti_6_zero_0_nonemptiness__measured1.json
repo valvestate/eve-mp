@@ -1,0 +1,56 @@
+{
+  "instance": "experiments/final_v1/cycle_anti_6.rml",
+  "query_type": "nonemptiness",
+  "result": true,
+  "status": "success",
+  "error": null,
+  "git_commit_full": "f0caebc661a21518b43bb7ff8bbcdf8145b8cce7",
+  "git_dirty": false,
+  "benchmark_family": "CYCLE-ANTI",
+  "benchmark_parameters": {
+    "n": 6,
+    "property": "zero_0"
+  },
+  "total_wall_time_s": 106.0040138150016,
+  "structural": {
+    "players": 6,
+    "states": 64,
+    "edges": 4096,
+    "strong_sccs": 1,
+    "payoff_dimensions": 6
+  },
+  "phases_s": {
+    "model_construction": 39.580159704000835,
+    "punishment_value": 63.659095688999514,
+    "z_security_gz": 0.9225758299999143,
+    "checker_total": 1.8325449069998285,
+    "residual": 0.009637685001507634
+  },
+  "counters": {
+    "punishment_value_calls": 6,
+    "distinct_punishment_value_queries": 6,
+    "z_vectors_total": 1,
+    "z_vectors_tried": 1,
+    "lp_calls": 1
+  },
+  "checker": {
+    "checker_wall_time_s": 1.8325449069998285,
+    "checker_lp_time_s": 0.18617510999865772,
+    "checker_non_lp_time_s": 1.6463697970011708,
+    "lp_time_available": true,
+    "metrics_available": true,
+    "calls": 1,
+    "parse_time_s": 0.001406459999998333,
+    "scc_time_s": 0.016946995998296188,
+    "product_time_s": 0.8997735680040932,
+    "spot_translation_time_s": 0.0066327800013823435
+  },
+  "temporal": {
+    "mode": "ltl",
+    "formula_chars": 127,
+    "nbw_states": 64,
+    "product_states": 4096,
+    "gr1_num_assumptions": null,
+    "gr1_num_guarantees": null
+  }
+}

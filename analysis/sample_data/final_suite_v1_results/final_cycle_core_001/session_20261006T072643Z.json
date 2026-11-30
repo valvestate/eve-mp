@@ -1,0 +1,28 @@
+{
+  "session_id": "20261006T072643Z",
+  "timestamp": "2026-10-06T07:26:43.939826+00:00",
+  "profiling_schema_version": 1,
+  "git_commit_full": "f0caebc661a21518b43bb7ff8bbcdf8145b8cce7",
+  "git_dirty": false,
+  "timeout_s": 300.0,
+  "measured_reps": 5,
+  "warmup_reps": 0,
+  "seed": null,
+  "manifest_path": "/home/artifact-user/eve-mp/eve-py/src/sweep/manifests/final_cycle_core_v1.json",
+  "manifest_id": "final_cycle_core_v1",
+  "manifest_sha256": "81b627e3d83ca920f26d1ff1471dd4e9c55ef6c97398cf9ad6b52c030088e3ab",
+  "runner_args": [
+    "--manifest",
+    "sweep/manifests/final_cycle_core_v1.json",
+    "--out-dir",
+    "sweep/experiment_batches/final_cycle_core_001",
+    "--timeout",
+    "300",
+    "--measured-reps",
+    "5",
+    "--warmup-reps",
+    "0",
+    "--require-clean"
+  ],
+  "require_clean": true
+}

@@ -1,0 +1,42 @@
+{
+  "manifest_id": "qualification_v1",
+  "entries": [
+    {
+      "experiment_id": "qualification_cycle_anti_2_nonemptiness",
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 2,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/pilot_v1/cycle_anti_2.rml",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "qualification_robot_corridor_2_e_nash",
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 2,
+        "query": "both"
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_2.rml",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "qualification_robot_corridor_service_2_gr1_e_nash",
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 2,
+        "a": 1,
+        "g": 1
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_service_2_1_1.rml",
+      "query_type": "e_nash",
+      "temporal_mode": "gr1",
+      "expected_result": true
+    }
+  ]
+}

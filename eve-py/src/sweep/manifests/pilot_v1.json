@@ -1,0 +1,674 @@
+{
+  "manifest_id": "pilot_v1",
+  "entries": [
+    {
+      "experiment_id": "cycle_anti_2_zero_0_nonemptiness",
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 2,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/pilot_v1/cycle_anti_2.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "cycle_anti_2_zero_0_e_nash",
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 2,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/pilot_v1/cycle_anti_2.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "cycle_anti_2_zero_0_a_nash",
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 2,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/pilot_v1/cycle_anti_2.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "cycle_anti_3_zero_0_nonemptiness",
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 3,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/pilot_v1/cycle_anti_3.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "cycle_anti_3_zero_0_e_nash",
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 3,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/pilot_v1/cycle_anti_3.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "cycle_anti_3_zero_0_a_nash",
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 3,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/pilot_v1/cycle_anti_3.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "cycle_anti_4_zero_0_nonemptiness",
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 4,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/pilot_v1/cycle_anti_4.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "cycle_anti_4_zero_0_e_nash",
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 4,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/pilot_v1/cycle_anti_4.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "cycle_anti_4_zero_0_a_nash",
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 4,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/pilot_v1/cycle_anti_4.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "cycle_anti_5_zero_0_nonemptiness",
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 5,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/pilot_v1/cycle_anti_5.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "cycle_anti_5_zero_0_e_nash",
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 5,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/pilot_v1/cycle_anti_5.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "cycle_anti_5_zero_0_a_nash",
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 5,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/pilot_v1/cycle_anti_5.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "cycle_anti_6_zero_0_nonemptiness",
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 6,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/pilot_v1/cycle_anti_6.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "cycle_anti_6_zero_0_e_nash",
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 6,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/pilot_v1/cycle_anti_6.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "cycle_anti_6_zero_0_a_nash",
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 6,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/pilot_v1/cycle_anti_6.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "cycle_anti_8_zero_0_nonemptiness",
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 8,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/pilot_v1/cycle_anti_8.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "cycle_anti_8_zero_0_e_nash",
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 8,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/pilot_v1/cycle_anti_8.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "cycle_anti_8_zero_0_a_nash",
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 8,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/pilot_v1/cycle_anti_8.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "robot_corridor_2_both_nonemptiness",
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 2,
+        "query": "both"
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_2.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_2_both_e_nash",
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 2,
+        "query": "both"
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_2.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_2_both_a_nash",
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 2,
+        "query": "both"
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_2.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "robot_corridor_3_both_nonemptiness",
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 3,
+        "query": "both"
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_3.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_3_both_e_nash",
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 3,
+        "query": "both"
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_3.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_3_both_a_nash",
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 3,
+        "query": "both"
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_3.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "robot_corridor_4_both_nonemptiness",
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 4,
+        "query": "both"
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_4.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_4_both_e_nash",
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 4,
+        "query": "both"
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_4.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_4_both_a_nash",
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 4,
+        "query": "both"
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_4.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "robot_corridor_5_both_nonemptiness",
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 5,
+        "query": "both"
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_5.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_5_both_e_nash",
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 5,
+        "query": "both"
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_5.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_5_both_a_nash",
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 5,
+        "query": "both"
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_5.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "robot_corridor_6_both_nonemptiness",
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 6,
+        "query": "both"
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_6.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_6_both_e_nash",
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 6,
+        "query": "both"
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_6.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_6_both_a_nash",
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 6,
+        "query": "both"
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_6.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "robot_corridor_8_both_nonemptiness",
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 8,
+        "query": "both"
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_8.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_8_both_e_nash",
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 8,
+        "query": "both"
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_8.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_8_both_a_nash",
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 8,
+        "query": "both"
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_8.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "punish_threshold_2_0_nonemptiness",
+      "benchmark_family": "PUNISH-THRESHOLD",
+      "benchmark_parameters": {
+        "d": 2,
+        "delta": 0,
+        "query": "target"
+      },
+      "instance_path": "experiments/pilot_v1/punish_threshold_2_0.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "punish_threshold_3_0_nonemptiness",
+      "benchmark_family": "PUNISH-THRESHOLD",
+      "benchmark_parameters": {
+        "d": 3,
+        "delta": 0,
+        "query": "target"
+      },
+      "instance_path": "experiments/pilot_v1/punish_threshold_3_0.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "charge_share_2_2_nonemptiness",
+      "benchmark_family": "CHARGE-SHARE",
+      "benchmark_parameters": {
+        "n": 2,
+        "b": 2,
+        "query": "nonempty"
+      },
+      "instance_path": "experiments/pilot_v1/charge_share_2_2_nonempty.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": null
+    },
+    {
+      "experiment_id": "charge_share_2_3_nonemptiness",
+      "benchmark_family": "CHARGE-SHARE",
+      "benchmark_parameters": {
+        "n": 2,
+        "b": 3,
+        "query": "nonempty"
+      },
+      "instance_path": "experiments/pilot_v1/charge_share_2_3_nonempty.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": null
+    },
+    {
+      "experiment_id": "charge_share_2_4_nonemptiness",
+      "benchmark_family": "CHARGE-SHARE",
+      "benchmark_parameters": {
+        "n": 2,
+        "b": 4,
+        "query": "nonempty"
+      },
+      "instance_path": "experiments/pilot_v1/charge_share_2_4_nonempty.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": null
+    },
+    {
+      "experiment_id": "robot_corridor_2_service_1_1_e_nash_ltl",
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 2,
+        "a": 1,
+        "g": 1
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_service_2_1_1.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_2_service_1_1_e_nash_gr1",
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 2,
+        "a": 1,
+        "g": 1
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_service_2_1_1.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "e_nash",
+      "temporal_mode": "gr1",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_3_service_1_1_e_nash_ltl",
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 3,
+        "a": 1,
+        "g": 1
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_service_3_1_1.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_3_service_1_1_e_nash_gr1",
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 3,
+        "a": 1,
+        "g": 1
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_service_3_1_1.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "e_nash",
+      "temporal_mode": "gr1",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_4_service_1_1_e_nash_ltl",
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 4,
+        "a": 1,
+        "g": 1
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_service_4_1_1.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_4_service_1_1_e_nash_gr1",
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 4,
+        "a": 1,
+        "g": 1
+      },
+      "instance_path": "experiments/pilot_v1/robot_corridor_service_4_1_1.rml",
+      "fixture_status": "present",
+      "generation_reference": null,
+      "query_type": "e_nash",
+      "temporal_mode": "gr1",
+      "expected_result": true
+    }
+  ]
+}

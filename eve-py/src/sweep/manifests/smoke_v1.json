@@ -1,0 +1,41 @@
+{
+  "manifest_id": "smoke_v1",
+  "entries": [
+    {
+      "experiment_id": "cycle_anti_2_nonemptiness",
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 2
+      },
+      "instance_path": "experiments/generated/cycle_anti_2.rml",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_2_e_nash_both",
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 2,
+        "query": "both"
+      },
+      "instance_path": "experiments/generated/robot_corridor_2.rml",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_2_service_1_1_e_nash",
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 2,
+        "a": 1,
+        "g": 1
+      },
+      "instance_path": "experiments/generated/robot_corridor_service_2_1_1.rml",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    }
+  ]
+}

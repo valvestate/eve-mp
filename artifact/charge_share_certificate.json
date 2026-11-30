@@ -1,0 +1,210 @@
+{
+  "kind": "analytical certificate; not a solver witness",
+  "reward_units": "original rewards (the SRML encoding adds 1)",
+  "cases": [
+    {
+      "capacity": 2,
+      "fixture": "eve-py/src/experiments/final_v1/charge_share_2_2_nonempty.rml",
+      "checked_transitions": 36,
+      "period_length": 3,
+      "payoff_upper_bound_each": "4/3",
+      "schedule_payoff_each": "4/3",
+      "encoded_payoff_each": "7/3",
+      "period": [
+        {
+          "energy_before": [
+            1,
+            2
+          ],
+          "energy_after": [
+            0,
+            1
+          ],
+          "true_rewards": [
+            2,
+            2
+          ]
+        },
+        {
+          "energy_before": [
+            0,
+            1
+          ],
+          "energy_after": [
+            2,
+            0
+          ],
+          "true_rewards": [
+            0,
+            2
+          ]
+        },
+        {
+          "energy_before": [
+            2,
+            0
+          ],
+          "energy_after": [
+            1,
+            2
+          ],
+          "true_rewards": [
+            2,
+            0
+          ]
+        }
+      ],
+      "nonemptiness_analytical_answer": true
+    },
+    {
+      "capacity": 3,
+      "fixture": "eve-py/src/experiments/final_v1/charge_share_2_3_nonempty.rml",
+      "checked_transitions": 64,
+      "period_length": 4,
+      "payoff_upper_bound_each": "3/2",
+      "schedule_payoff_each": "3/2",
+      "encoded_payoff_each": "5/2",
+      "period": [
+        {
+          "energy_before": [
+            2,
+            3
+          ],
+          "energy_after": [
+            1,
+            2
+          ],
+          "true_rewards": [
+            2,
+            2
+          ]
+        },
+        {
+          "energy_before": [
+            1,
+            2
+          ],
+          "energy_after": [
+            0,
+            1
+          ],
+          "true_rewards": [
+            2,
+            2
+          ]
+        },
+        {
+          "energy_before": [
+            0,
+            1
+          ],
+          "energy_after": [
+            3,
+            0
+          ],
+          "true_rewards": [
+            0,
+            2
+          ]
+        },
+        {
+          "energy_before": [
+            3,
+            0
+          ],
+          "energy_after": [
+            2,
+            3
+          ],
+          "true_rewards": [
+            2,
+            0
+          ]
+        }
+      ],
+      "nonemptiness_analytical_answer": true
+    },
+    {
+      "capacity": 4,
+      "fixture": "eve-py/src/experiments/final_v1/charge_share_2_4_nonempty.rml",
+      "checked_transitions": 100,
+      "period_length": 5,
+      "payoff_upper_bound_each": "8/5",
+      "schedule_payoff_each": "8/5",
+      "encoded_payoff_each": "13/5",
+      "period": [
+        {
+          "energy_before": [
+            3,
+            4
+          ],
+          "energy_after": [
+            2,
+            3
+          ],
+          "true_rewards": [
+            2,
+            2
+          ]
+        },
+        {
+          "energy_before": [
+            2,
+            3
+          ],
+          "energy_after": [
+            1,
+            2
+          ],
+          "true_rewards": [
+            2,
+            2
+          ]
+        },
+        {
+          "energy_before": [
+            1,
+            2
+          ],
+          "energy_after": [
+            0,
+            1
+          ],
+          "true_rewards": [
+            2,
+            2
+          ]
+        },
+        {
+          "energy_before": [
+            0,
+            1
+          ],
+          "energy_after": [
+            4,
+            0
+          ],
+          "true_rewards": [
+            0,
+            2
+          ]
+        },
+        {
+          "energy_before": [
+            4,
+            0
+          ],
+          "energy_after": [
+            3,
+            4
+          ],
+          "true_rewards": [
+            2,
+            0
+          ]
+        }
+      ],
+      "nonemptiness_analytical_answer": true
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "session_id": "20261006T081708Z",
+  "timestamp": "2026-10-06T08:17:08.173615+00:00",
+  "profiling_schema_version": 1,
+  "git_commit_full": "f0caebc661a21518b43bb7ff8bbcdf8145b8cce7",
+  "git_dirty": false,
+  "timeout_s": 300.0,
+  "measured_reps": 1,
+  "warmup_reps": 0,
+  "seed": null,
+  "manifest_path": "/home/artifact-user/eve-mp/eve-py/src/sweep/manifests/final_cycle_boundary_v1.json",
+  "manifest_id": "final_cycle_boundary_v1",
+  "manifest_sha256": "d4cd842fff061eb8296058cbc2b0fd9ed2fbb0d5e3324ef2ea7775c4c63fc528",
+  "runner_args": [
+    "--manifest",
+    "sweep/manifests/final_cycle_boundary_v1.json",
+    "--out-dir",
+    "sweep/experiment_batches/final_cycle_boundary_001",
+    "--timeout",
+    "300",
+    "--measured-reps",
+    "1",
+    "--warmup-reps",
+    "0",
+    "--require-clean"
+  ],
+  "require_clean": true
+}

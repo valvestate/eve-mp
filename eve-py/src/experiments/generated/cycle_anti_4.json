@@ -1,0 +1,25 @@
+{
+  "family": "CYCLE-ANTI",
+  "parameters": {
+    "n": 4
+  },
+  "expected_player_count": 4,
+  "expected_state_count": 16,
+  "expected_transition_count": 256,
+  "properties": {
+    "zero_0": {
+      "formula": "G F zero_0",
+      "nonempty": true,
+      "e_nash": true,
+      "a_nash": false,
+      "a_nash_vacuous": false
+    },
+    "perfect": {
+      "formula": "G F perfect",
+      "nonempty": true,
+      "e_nash": true,
+      "a_nash": true,
+      "a_nash_vacuous": false
+    }
+  }
+}

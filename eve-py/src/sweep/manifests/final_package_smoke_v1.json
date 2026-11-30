@@ -1,0 +1,58 @@
+{
+  "manifest_id": "final_package_smoke_v1",
+  "entries": [
+    {
+      "experiment_id": "smoke__robot_corridor_12_both_e_nash",
+      "series": [
+        "SMOKE",
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 12,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_12.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "smoke__punish_threshold_2_n1_target_e_nash",
+      "series": [
+        "SMOKE",
+        "B1"
+      ],
+      "benchmark_family": "PUNISH-THRESHOLD",
+      "benchmark_parameters": {
+        "d": 2,
+        "delta": -1,
+        "query": "target"
+      },
+      "instance_path": "experiments/final_v1/punish_threshold_2_n1.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "smoke__robot_corridor_8_service_2_2_e_nash_gr1",
+      "series": [
+        "SMOKE",
+        "C2"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 8,
+        "a": 2,
+        "g": 2
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_service_8_2_2.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "gr1",
+      "expected_result": true
+    }
+  ]
+}

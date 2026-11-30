@@ -1,0 +1,7 @@
+OS: Ubuntu 24.04.3 LTS
+Kernel: 6.6.87.2-microsoft-standard-WSL2
+CPU: Intel(R) Core(TM) i7-8565U CPU @ 1.80GHz
+RAM: 5.7Gi total
+Python: Python 3.12.14
+Conda env: eve-mp
+Other workload running: No substantial other workload; only this terminal and light background apps (browser) were running.

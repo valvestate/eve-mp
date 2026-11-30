@@ -1,0 +1,22 @@
+{
+  "manifest_id": "final_temporal_ltl_service_8_8_rerun_v1",
+  "entries": [
+    {
+      "experiment_id": "robot_corridor_8_service_8_8_e_nash_ltl",
+      "series": [
+        "C2"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 8,
+        "a": 8,
+        "g": 8
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_service_8_8_8.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    }
+  ]
+}

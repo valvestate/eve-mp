@@ -1,0 +1,16 @@
+name: eve-mp
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - spot          # includes buddy Python bindings
+  - python-igraph
+  - numpy
+  - scipy
+  - pip
+  - pip:
+      # Exact rational SMT solver backing core/exact_feasibility.py's
+      # finite-memory ComponentCheck (QF_LRA + strong-connectivity
+      # encoding) -- scipy/HiGHS remains a fast float64 candidate-support
+      # hint only, never authoritative; see that module's docstring.
+      - z3-solver

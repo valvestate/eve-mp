@@ -1,0 +1,56 @@
+{
+  "family": "ROBOT-CORRIDOR",
+  "parameters": {
+    "m": 4
+  },
+  "expected_player_count": 2,
+  "expected_state_count": 20,
+  "expected_transition_count": 32,
+  "expected_punishment_value": "1/2",
+  "queries": {
+    "nonempty": {
+      "expected": true
+    },
+    "both": {
+      "formula": "(G F progress_1) and (G F progress_2)",
+      "e_nash": true,
+      "a_nash": false
+    },
+    "either": {
+      "formula": "G F (progress_1 or progress_2)",
+      "e_nash": true,
+      "a_nash": true
+    },
+    "cleared": {
+      "formula": "(G (at_0 -> F cleared_0)) and (G (at_1 -> F cleared_1)) and (G (at_2 -> F cleared_2)) and (G (at_3 -> F cleared_3))",
+      "a_nash": true
+    }
+  },
+  "memoryless_payoff_examples": [
+    {
+      "r": 0,
+      "u1": "1/2",
+      "u2": "1"
+    },
+    {
+      "r": 1,
+      "u1": "5/8",
+      "u2": "7/8"
+    },
+    {
+      "r": 2,
+      "u1": "3/4",
+      "u2": "3/4"
+    },
+    {
+      "r": 3,
+      "u1": "7/8",
+      "u2": "5/8"
+    },
+    {
+      "r": 4,
+      "u1": "1",
+      "u2": "1/2"
+    }
+  ]
+}

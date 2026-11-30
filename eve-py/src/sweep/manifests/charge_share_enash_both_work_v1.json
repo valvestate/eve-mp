@@ -1,0 +1,40 @@
+{
+  "manifest_id": "charge_share_enash_both_work_v1",
+  "description": "Supplementary E-Nash checks of recurring work by both robots. Expected YES follows from the staggered equilibrium checked by artifact/validate_charge_share.py. These are separate from the frozen final suite.",
+  "entries": [
+    {
+      "experiment_id": "charge_share_2_2_e_nash_both_work_ltl",
+      "series": [
+        "supplementary_charging"
+      ],
+      "benchmark_family": "CHARGE-SHARE",
+      "benchmark_parameters": {
+        "n": 2,
+        "b": 2,
+        "query": "both_work"
+      },
+      "instance_path": "experiments/charge_share_enash_v1/charge_share_2_2_both_work.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "charge_share_2_3_e_nash_both_work_ltl",
+      "series": [
+        "supplementary_charging"
+      ],
+      "benchmark_family": "CHARGE-SHARE",
+      "benchmark_parameters": {
+        "n": 2,
+        "b": 3,
+        "query": "both_work"
+      },
+      "instance_path": "experiments/charge_share_enash_v1/charge_share_2_3_both_work.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    }
+  ]
+}

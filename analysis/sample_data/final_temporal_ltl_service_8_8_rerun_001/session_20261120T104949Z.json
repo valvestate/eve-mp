@@ -1,0 +1,28 @@
+{
+  "session_id": "20261120T104949Z",
+  "timestamp": "2026-11-20T10:49:49.856837+00:00",
+  "profiling_schema_version": 1,
+  "git_commit_full": "d265490e59d5158c72e344bf87722f5879fdf5ea",
+  "git_dirty": false,
+  "timeout_s": 300.0,
+  "measured_reps": 5,
+  "warmup_reps": 0,
+  "seed": null,
+  "manifest_path": "/home/artifact-user/eve-mp/eve-py/src/sweep/manifests/final_temporal_ltl_service_8_8_rerun_v1.json",
+  "manifest_id": "final_temporal_ltl_service_8_8_rerun_v1",
+  "manifest_sha256": "fce1356291d634a1ad36e6a636d6866b85d480d68e1eb67f2fa1dce4a256f403",
+  "runner_args": [
+    "--manifest",
+    "sweep/manifests/final_temporal_ltl_service_8_8_rerun_v1.json",
+    "--out-dir",
+    "sweep/experiment_batches/final_temporal_ltl_service_8_8_rerun_001",
+    "--timeout",
+    "300",
+    "--measured-reps",
+    "5",
+    "--warmup-reps",
+    "0",
+    "--require-clean"
+  ],
+  "require_clean": true
+}

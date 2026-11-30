@@ -1,0 +1,28 @@
+{
+  "session_id": "20261128T151456Z",
+  "timestamp": "2026-11-28T15:14:56.056140+00:00",
+  "profiling_schema_version": 1,
+  "git_commit_full": "ea154f645c73f0033fa759ed5a32360769b498ca",
+  "git_dirty": false,
+  "timeout_s": 300.0,
+  "measured_reps": 1,
+  "warmup_reps": 0,
+  "seed": null,
+  "manifest_path": "/home/artifact-user/eve-mp-experiments/charge_share_enash_20261128/checkout/eve-py/src/sweep/manifests/charge_share_enash_both_work_smoke_v1.json",
+  "manifest_id": "charge_share_enash_both_work_smoke_v1",
+  "manifest_sha256": "52c330dc9272fc01b84eda36be522b9fb528d3509d61379841ee913fddecc1e9",
+  "runner_args": [
+    "--manifest",
+    "sweep/manifests/charge_share_enash_both_work_smoke_v1.json",
+    "--out-dir",
+    "sweep/experiment_batches/charge_share_enash_smoke_001",
+    "--timeout",
+    "300",
+    "--measured-reps",
+    "1",
+    "--warmup-reps",
+    "0",
+    "--require-clean"
+  ],
+  "require_clean": true
+}

@@ -1,0 +1,56 @@
+{
+  "manifest_id": "final_charge_share_v1",
+  "entries": [
+    {
+      "experiment_id": "charge_share_2_2_nonemptiness",
+      "series": [
+        "B2"
+      ],
+      "benchmark_family": "CHARGE-SHARE",
+      "benchmark_parameters": {
+        "n": 2,
+        "b": 2,
+        "query": "nonempty"
+      },
+      "instance_path": "experiments/final_v1/charge_share_2_2_nonempty.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": null
+    },
+    {
+      "experiment_id": "charge_share_2_3_nonemptiness",
+      "series": [
+        "B2"
+      ],
+      "benchmark_family": "CHARGE-SHARE",
+      "benchmark_parameters": {
+        "n": 2,
+        "b": 3,
+        "query": "nonempty"
+      },
+      "instance_path": "experiments/final_v1/charge_share_2_3_nonempty.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": null
+    },
+    {
+      "experiment_id": "charge_share_2_4_nonemptiness",
+      "series": [
+        "B2"
+      ],
+      "benchmark_family": "CHARGE-SHARE",
+      "benchmark_parameters": {
+        "n": 2,
+        "b": 4,
+        "query": "nonempty"
+      },
+      "instance_path": "experiments/final_v1/charge_share_2_4_nonempty.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": null
+    }
+  ]
+}

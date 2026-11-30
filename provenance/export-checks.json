@@ -1,0 +1,15 @@
+{
+  "cleaned_python_files": 124,
+  "python_semantics_checked": 298,
+  "redacted_record_files": 377,
+  "excluded_paths": [],
+  "excluded_categories": [
+    "private review notes and prompts",
+    "private development launch scripts",
+    "exploratory benchmark scripts",
+    "Git history and patch metadata",
+    "third-party research PDFs",
+    "unfinished manuscript and author notes",
+    "bytecode, caches and build logs"
+  ]
+}

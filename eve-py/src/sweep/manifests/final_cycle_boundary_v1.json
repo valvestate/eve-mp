@@ -1,0 +1,101 @@
+{
+  "manifest_id": "final_cycle_boundary_v1",
+  "entries": [
+    {
+      "experiment_id": "cycle_anti_7_zero_0_nonemptiness",
+      "series": [
+        "A2"
+      ],
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 7,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/final_v1/cycle_anti_7.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "cycle_anti_7_zero_0_e_nash",
+      "series": [
+        "A2"
+      ],
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 7,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/final_v1/cycle_anti_7.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "cycle_anti_7_zero_0_a_nash",
+      "series": [
+        "A2"
+      ],
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 7,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/final_v1/cycle_anti_7.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "cycle_anti_8_zero_0_nonemptiness",
+      "series": [
+        "A2"
+      ],
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 8,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/final_v1/cycle_anti_8.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "cycle_anti_8_zero_0_e_nash",
+      "series": [
+        "A2"
+      ],
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 8,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/final_v1/cycle_anti_8.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "cycle_anti_8_zero_0_a_nash",
+      "series": [
+        "A2"
+      ],
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 8,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/final_v1/cycle_anti_8.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    }
+  ]
+}

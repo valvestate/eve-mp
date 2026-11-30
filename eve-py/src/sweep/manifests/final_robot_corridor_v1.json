@@ -1,0 +1,389 @@
+{
+  "manifest_id": "final_robot_corridor_v1",
+  "entries": [
+    {
+      "experiment_id": "robot_corridor_2_both_nonemptiness",
+      "series": [
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 2,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_2.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_2_both_e_nash",
+      "series": [
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 2,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_2.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_2_both_a_nash",
+      "series": [
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 2,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_2.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "robot_corridor_4_both_nonemptiness",
+      "series": [
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 4,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_4.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_4_both_e_nash",
+      "series": [
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 4,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_4.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_4_both_a_nash",
+      "series": [
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 4,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_4.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "robot_corridor_6_both_nonemptiness",
+      "series": [
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 6,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_6.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_6_both_e_nash",
+      "series": [
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 6,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_6.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_6_both_a_nash",
+      "series": [
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 6,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_6.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "robot_corridor_8_both_nonemptiness",
+      "series": [
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 8,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_8.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_8_both_e_nash",
+      "series": [
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 8,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_8.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_8_both_a_nash",
+      "series": [
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 8,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_8.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "robot_corridor_12_both_nonemptiness",
+      "series": [
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 12,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_12.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_12_both_e_nash",
+      "series": [
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 12,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_12.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_12_both_a_nash",
+      "series": [
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 12,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_12.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "robot_corridor_16_both_nonemptiness",
+      "series": [
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 16,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_16.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_16_both_e_nash",
+      "series": [
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 16,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_16.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_16_both_a_nash",
+      "series": [
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 16,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_16.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "robot_corridor_20_both_nonemptiness",
+      "series": [
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 20,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_20.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_20_both_e_nash",
+      "series": [
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 20,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_20.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_20_both_a_nash",
+      "series": [
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 20,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_20.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "robot_corridor_24_both_nonemptiness",
+      "series": [
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 24,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_24.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_24_both_e_nash",
+      "series": [
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 24,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_24.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_24_both_a_nash",
+      "series": [
+        "A3"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 24,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_24.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    }
+  ]
+}

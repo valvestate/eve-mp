@@ -1,0 +1,43 @@
+{
+  "manifest_id": "smoke_v2",
+  "entries": [
+    {
+      "experiment_id": "punish_threshold_2_0_nonemptiness",
+      "benchmark_family": "PUNISH-THRESHOLD",
+      "benchmark_parameters": {
+        "d": 2,
+        "delta": 0,
+        "query": "target"
+      },
+      "instance_path": "experiments/generated/punish_threshold_2_0_target.rml",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_2_service_1_1_e_nash_gr1",
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 2,
+        "a": 1,
+        "g": 1
+      },
+      "instance_path": "experiments/generated/robot_corridor_service_2_1_1.rml",
+      "query_type": "e_nash",
+      "temporal_mode": "gr1",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "charge_share_2_2_nonemptiness",
+      "benchmark_family": "CHARGE-SHARE",
+      "benchmark_parameters": {
+        "n": 2,
+        "b": 2
+      },
+      "instance_path": "experiments/generated/charge_share_2_2_nonempty.rml",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": null
+    }
+  ]
+}

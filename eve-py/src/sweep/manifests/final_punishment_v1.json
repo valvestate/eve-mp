@@ -1,0 +1,73 @@
+{
+  "manifest_id": "final_punishment_v1",
+  "entries": [
+    {
+      "experiment_id": "punish_threshold_2_n1_target_e_nash",
+      "series": [
+        "B1"
+      ],
+      "benchmark_family": "PUNISH-THRESHOLD",
+      "benchmark_parameters": {
+        "d": 2,
+        "delta": -1,
+        "query": "target"
+      },
+      "instance_path": "experiments/final_v1/punish_threshold_2_n1.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false
+    },
+    {
+      "experiment_id": "punish_threshold_2_0_target_e_nash",
+      "series": [
+        "B1"
+      ],
+      "benchmark_family": "PUNISH-THRESHOLD",
+      "benchmark_parameters": {
+        "d": 2,
+        "delta": 0,
+        "query": "target"
+      },
+      "instance_path": "experiments/final_v1/punish_threshold_2_0.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "punish_threshold_2_p1_target_e_nash",
+      "series": [
+        "B1"
+      ],
+      "benchmark_family": "PUNISH-THRESHOLD",
+      "benchmark_parameters": {
+        "d": 2,
+        "delta": 1,
+        "query": "target"
+      },
+      "instance_path": "experiments/final_v1/punish_threshold_2_p1.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "punish_threshold_3_0_target_e_nash",
+      "series": [
+        "B1"
+      ],
+      "benchmark_family": "PUNISH-THRESHOLD",
+      "benchmark_parameters": {
+        "d": 3,
+        "delta": 0,
+        "query": "target"
+      },
+      "instance_path": "experiments/final_v1/punish_threshold_3_0.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    }
+  ]
+}

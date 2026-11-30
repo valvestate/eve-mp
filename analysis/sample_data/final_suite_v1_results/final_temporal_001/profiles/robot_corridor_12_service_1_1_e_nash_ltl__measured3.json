@@ -1,0 +1,57 @@
+{
+  "instance": "experiments/final_v1/robot_corridor_service_12_1_1.rml",
+  "query_type": "e_nash",
+  "result": true,
+  "status": "success",
+  "error": null,
+  "git_commit_full": "f0caebc661a21518b43bb7ff8bbcdf8145b8cce7",
+  "git_dirty": false,
+  "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+  "benchmark_parameters": {
+    "m": 12,
+    "a": 1,
+    "g": 1
+  },
+  "total_wall_time_s": 21.434259358999952,
+  "structural": {
+    "players": 2,
+    "states": 60,
+    "edges": 240,
+    "strong_sccs": 1,
+    "payoff_dimensions": 2
+  },
+  "phases_s": {
+    "model_construction": 20.305429484999877,
+    "punishment_value": 0.4396943840001768,
+    "z_security_gz": 0.002345431000321696,
+    "checker_total": 0.686153082000601,
+    "residual": 0.0006369769989760243
+  },
+  "counters": {
+    "punishment_value_calls": 2,
+    "distinct_punishment_value_queries": 2,
+    "z_vectors_total": 1,
+    "z_vectors_tried": 1,
+    "lp_calls": 35
+  },
+  "checker": {
+    "checker_wall_time_s": 0.686153082000601,
+    "checker_lp_time_s": 0.08179974800168566,
+    "checker_non_lp_time_s": 0.6043533339989153,
+    "lp_time_available": true,
+    "metrics_available": true,
+    "calls": 1,
+    "parse_time_s": 0.00032961400029307697,
+    "scc_time_s": 0.0024003139997148537,
+    "product_time_s": 0.01064568100082397,
+    "spot_translation_time_s": 0.0013462439992508735
+  },
+  "temporal": {
+    "mode": "ltl",
+    "formula_chars": 100,
+    "nbw_states": 7,
+    "product_states": 420,
+    "gr1_num_assumptions": null,
+    "gr1_num_guarantees": null
+  }
+}

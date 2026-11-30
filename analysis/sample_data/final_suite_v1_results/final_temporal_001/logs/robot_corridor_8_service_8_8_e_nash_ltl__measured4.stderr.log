@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/artifact-user/eve-mp/eve-py/ltl_lim_avg_checker/core/ltllim_parser.py", line 1808, in complete_pipeline_with_product
+    nbw_results = self.complete_pipeline_with_nbw(formula_psi, metrics=metrics)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/artifact-user/eve-mp/eve-py/ltl_lim_avg_checker/core/ltllim_parser.py", line 951, in complete_pipeline_with_nbw
+    self.wsl_converter.print_automaton_details(result, xi)
+  File "/home/artifact-user/eve-mp/eve-py/ltl_lim_avg_checker/core/ltllim_parser.py", line 864, in print_automaton_details
+    with open(filename, 'w', encoding='utf-8') as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 36] File name too long: 'automaton_((((((((G(F(at_0))_∧_G(F(at_1)))_∧_G(F(at_2)))_∧_G(F(at_3)))_∧_G(F(at_4)))_∧_G(F(at_5)))_∧_G(F(at_6)))_∧_G(F(at_7)))_→_(((((((G(F(cleared_0))_∧_G(F(cleared_1)))_∧_G(F(cleared_2)))_∧_G(F(cleared_3)))_∧_G(F(cleared_4)))_∧_G(F(cleared_5)))_∧_G(F(cleared_6)))_∧_G(F(cleared_7)))).hoa'
+

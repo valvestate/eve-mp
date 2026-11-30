@@ -1,0 +1,160 @@
+-- CYCLE-ANTI(5): 5 players 0..4 arranged in a directed ring,
+-- successor(i) = (i+1) mod 5. Every round each player i freely and
+-- simultaneously picks choice_i in {true,false}. Player i's reward for
+-- that round is 2 if choice_i differs from choice_(i+1 mod 5), else 0
+-- (see docs/mean_payoff_srml_tutorial.md and the CYCLE-ANTI validation
+-- report for the full derivation).
+--
+-- SRML TIMING NOTE: guard formulas may reference the CURRENT joint state
+-- together with the players' just-chosen (this-round) values -- SRML/EVE
+-- resolves an update round by first letting every module pick its own
+-- NEXT value from a guard evaluated against the CURRENT state (so no
+-- module can see a sibling's simultaneous choice before committing its
+-- own -- simultaneity is preserved), then merging all modules' choices
+-- into the next state. This repo's environment-update evaluator
+-- (srml2lts.Arena2LTS) resolves an update BRANCH using that full
+-- (direction + current-state) view (confirmed against existing examples,
+-- e.g. experiments/gifford_enash2.rml's environment guards on v1/v2), but
+-- evaluates a *matched* branch's right-hand side of := only against the
+-- bare current state, not the players' this-round direction -- i.e. an
+-- environment RHS formula that itself references a player-controlled
+-- variable (as opposed to just being gated behind a guard that does) is
+-- evaluated incorrectly (see cycle_anti validation report, "solver/tool
+-- bug found" section, for the reproduction). Every existing .rml file in
+-- this repo avoids the affected path by only ever assigning plain
+-- true/false constants on environment update right-hand sides and putting
+-- all the case analysis in the guard; this file follows that same
+-- (already-supported, already-exercised) idiom: instead of one update
+-- branch computing diff_i/same_i/zero_0/perfect via a formula, there is
+-- one branch per full joint choice-vector (2^5 branches), each a
+-- conjunction of literals over choice_0..choice_4 guarding a
+-- constant assignment to diff_i/same_i/zero_0/perfect for exactly that
+-- combination. This is mechanical enumeration, not a different game.
+--
+-- Because diff_i/same_i/zero_0/perfect are derived from the CURRENT
+-- (pre-transition) choice_0..choice_4 at the moment the environment's
+-- branch is chosen -- the same instant players are simultaneously
+-- committing their NEXT choice -- their value in the state produced by a
+-- transition reflects the choices that were current going INTO that
+-- transition, i.e. the round that just ended, not the round the
+-- transition is about to start. This is the one-round delay flagged as
+-- acceptable in the task brief (a phase shift of the 0,2,0,2,... sequence,
+-- not a change to it). At the init state (round 0) there is no preceding
+-- round to report, so diff_i/same_i/zero_0/perfect start at a fixed
+-- placeholder (diff_i=false, same_i=true, zero_0=false, perfect=false).
+
+-- Specification embedded in this file: phi_perfect = GF perfect
+
+
+module p0 controls choice_0
+  init
+  :: true ~> choice_0' := true;
+  :: true ~> choice_0' := false;
+  update
+  :: true ~> choice_0' := true;
+  :: true ~> choice_0' := false;
+  goal
+  :: true;
+
+module p1 controls choice_1
+  init
+  :: true ~> choice_1' := true;
+  :: true ~> choice_1' := false;
+  update
+  :: true ~> choice_1' := true;
+  :: true ~> choice_1' := false;
+  goal
+  :: true;
+
+module p2 controls choice_2
+  init
+  :: true ~> choice_2' := true;
+  :: true ~> choice_2' := false;
+  update
+  :: true ~> choice_2' := true;
+  :: true ~> choice_2' := false;
+  goal
+  :: true;
+
+module p3 controls choice_3
+  init
+  :: true ~> choice_3' := true;
+  :: true ~> choice_3' := false;
+  update
+  :: true ~> choice_3' := true;
+  :: true ~> choice_3' := false;
+  goal
+  :: true;
+
+module p4 controls choice_4
+  init
+  :: true ~> choice_4' := true;
+  :: true ~> choice_4' := false;
+  update
+  :: true ~> choice_4' := true;
+  :: true ~> choice_4' := false;
+  goal
+  :: true;
+
+module environment controls diff_0,same_0,diff_1,same_1,diff_2,same_2,diff_3,same_3,diff_4,same_4,zero_0,perfect
+  init
+  :: true ~> diff_0' := false,
+             same_0' := true,
+             diff_1' := false,
+             same_1' := true,
+             diff_2' := false,
+             same_2' := true,
+             diff_3' := false,
+             same_3' := true,
+             diff_4' := false,
+             same_4' := true,
+             zero_0' := false,
+             perfect' := false;
+  update
+  :: choice_0 and choice_1 and choice_2 and choice_3 and choice_4 ~> diff_0' := false, same_0' := true, diff_1' := false, same_1' := true, diff_2' := false, same_2' := true, diff_3' := false, same_3' := true, diff_4' := false, same_4' := true, zero_0' := false, perfect' := false;
+  :: choice_0 and choice_1 and choice_2 and choice_3 and !choice_4 ~> diff_0' := false, same_0' := true, diff_1' := false, same_1' := true, diff_2' := false, same_2' := true, diff_3' := true, same_3' := false, diff_4' := true, same_4' := false, zero_0' := false, perfect' := false;
+  :: choice_0 and choice_1 and choice_2 and !choice_3 and choice_4 ~> diff_0' := false, same_0' := true, diff_1' := false, same_1' := true, diff_2' := true, same_2' := false, diff_3' := true, same_3' := false, diff_4' := false, same_4' := true, zero_0' := false, perfect' := false;
+  :: choice_0 and choice_1 and choice_2 and !choice_3 and !choice_4 ~> diff_0' := false, same_0' := true, diff_1' := false, same_1' := true, diff_2' := true, same_2' := false, diff_3' := false, same_3' := true, diff_4' := true, same_4' := false, zero_0' := false, perfect' := false;
+  :: choice_0 and choice_1 and !choice_2 and choice_3 and choice_4 ~> diff_0' := false, same_0' := true, diff_1' := true, same_1' := false, diff_2' := true, same_2' := false, diff_3' := false, same_3' := true, diff_4' := false, same_4' := true, zero_0' := false, perfect' := false;
+  :: choice_0 and choice_1 and !choice_2 and choice_3 and !choice_4 ~> diff_0' := false, same_0' := true, diff_1' := true, same_1' := false, diff_2' := true, same_2' := false, diff_3' := true, same_3' := false, diff_4' := true, same_4' := false, zero_0' := false, perfect' := false;
+  :: choice_0 and choice_1 and !choice_2 and !choice_3 and choice_4 ~> diff_0' := false, same_0' := true, diff_1' := true, same_1' := false, diff_2' := false, same_2' := true, diff_3' := true, same_3' := false, diff_4' := false, same_4' := true, zero_0' := false, perfect' := false;
+  :: choice_0 and choice_1 and !choice_2 and !choice_3 and !choice_4 ~> diff_0' := false, same_0' := true, diff_1' := true, same_1' := false, diff_2' := false, same_2' := true, diff_3' := false, same_3' := true, diff_4' := true, same_4' := false, zero_0' := false, perfect' := false;
+  :: choice_0 and !choice_1 and choice_2 and choice_3 and choice_4 ~> diff_0' := true, same_0' := false, diff_1' := true, same_1' := false, diff_2' := false, same_2' := true, diff_3' := false, same_3' := true, diff_4' := false, same_4' := true, zero_0' := false, perfect' := false;
+  :: choice_0 and !choice_1 and choice_2 and choice_3 and !choice_4 ~> diff_0' := true, same_0' := false, diff_1' := true, same_1' := false, diff_2' := false, same_2' := true, diff_3' := true, same_3' := false, diff_4' := true, same_4' := false, zero_0' := false, perfect' := false;
+  :: choice_0 and !choice_1 and choice_2 and !choice_3 and choice_4 ~> diff_0' := true, same_0' := false, diff_1' := true, same_1' := false, diff_2' := true, same_2' := false, diff_3' := true, same_3' := false, diff_4' := false, same_4' := true, zero_0' := false, perfect' := false;
+  :: choice_0 and !choice_1 and choice_2 and !choice_3 and !choice_4 ~> diff_0' := true, same_0' := false, diff_1' := true, same_1' := false, diff_2' := true, same_2' := false, diff_3' := false, same_3' := true, diff_4' := true, same_4' := false, zero_0' := false, perfect' := false;
+  :: choice_0 and !choice_1 and !choice_2 and choice_3 and choice_4 ~> diff_0' := true, same_0' := false, diff_1' := false, same_1' := true, diff_2' := true, same_2' := false, diff_3' := false, same_3' := true, diff_4' := false, same_4' := true, zero_0' := false, perfect' := false;
+  :: choice_0 and !choice_1 and !choice_2 and choice_3 and !choice_4 ~> diff_0' := true, same_0' := false, diff_1' := false, same_1' := true, diff_2' := true, same_2' := false, diff_3' := true, same_3' := false, diff_4' := true, same_4' := false, zero_0' := false, perfect' := false;
+  :: choice_0 and !choice_1 and !choice_2 and !choice_3 and choice_4 ~> diff_0' := true, same_0' := false, diff_1' := false, same_1' := true, diff_2' := false, same_2' := true, diff_3' := true, same_3' := false, diff_4' := false, same_4' := true, zero_0' := false, perfect' := false;
+  :: choice_0 and !choice_1 and !choice_2 and !choice_3 and !choice_4 ~> diff_0' := true, same_0' := false, diff_1' := false, same_1' := true, diff_2' := false, same_2' := true, diff_3' := false, same_3' := true, diff_4' := true, same_4' := false, zero_0' := false, perfect' := false;
+  :: !choice_0 and choice_1 and choice_2 and choice_3 and choice_4 ~> diff_0' := true, same_0' := false, diff_1' := false, same_1' := true, diff_2' := false, same_2' := true, diff_3' := false, same_3' := true, diff_4' := true, same_4' := false, zero_0' := true, perfect' := false;
+  :: !choice_0 and choice_1 and choice_2 and choice_3 and !choice_4 ~> diff_0' := true, same_0' := false, diff_1' := false, same_1' := true, diff_2' := false, same_2' := true, diff_3' := true, same_3' := false, diff_4' := false, same_4' := true, zero_0' := true, perfect' := false;
+  :: !choice_0 and choice_1 and choice_2 and !choice_3 and choice_4 ~> diff_0' := true, same_0' := false, diff_1' := false, same_1' := true, diff_2' := true, same_2' := false, diff_3' := true, same_3' := false, diff_4' := true, same_4' := false, zero_0' := true, perfect' := false;
+  :: !choice_0 and choice_1 and choice_2 and !choice_3 and !choice_4 ~> diff_0' := true, same_0' := false, diff_1' := false, same_1' := true, diff_2' := true, same_2' := false, diff_3' := false, same_3' := true, diff_4' := false, same_4' := true, zero_0' := true, perfect' := false;
+  :: !choice_0 and choice_1 and !choice_2 and choice_3 and choice_4 ~> diff_0' := true, same_0' := false, diff_1' := true, same_1' := false, diff_2' := true, same_2' := false, diff_3' := false, same_3' := true, diff_4' := true, same_4' := false, zero_0' := true, perfect' := false;
+  :: !choice_0 and choice_1 and !choice_2 and choice_3 and !choice_4 ~> diff_0' := true, same_0' := false, diff_1' := true, same_1' := false, diff_2' := true, same_2' := false, diff_3' := true, same_3' := false, diff_4' := false, same_4' := true, zero_0' := true, perfect' := false;
+  :: !choice_0 and choice_1 and !choice_2 and !choice_3 and choice_4 ~> diff_0' := true, same_0' := false, diff_1' := true, same_1' := false, diff_2' := false, same_2' := true, diff_3' := true, same_3' := false, diff_4' := true, same_4' := false, zero_0' := true, perfect' := false;
+  :: !choice_0 and choice_1 and !choice_2 and !choice_3 and !choice_4 ~> diff_0' := true, same_0' := false, diff_1' := true, same_1' := false, diff_2' := false, same_2' := true, diff_3' := false, same_3' := true, diff_4' := false, same_4' := true, zero_0' := true, perfect' := false;
+  :: !choice_0 and !choice_1 and choice_2 and choice_3 and choice_4 ~> diff_0' := false, same_0' := true, diff_1' := true, same_1' := false, diff_2' := false, same_2' := true, diff_3' := false, same_3' := true, diff_4' := true, same_4' := false, zero_0' := true, perfect' := false;
+  :: !choice_0 and !choice_1 and choice_2 and choice_3 and !choice_4 ~> diff_0' := false, same_0' := true, diff_1' := true, same_1' := false, diff_2' := false, same_2' := true, diff_3' := true, same_3' := false, diff_4' := false, same_4' := true, zero_0' := true, perfect' := false;
+  :: !choice_0 and !choice_1 and choice_2 and !choice_3 and choice_4 ~> diff_0' := false, same_0' := true, diff_1' := true, same_1' := false, diff_2' := true, same_2' := false, diff_3' := true, same_3' := false, diff_4' := true, same_4' := false, zero_0' := true, perfect' := false;
+  :: !choice_0 and !choice_1 and choice_2 and !choice_3 and !choice_4 ~> diff_0' := false, same_0' := true, diff_1' := true, same_1' := false, diff_2' := true, same_2' := false, diff_3' := false, same_3' := true, diff_4' := false, same_4' := true, zero_0' := true, perfect' := false;
+  :: !choice_0 and !choice_1 and !choice_2 and choice_3 and choice_4 ~> diff_0' := false, same_0' := true, diff_1' := false, same_1' := true, diff_2' := true, same_2' := false, diff_3' := false, same_3' := true, diff_4' := true, same_4' := false, zero_0' := true, perfect' := false;
+  :: !choice_0 and !choice_1 and !choice_2 and choice_3 and !choice_4 ~> diff_0' := false, same_0' := true, diff_1' := false, same_1' := true, diff_2' := true, same_2' := false, diff_3' := true, same_3' := false, diff_4' := false, same_4' := true, zero_0' := true, perfect' := false;
+  :: !choice_0 and !choice_1 and !choice_2 and !choice_3 and choice_4 ~> diff_0' := false, same_0' := true, diff_1' := false, same_1' := true, diff_2' := false, same_2' := true, diff_3' := true, same_3' := false, diff_4' := true, same_4' := false, zero_0' := true, perfect' := false;
+  :: !choice_0 and !choice_1 and !choice_2 and !choice_3 and !choice_4 ~> diff_0' := false, same_0' := true, diff_1' := false, same_1' := true, diff_2' := false, same_2' := true, diff_3' := false, same_3' := true, diff_4' := false, same_4' := true, zero_0' := true, perfect' := false;
+
+payoffs
+:: (p0, diff_0, 2);
+:: (p0, same_0, 0);
+:: (p1, diff_1, 2);
+:: (p1, same_1, 0);
+:: (p2, diff_2, 2);
+:: (p2, same_2, 0);
+:: (p3, diff_3, 2);
+:: (p3, same_3, 0);
+:: (p4, diff_4, 2);
+:: (p4, same_4, 0);
+
+property
+:: G F perfect;

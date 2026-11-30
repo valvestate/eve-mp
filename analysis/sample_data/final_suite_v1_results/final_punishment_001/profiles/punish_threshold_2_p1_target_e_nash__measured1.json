@@ -1,0 +1,57 @@
+{
+  "instance": "experiments/final_v1/punish_threshold_2_p1.rml",
+  "query_type": "e_nash",
+  "result": true,
+  "status": "success",
+  "error": null,
+  "git_commit_full": "f0caebc661a21518b43bb7ff8bbcdf8145b8cce7",
+  "git_dirty": false,
+  "benchmark_family": "PUNISH-THRESHOLD",
+  "benchmark_parameters": {
+    "d": 2,
+    "delta": 1,
+    "query": "target"
+  },
+  "total_wall_time_s": 26.913392559000158,
+  "structural": {
+    "players": 2,
+    "states": 25,
+    "edges": 1600,
+    "strong_sccs": 13,
+    "payoff_dimensions": 2
+  },
+  "phases_s": {
+    "model_construction": 13.727622652000491,
+    "punishment_value": 11.324063460999923,
+    "z_security_gz": 1.0267448699994475,
+    "checker_total": 0.8328004820000388,
+    "residual": 0.0021610940002574353
+  },
+  "counters": {
+    "punishment_value_calls": 2,
+    "distinct_punishment_value_queries": 2,
+    "z_vectors_total": 16,
+    "z_vectors_tried": 11,
+    "lp_calls": 2
+  },
+  "checker": {
+    "checker_wall_time_s": 0.8328004820000388,
+    "checker_lp_time_s": 0.03335678899998129,
+    "checker_non_lp_time_s": 0.7994436930000575,
+    "lp_time_available": true,
+    "metrics_available": true,
+    "calls": 1,
+    "parse_time_s": 0.00034293699991394533,
+    "scc_time_s": 0.00041532400018695625,
+    "product_time_s": 0.0017042730000866868,
+    "spot_translation_time_s": 0.0011045399999147776
+  },
+  "temporal": {
+    "mode": "ltl",
+    "formula_chars": 59,
+    "nbw_states": 5,
+    "product_states": 110,
+    "gr1_num_assumptions": null,
+    "gr1_num_guarantees": null
+  }
+}

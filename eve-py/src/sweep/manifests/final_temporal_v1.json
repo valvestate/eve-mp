@@ -1,0 +1,279 @@
+{
+  "manifest_id": "final_temporal_v1",
+  "entries": [
+    {
+      "experiment_id": "robot_corridor_2_service_1_1_e_nash_ltl",
+      "series": [
+        "C1"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 2,
+        "a": 1,
+        "g": 1
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_service_2_1_1.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_2_service_1_1_e_nash_gr1",
+      "series": [
+        "C1"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 2,
+        "a": 1,
+        "g": 1
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_service_2_1_1.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "gr1",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_4_service_1_1_e_nash_ltl",
+      "series": [
+        "C1"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 4,
+        "a": 1,
+        "g": 1
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_service_4_1_1.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_4_service_1_1_e_nash_gr1",
+      "series": [
+        "C1"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 4,
+        "a": 1,
+        "g": 1
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_service_4_1_1.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "gr1",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_8_service_1_1_e_nash_ltl",
+      "series": [
+        "C1",
+        "C2"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 8,
+        "a": 1,
+        "g": 1
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_service_8_1_1.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_8_service_1_1_e_nash_gr1",
+      "series": [
+        "C1",
+        "C2"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 8,
+        "a": 1,
+        "g": 1
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_service_8_1_1.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "gr1",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_8_service_2_2_e_nash_ltl",
+      "series": [
+        "C2"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 8,
+        "a": 2,
+        "g": 2
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_service_8_2_2.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_8_service_2_2_e_nash_gr1",
+      "series": [
+        "C2"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 8,
+        "a": 2,
+        "g": 2
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_service_8_2_2.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "gr1",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_8_service_4_4_e_nash_ltl",
+      "series": [
+        "C2"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 8,
+        "a": 4,
+        "g": 4
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_service_8_4_4.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_8_service_4_4_e_nash_gr1",
+      "series": [
+        "C2"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 8,
+        "a": 4,
+        "g": 4
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_service_8_4_4.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "gr1",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_8_service_8_8_e_nash_ltl",
+      "series": [
+        "C2"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 8,
+        "a": 8,
+        "g": 8
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_service_8_8_8.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_8_service_8_8_e_nash_gr1",
+      "series": [
+        "C2"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 8,
+        "a": 8,
+        "g": 8
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_service_8_8_8.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "gr1",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_12_service_1_1_e_nash_ltl",
+      "series": [
+        "C1"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 12,
+        "a": 1,
+        "g": 1
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_service_12_1_1.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_12_service_1_1_e_nash_gr1",
+      "series": [
+        "C1"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 12,
+        "a": 1,
+        "g": 1
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_service_12_1_1.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "gr1",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_16_service_1_1_e_nash_ltl",
+      "series": [
+        "C1"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 16,
+        "a": 1,
+        "g": 1
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_service_16_1_1.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_16_service_1_1_e_nash_gr1",
+      "series": [
+        "C1"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 16,
+        "a": 1,
+        "g": 1
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_service_16_1_1.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "gr1",
+      "expected_result": true
+    }
+  ]
+}

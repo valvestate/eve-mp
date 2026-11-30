@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+automaton_*.hoa
+outputs/
+.venv/
+.env
+.DS_Store
+Thumbs.db
+eve-mp-review-image-*.tar
+eve-mp-review-image-*.tar.gz

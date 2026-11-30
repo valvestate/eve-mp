@@ -1,0 +1,94 @@
+{
+  "ok": true,
+  "rows": 302,
+  "measured_rows": 302,
+  "warmup_rows": 0,
+  "unique_run_ids": 302,
+  "outcomes": {
+    "false": 78,
+    "no_oracle": 6,
+    "timeout": 13,
+    "true": 205
+  },
+  "baselines": [
+    "Final charge share @ f0caebc661a2",
+    "Final cycle boundary @ f0caebc661a2",
+    "Final cycle core @ f0caebc661a2",
+    "Final punishment @ f0caebc661a2",
+    "Final robot corridor @ f0caebc661a2",
+    "Final temporal @ f0caebc661a2",
+    "Final temporal LTL service 8-8 rerun @ d265490e59d5"
+  ],
+  "time_limit_s": 300.0,
+  "repetition_check": "validated independently for each input",
+  "missing_runs": [],
+  "unknown_experiment_ids": [],
+  "duplicate_keys": [],
+  "errors": [],
+  "warnings": [],
+  "sources": [
+    {
+      "input": "/Users/artifact-user/PycharmProjects/eve-mp/analysis/sample_data/pilot_001.zip",
+      "manifest": "/Users/artifact-user/PycharmProjects/eve-mp/eve-py/src/sweep/manifests/pilot_v1.json",
+      "rows": 47,
+      "retained_rows": 0,
+      "ok": true
+    },
+    {
+      "input": "/Users/artifact-user/PycharmProjects/eve-mp/analysis/sample_data/final_temporal_ltl_service_8_8_rerun_001.zip",
+      "manifest": "/Users/artifact-user/PycharmProjects/eve-mp/eve-py/src/sweep/manifests/final_temporal_ltl_service_8_8_rerun_v1.json",
+      "rows": 5,
+      "retained_rows": 5,
+      "ok": true
+    },
+    {
+      "input": "/Users/artifact-user/PycharmProjects/eve-mp/analysis/sample_data/final_suite_v1_results/final_package_smoke_001/results.jsonl",
+      "manifest": "/Users/artifact-user/PycharmProjects/eve-mp/eve-py/src/sweep/manifests/final_package_smoke_v1.json",
+      "rows": 3,
+      "retained_rows": 0,
+      "ok": true
+    },
+    {
+      "input": "/Users/artifact-user/PycharmProjects/eve-mp/analysis/sample_data/final_suite_v1_results/final_cycle_core_001/results.jsonl",
+      "manifest": "/Users/artifact-user/PycharmProjects/eve-mp/eve-py/src/sweep/manifests/final_cycle_core_v1.json",
+      "rows": 75,
+      "retained_rows": 75,
+      "ok": true
+    },
+    {
+      "input": "/Users/artifact-user/PycharmProjects/eve-mp/analysis/sample_data/final_suite_v1_results/final_cycle_boundary_001/results.jsonl",
+      "manifest": "/Users/artifact-user/PycharmProjects/eve-mp/eve-py/src/sweep/manifests/final_cycle_boundary_v1.json",
+      "rows": 6,
+      "retained_rows": 6,
+      "ok": true
+    },
+    {
+      "input": "/Users/artifact-user/PycharmProjects/eve-mp/analysis/sample_data/final_suite_v1_results/final_robot_corridor_001/results.jsonl",
+      "manifest": "/Users/artifact-user/PycharmProjects/eve-mp/eve-py/src/sweep/manifests/final_robot_corridor_v1.json",
+      "rows": 120,
+      "retained_rows": 120,
+      "ok": true
+    },
+    {
+      "input": "/Users/artifact-user/PycharmProjects/eve-mp/analysis/sample_data/final_suite_v1_results/final_punishment_001/results.jsonl",
+      "manifest": "/Users/artifact-user/PycharmProjects/eve-mp/eve-py/src/sweep/manifests/final_punishment_v1.json",
+      "rows": 12,
+      "retained_rows": 12,
+      "ok": true
+    },
+    {
+      "input": "/Users/artifact-user/PycharmProjects/eve-mp/analysis/sample_data/final_suite_v1_results/final_charge_share_001/results.jsonl",
+      "manifest": "/Users/artifact-user/PycharmProjects/eve-mp/eve-py/src/sweep/manifests/final_charge_share_v1.json",
+      "rows": 9,
+      "retained_rows": 9,
+      "ok": true
+    },
+    {
+      "input": "/Users/artifact-user/PycharmProjects/eve-mp/analysis/sample_data/final_suite_v1_results/final_temporal_001/results.jsonl",
+      "manifest": "/Users/artifact-user/PycharmProjects/eve-mp/eve-py/src/sweep/manifests/final_temporal_v1.json",
+      "rows": 80,
+      "retained_rows": 75,
+      "ok": true
+    }
+  ]
+}

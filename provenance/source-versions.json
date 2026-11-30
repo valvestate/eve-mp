@@ -1,0 +1,22 @@
+{
+  "current_solver_commit": "ada76cb3992302b9e0545db8896f1a95439f9e87",
+  "snapshots": [
+    {
+      "role": "historical experimental source",
+      "original_commit": "f0caebc661a21518b43bb7ff8bbcdf8145b8cce7",
+      "snapshot": "provenance/source-f0caebc.zip"
+    },
+    {
+      "role": "historical experimental source",
+      "original_commit": "d265490e59d5158c72e344bf87722f5879fdf5ea",
+      "snapshot": "provenance/source-d265490.zip"
+    },
+    {
+      "role": "supplementary charging source",
+      "original_commit": "ea154f645c73f0033fa759ed5a32360769b498ca",
+      "parent": "ada76cb3992302b9e0545db8896f1a95439f9e87",
+      "snapshot": "provenance/source-ea154f6.zip"
+    }
+  ],
+  "export_changes": "Private development comments and personal paths removed. Executable syntax is checked against the original after excluding docstrings and normalizing redacted paths. No Git history is included."
+}
