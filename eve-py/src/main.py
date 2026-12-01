@@ -96,6 +96,14 @@ def main(argv):
         except (ValueError, OSError) as e:
             print(f"ERROR: {e}")
             sys.exit(2)
+        except eve_mp.CheckerSubprocessError as e:
+            # Same code as eve_mp.py: an uncaught exception would exit 1 == "NO".
+            print(f"ERROR: checker subprocess failed: {e}", file=sys.stderr)
+            sys.exit(4)
+        except Exception:
+            import traceback
+            traceback.print_exc()
+            sys.exit(3)
         sys.exit(0 if result else 1)
 
     '''read and parse the file'''
