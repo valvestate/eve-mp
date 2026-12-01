@@ -813,6 +813,24 @@ class LTLimProcessor:
             return (op,) + tuple(simplified_children)
 
         return tree
+
+
+# Defined here, after LTLimProcessor, so the grammar rules' line numbers
+# (recorded in core/parsetab.py) do not move.
+class CheckerOperationalError(RuntimeError):
+    """The checker could not finish its own pipeline for a disjunct, so it
+    has no verdict. This is never SAT or UNSAT: a disjunct that was never
+    checked must not count as 'no fair computation'."""
+
+
+class LTLTranslationError(CheckerOperationalError):
+    """LTL -> NBW translation (WSLSpotConverter.ltl_to_nbw) reported failure."""
+
+
+class ProductConstructionError(CheckerOperationalError):
+    """Building the product K x A_xi raised."""
+
+
 class WSLSpotConverter:
     "LTL -> NBW conversion via a local Spot install (spot_nbw.py).\n\n    Originally shelled out to `wsl python3 /home/artifact-user/ltl_to_nbw.py`,\n    a script on the original author's Windows/WSL machine that isn't\n    present in this environment. Kept the class name/constructor/method\n    signature so every existing call site (WSLSpotLTLimProcessor,\n    EnhancedLTLimProcessor) needs no changes -- only the backend moved."
 
@@ -1535,12 +1553,19 @@ class EnhancedLTLimProcessor(WSLSpotLTLimProcessor):
         )
 
     def build_product_for_disjunct(self, chi, xi, nbw_result):
-        """Build product K × Aξ for a single disjunct - DEBUG VERSION"""
+        """Build product K × Aξ for a single disjunct.
+
+        Raises LTLTranslationError if nbw_result reports a failed
+        translation, and ProductConstructionError if building the product
+        raises. It never returns None: a None product used to be recorded
+        as 'no fair MSCCs', which verify_single then reported as UNSAT."""
         print(f"  DEBUG: Starting product build for ξ='{xi}'")
 
         if not nbw_result or not nbw_result.get('success', False):
+            error = (nbw_result or {}).get('error', 'no translation result')
             print(f"- Cannot build product - NBW conversion failed for: {xi}")
-            return None
+            raise LTLTranslationError(f"LTL-to-NBW translation failed for disjunct xi={xi!r} "
+                                      f"(chi={chi!r}): {error}")
 
         try:
             # Create NBW from HOA format
@@ -1567,7 +1592,8 @@ class EnhancedLTLimProcessor(WSLSpotLTLimProcessor):
             print(f"- Error building product: {e}")
             import traceback
             traceback.print_exc()
-            return None
+            raise ProductConstructionError(f"product construction failed for disjunct xi={xi!r} "
+                                           f"(chi={chi!r}): {type(e).__name__}: {e}") from e
 
     def _check_fair_computations(self, product: ProductAutomaton, chi: str, metrics=None):
         "Check if product has fair computations using SCC analysis - PHASE 1, 2 & 3.\n\n        `metrics`, if given a dict, is updated in place with 'scc_time'\n        (MSCC-decomposition time) and, on the flow-LP fast path,\n        'lp_calls'/'flow_lp_time' -- purely additive instrumentation,\n        default None leaves behavior unchanged."
@@ -1823,7 +1849,7 @@ class EnhancedLTLimProcessor(WSLSpotLTLimProcessor):
 
             if not nbw_results:
                 print("No NBW results to process")
-                return None
+                raise CheckerOperationalError(f"no disjuncts/NBW results produced for formula {formula_psi!r}")
 
             print("\n" + "=" * 80)
             print("FORMAL PRODUCT CONSTRUCTION + SCC ANALYSIS")
@@ -1843,29 +1869,20 @@ class EnhancedLTLimProcessor(WSLSpotLTLimProcessor):
                         metrics['product_states'] = metrics.get('product_states', 0) + len(product.states)
                         metrics['product_edges'] = metrics.get('product_edges', 0) + sum(
                             len(dsts) for dsts in product.transitions.values())
-                if product:
-                    print(f"-Formal product K × Aξ built successfully")
+                print(f"-Formal product K × Aξ built successfully")
 
-                    # Phase 1: SCC and fairness analysis
-                    phase1_result = self._check_fair_computations(product, chi, metrics=metrics)
-                    phase1_results.append((chi, xi, product, phase1_result))
+                # Phase 1: SCC and fairness analysis
+                phase1_result = self._check_fair_computations(product, chi, metrics=metrics)
+                phase1_results.append((chi, xi, product, phase1_result))
 
-                    if phase1_result['fair_msccs_exist']:
-                        print(f"-Phase 1: Fair computations POSSIBLE for this disjunct!")
-                    else:
-                        print(f"-Phase 1: No fair computations possible for this disjunct")
+                if phase1_result['fair_msccs_exist']:
+                    print(f"-Phase 1: Fair computations POSSIBLE for this disjunct!")
                 else:
-                    print(f"-Product construction failed")
-                    phase1_results.append((chi, xi, None, {
-                        'fair_msccs_exist': False,
-                        'fair_mscc_count': 0,
-                        'limit_avg_check_pending': False,
-                        'chi': chi
-                    }))
+                    print(f"-Phase 1: No fair computations possible for this disjunct")
 
             return phase1_results
 
-        except UnsupportedQuantitativeSpecificationError:
+        except (UnsupportedQuantitativeSpecificationError, CheckerOperationalError):
                                                                        
             # NOT be folded into the generic handler below, which would
             # otherwise turn it into a bare `return None` indistinguishable

@@ -529,52 +529,62 @@ def p_pf_3(p):
 
 def p_pf_4(p):
     '''pf : pf OR pf'''
-    p[0] = p[1] + " || " + p[3]
+    p[0] = "(" + p[1] + " || " + p[3] + ")"
 
 
 def p_pf_5(p):
     '''pf : pf AND pf'''
-    p[0] = p[1] + " && " + p[3]
+    p[0] = "(" + p[1] + " && " + p[3] + ")"
 
 
 def p_pf_6(p):
     '''pf : pf IMPLIES pf'''
-    p[0] = p[1] + " -> " + p[3]
+    p[0] = "(" + p[1] + " -> " + p[3] + ")"
 
 
 def p_pf_7(p):
     '''pf : pf IFF pf'''
-    p[0] = p[1] + " <-> " + p[3]
+    p[0] = "(" + p[1] + " <-> " + p[3] + ")"
 
 
 def p_pf_8(p):
     '''pf : G pf'''
-    p[0] = " [] " + p[2]
+    p[0] = "([] " + p[2] + ")"
 
 
 def p_pf_9(p):
     '''pf : F pf'''
-    p[0] = " <> " + p[2]
+    p[0] = "(<> " + p[2] + ")"
 
 
 def p_pf_10(p):
     '''pf : X pf'''
-    p[0] = " X " + p[2]
+    p[0] = "(X " + p[2] + ")"
 
 
 def p_pf_11(p):
     '''pf : pf U pf'''
-    p[0] = p[1] + " U " + p[3]
+    p[0] = "(" + p[1] + " U " + p[3] + ")"
 
 
 def p_pf_12(p):
     '''pf : NOT pf'''
-    p[0] = " ! " + p[2]
+    p[0] = "(! " + p[2] + ")"
 
 
 def p_pf_13(p):
     '''pf : LB pf RB'''
     p[0] = " ( " + p[2] + " ) "
+
+
+# Every compound pf node above is serialized fully parenthesised, so the
+# string keeps exactly the grouping this grammar chose (see `precedence`:
+# AND and OR share one level, left-associative; G/F/X/U have no declared
+# precedence, and PLY's default conflict resolution decides those). The
+# consumers of propFormula (the mean-payoff checker and Spot) use other
+# precedences (e.g. && tighter than ||), so an unparenthesised string
+# could be regrouped by them. (Kept below the rules so their line numbers,
+# recorded in parsetab.py, do not move.)
 
 
 def parse_payoffs(data):

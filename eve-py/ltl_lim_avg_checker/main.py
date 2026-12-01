@@ -12,7 +12,9 @@ try:
     from core.gr1_checker import (
         GR1SpecificationError, TemporalMode, check_gr1_specification, check_gr1_violation_specification,
     )
-    from core.ltllim_parser import EnhancedLTLimProcessor, UnsupportedQuantitativeSpecificationError
+    from core.ltllim_parser import (
+        CheckerOperationalError, EnhancedLTLimProcessor, UnsupportedQuantitativeSpecificationError,
+    )
 except Exception:
     # A broken/missing transitive dependency here (e.g. z3-solver, which
     # core/exact_feasibility.py hard-imports at module scope) would
@@ -23,7 +25,7 @@ except Exception:
     # via its own dedicated exit code instead.
     _CORE_IMPORT_TRACEBACK = traceback.format_exc()
     GR1SpecificationError = TemporalMode = check_gr1_specification = check_gr1_violation_specification = None
-    EnhancedLTLimProcessor = UnsupportedQuantitativeSpecificationError = None
+    EnhancedLTLimProcessor = UnsupportedQuantitativeSpecificationError = CheckerOperationalError = None
 else:
     _CORE_IMPORT_TRACEBACK = None
 
@@ -64,8 +66,8 @@ def _parse_qks_numeric_value(vv):
 def load_qks_from_file(filename: str) -> QuantitativeKripkeStructure:
     try:
         if not os.path.exists(filename):
-            print(f"File not found: {filename}")
-            sys.exit(1)
+            print(f"File not found: {filename}", file=sys.stderr)
+            sys.exit(3)  # not 1: exit 1 means UNSATISFIABLE
 
         with open(filename, 'r') as f:
             # parse_float=Fraction: a JSON float literal's OWN SOURCE TEXT
@@ -96,8 +98,8 @@ def load_qks_from_file(filename: str) -> QuantitativeKripkeStructure:
                             data['numeric_values'].items()}
         )
     except Exception as e:
-        print(f"Error loading QKS from {filename}: {e}")
-        sys.exit(1)
+        print(f"Error loading QKS from {filename}: {e}", file=sys.stderr)
+        sys.exit(3)  # not 1: exit 1 means UNSATISFIABLE
 
 
 def create_example_qks() -> QuantitativeKripkeStructure:
@@ -153,8 +155,8 @@ def verify_single(processor, formula: str, quiet: bool = False, metrics_out: str
         results = processor.complete_pipeline_with_product(formula, metrics=metrics)
 
         if not results:
-            print("No results returned")
-            sys.exit(1)
+            print("Error: checker produced no disjunct results (no verdict)", file=sys.stderr)
+            return 4
 
         # Analyze results
         satisfiable = False
@@ -183,6 +185,12 @@ def verify_single(processor, formula: str, quiet: bool = False, metrics_out: str
         print("EVE-MP's exact checker only supports conjunctions of non-strict "
               "LimInfAvg(var) >= c; see --help for the supported syntax.")
         return 2
+    except CheckerOperationalError as e:
+        # Exit 4: translation or product construction failed, so there is
+        # no verdict. Only 0 (SAT) and 1 (UNSAT) are verdicts.
+        print(f"Error: operational failure, no verdict: {e}", file=sys.stderr)
+        traceback.print_exc()
+        return 4
     except Exception as e:
         print(f"Error: {e}", file=sys.stderr)
         traceback.print_exc()

@@ -126,7 +126,10 @@ def _solve_mp_existence(lts: Graph, game_property: str, profile: dict = None):
         lim_avg_properties = ' && '.join(
             f"LimInfAvg({player_name})>={format_threshold_exact(z_value)}" for player_name, z_value in z_vector.items()
         )
-        e_nash_property = game_property + " && " + lim_avg_properties
+        # Group the whole property first: the checker's '||' binds looser
+        # than '&&', so "a || b && LimInfAvg(...)" would attach the payoff
+        # constraints to b alone.
+        e_nash_property = f"({game_property}) && {lim_avg_properties}"
         print(f"\nChecking property: {e_nash_property}")
         with mp_profiling.phase(profile, 'model_construction'):
             qks = convert_gz_to_qks(G_z, game_spec, game_spec.environment)
@@ -160,19 +163,34 @@ def _solve_mp_existence(lts: Graph, game_property: str, profile: dict = None):
         if stderr:
             print(stderr, file=sys.stderr)
 
-        if returncode not in (0, 1):
-            raise CheckerSubprocessError(
-                f"checker subprocess exited with code {returncode} (expected 0=SAT or "
-                f"1=UNSAT) while checking z_vector {z_vector!r} -- this is an error, not "
-                f"a real verdict; stderr:\n{stderr}"
-            )
-
-        if returncode == 0:
+        if _checker_verdict(returncode, stdout, stderr, z_vector, _LTL_RESULT_LINES):
             print(f"  ✓ Property is SATISFIABLE for z_vector {z_vector}")
             return True
 
     print(f"  ✗ Property is UNSATISFIABLE")
     return False
+
+
+# Final '-RESULT:' line ltl_lim_avg_checker/main.py prints for each verdict
+# exit code (verify_single / verify_gr1 / verify_gr1_violation).
+_LTL_RESULT_LINES = {0: "-RESULT: SATISFIABLE", 1: "-RESULT: UNSATISFIABLE"}
+_GR1_VIOLATE_RESULT_LINES = {0: "-RESULT: VIOLATED", 1: "-RESULT: NOT VIOLATED"}
+
+
+def _checker_verdict(returncode, stdout, stderr, z_vector, result_lines):
+    """True/False for a checker exit code of 0/1, raising
+    CheckerSubprocessError otherwise. Exit 1 also counts only when the
+    checker printed the matching '-RESULT:' line: a Python crash before
+    the checker reaches a verdict exits 1 too, and must not read as UNSAT."""
+    printed = [line.strip() for line in (stdout or "").splitlines() if line.strip().startswith("-RESULT:")]
+    if returncode in result_lines and printed[-1:] == [result_lines[returncode]]:
+        return returncode == 0
+    raise CheckerSubprocessError(
+        f"checker subprocess exited with code {returncode} and result line "
+        f"{printed[-1] if printed else None!r} (expected 0/1 with {result_lines!r}) while "
+        f"checking z_vector {z_vector!r} -- this is an error, not a real verdict; "
+        f"stderr:\n{stderr}"
+    )
 
 
 def solve_a_nash_mp(lts: Graph, profile: dict = None):
@@ -229,14 +247,7 @@ def solve_a_nash_mp(lts: Graph, profile: dict = None):
         if stderr:
             print(stderr, file=sys.stderr)
 
-        if returncode not in (0, 1):
-            raise CheckerSubprocessError(
-                f"checker subprocess exited with code {returncode} (expected 0=SAT or "
-                f"1=UNSAT) while checking z_vector {z_vector!r} -- this is an error, not "
-                f"a real verdict; stderr:\n{stderr}"
-            )
-
-        if returncode == 0:
+        if _checker_verdict(returncode, stdout, stderr, z_vector, _LTL_RESULT_LINES):
             print(f"  ✗ Property is UNSATISFIABLE")
             return False
 
@@ -789,14 +800,7 @@ def solve_e_nash_mp_gr1(lts: Graph, profile: dict = None):
         if stderr:
             print(stderr, file=sys.stderr)
 
-        if returncode not in (0, 1):
-            raise CheckerSubprocessError(
-                f"checker subprocess exited with code {returncode} (expected 0=SAT or "
-                f"1=UNSAT) while checking z_vector {z_vector!r} -- this is an error, not "
-                f"a real verdict; stderr:\n{stderr}"
-            )
-
-        if returncode == 0:
+        if _checker_verdict(returncode, stdout, stderr, z_vector, _LTL_RESULT_LINES):
             print(f"  ✓ Property is SATISFIABLE for z_vector {z_vector}")
             return True
 
@@ -851,14 +855,7 @@ def solve_a_nash_mp_gr1(lts: Graph, profile: dict = None):
         if stderr:
             print(stderr, file=sys.stderr)
 
-        if returncode not in (0, 1):
-            raise CheckerSubprocessError(
-                f"checker subprocess exited with code {returncode} (expected 0=SAT or "
-                f"1=UNSAT) while checking z_vector {z_vector!r} -- this is an error, not "
-                f"a real verdict; stderr:\n{stderr}"
-            )
-
-        if returncode == 0:
+        if _checker_verdict(returncode, stdout, stderr, z_vector, _GR1_VIOLATE_RESULT_LINES):
             print(f"  ✗ Property is VIOLATED by some z-secure computation")
             return False
 
