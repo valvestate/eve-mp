@@ -51,6 +51,10 @@ set +e
   > "$REC.console" 2>&1
 RC=$?
 set -e
+# The stage directory is written by the image's user (uid 57439); hand it
+# back to the host user before moving it into place.
+docker run --rm --network none --user 0 -v "$(cd "$STAGE" && pwd)":/s "$IMAGE" \
+  chown -R "$(id -u):$(id -g)" /s
 mv "$STAGE/$BATCH" "$OUT_DIR"
 rmdir "$STAGE"
 cp "$ROOT/eve-py/src/$MANIFEST" "$OUT_DIR/manifest.json"
