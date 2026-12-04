@@ -1,0 +1,294 @@
+{
+  "manifest_id": "review_gr1_validation_v1",
+  "description": "Item 10: GR(1) checker branch coverage on ROBOT-CORRIDOR(2); every instance in both temporal modes. Expected answers: docs/review_experiments_oracles.md.",
+  "entries": [
+    {
+      "experiment_id": "robot_corridor_service_2_2_2_e_nash_gr1",
+      "series": [
+        "review_gr1_validation"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-GR1-BRANCH",
+      "benchmark_parameters": {
+        "m": 2,
+        "instance": "SERVICE(2,2)",
+        "formula": "((G F at_0) and (G F at_1)) -> ((G F cleared_0) and (G F cleared_1))"
+      },
+      "instance_path": "experiments/review_v1/robot_corridor_service_2_2_2.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "gr1",
+      "expected_result": true,
+      "gr1_branch_exercised": "E-Nash YES via guarantees_recur (all guarantee sets visited)"
+    },
+    {
+      "experiment_id": "robot_corridor_service_2_2_2_e_nash_ltl",
+      "series": [
+        "review_gr1_validation"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-GR1-BRANCH",
+      "benchmark_parameters": {
+        "m": 2,
+        "instance": "SERVICE(2,2)",
+        "formula": "((G F at_0) and (G F at_1)) -> ((G F cleared_0) and (G F cleared_1))"
+      },
+      "instance_path": "experiments/review_v1/robot_corridor_service_2_2_2.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "gr1_branch_exercised": "E-Nash YES via guarantees_recur (all guarantee sets visited)"
+    },
+    {
+      "experiment_id": "robot_corridor_service_2_2_2_a_nash_gr1",
+      "series": [
+        "review_gr1_validation"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-GR1-BRANCH",
+      "benchmark_parameters": {
+        "m": 2,
+        "instance": "SERVICE(2,2)",
+        "formula": "((G F at_0) and (G F at_1)) -> ((G F cleared_0) and (G F cleared_1))"
+      },
+      "instance_path": "experiments/review_v1/robot_corridor_service_2_2_2.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "gr1",
+      "expected_result": true,
+      "gr1_branch_exercised": "A-Nash YES: violation search finds no counterexample (no not-G_j SCC witnesses every assumption)"
+    },
+    {
+      "experiment_id": "robot_corridor_service_2_2_2_a_nash_ltl",
+      "series": [
+        "review_gr1_validation"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-GR1-BRANCH",
+      "benchmark_parameters": {
+        "m": 2,
+        "instance": "SERVICE(2,2)",
+        "formula": "((G F at_0) and (G F at_1)) -> ((G F cleared_0) and (G F cleared_1))"
+      },
+      "instance_path": "experiments/review_v1/robot_corridor_service_2_2_2.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "gr1_branch_exercised": "A-Nash YES: violation search finds no counterexample (no not-G_j SCC witnesses every assumption)"
+    },
+    {
+      "experiment_id": "robot_corridor_alloc_2_2_2_e_nash_gr1",
+      "series": [
+        "review_gr1_validation"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-GR1-BRANCH",
+      "benchmark_parameters": {
+        "m": 2,
+        "instance": "ALLOC(2,2)",
+        "formula": "((G F at_0) and (G F at_1)) -> ((G F progress1_0) and (G F progress1_1))"
+      },
+      "instance_path": "experiments/review_v1/robot_corridor_alloc_2_2_2.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "gr1",
+      "expected_result": true,
+      "gr1_branch_exercised": "E-Nash YES via guarantees_recur"
+    },
+    {
+      "experiment_id": "robot_corridor_alloc_2_2_2_e_nash_ltl",
+      "series": [
+        "review_gr1_validation"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-GR1-BRANCH",
+      "benchmark_parameters": {
+        "m": 2,
+        "instance": "ALLOC(2,2)",
+        "formula": "((G F at_0) and (G F at_1)) -> ((G F progress1_0) and (G F progress1_1))"
+      },
+      "instance_path": "experiments/review_v1/robot_corridor_alloc_2_2_2.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "gr1_branch_exercised": "E-Nash YES via guarantees_recur"
+    },
+    {
+      "experiment_id": "robot_corridor_alloc_2_2_2_a_nash_gr1",
+      "series": [
+        "review_gr1_validation"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-GR1-BRANCH",
+      "benchmark_parameters": {
+        "m": 2,
+        "instance": "ALLOC(2,2)",
+        "formula": "((G F at_0) and (G F at_1)) -> ((G F progress1_0) and (G F progress1_1))"
+      },
+      "instance_path": "experiments/review_v1/robot_corridor_alloc_2_2_2.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "gr1",
+      "expected_result": false,
+      "gr1_branch_exercised": "A-Nash NO via guarantee_fails (assumption sets visited, MP-feasible)"
+    },
+    {
+      "experiment_id": "robot_corridor_alloc_2_2_2_a_nash_ltl",
+      "series": [
+        "review_gr1_validation"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-GR1-BRANCH",
+      "benchmark_parameters": {
+        "m": 2,
+        "instance": "ALLOC(2,2)",
+        "formula": "((G F at_0) and (G F at_1)) -> ((G F progress1_0) and (G F progress1_1))"
+      },
+      "instance_path": "experiments/review_v1/robot_corridor_alloc_2_2_2.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false,
+      "gr1_branch_exercised": "A-Nash NO via guarantee_fails (assumption sets visited, MP-feasible)"
+    },
+    {
+      "experiment_id": "robot_corridor_gr1_aviol_2_e_nash_gr1",
+      "series": [
+        "review_gr1_validation"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-GR1-BRANCH",
+      "benchmark_parameters": {
+        "m": 2,
+        "instance": "AVIOL",
+        "formula": "(G F contention) -> (G F (progress_1 and progress_2))"
+      },
+      "instance_path": "experiments/review_v1/robot_corridor_gr1_aviol_2.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "gr1",
+      "expected_result": true,
+      "gr1_branch_exercised": "E-Nash YES only via assumption_violated (guarantee set empty); flow check with empty required-visit collection"
+    },
+    {
+      "experiment_id": "robot_corridor_gr1_aviol_2_e_nash_ltl",
+      "series": [
+        "review_gr1_validation"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-GR1-BRANCH",
+      "benchmark_parameters": {
+        "m": 2,
+        "instance": "AVIOL",
+        "formula": "(G F contention) -> (G F (progress_1 and progress_2))"
+      },
+      "instance_path": "experiments/review_v1/robot_corridor_gr1_aviol_2.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "gr1_branch_exercised": "E-Nash YES only via assumption_violated (guarantee set empty); flow check with empty required-visit collection"
+    },
+    {
+      "experiment_id": "robot_corridor_gr1_aviol_2_a_nash_gr1",
+      "series": [
+        "review_gr1_validation"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-GR1-BRANCH",
+      "benchmark_parameters": {
+        "m": 2,
+        "instance": "AVIOL",
+        "formula": "(G F contention) -> (G F (progress_1 and progress_2))"
+      },
+      "instance_path": "experiments/review_v1/robot_corridor_gr1_aviol_2.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "gr1",
+      "expected_result": false,
+      "gr1_branch_exercised": "A-Nash NO via guarantee_fails (contention recurs at payoff exactly 1/2)"
+    },
+    {
+      "experiment_id": "robot_corridor_gr1_aviol_2_a_nash_ltl",
+      "series": [
+        "review_gr1_validation"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-GR1-BRANCH",
+      "benchmark_parameters": {
+        "m": 2,
+        "instance": "AVIOL",
+        "formula": "(G F contention) -> (G F (progress_1 and progress_2))"
+      },
+      "instance_path": "experiments/review_v1/robot_corridor_gr1_aviol_2.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false,
+      "gr1_branch_exercised": "A-Nash NO via guarantee_fails (contention recurs at payoff exactly 1/2)"
+    },
+    {
+      "experiment_id": "robot_corridor_gr1_eno_2_e_nash_gr1",
+      "series": [
+        "review_gr1_validation"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-GR1-BRANCH",
+      "benchmark_parameters": {
+        "m": 2,
+        "instance": "ENO",
+        "formula": "(G F at_0) -> (G F (progress_1 and progress_2))"
+      },
+      "instance_path": "experiments/review_v1/robot_corridor_gr1_eno_2.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "gr1",
+      "expected_result": false,
+      "gr1_branch_exercised": "E-Nash NO, non-vacuous (equilibria exist): guarantee set empty and the only cyclic not-at_0 SCC has payoff 0 < 1/2"
+    },
+    {
+      "experiment_id": "robot_corridor_gr1_eno_2_e_nash_ltl",
+      "series": [
+        "review_gr1_validation"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-GR1-BRANCH",
+      "benchmark_parameters": {
+        "m": 2,
+        "instance": "ENO",
+        "formula": "(G F at_0) -> (G F (progress_1 and progress_2))"
+      },
+      "instance_path": "experiments/review_v1/robot_corridor_gr1_eno_2.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false,
+      "gr1_branch_exercised": "E-Nash NO, non-vacuous (equilibria exist): guarantee set empty and the only cyclic not-at_0 SCC has payoff 0 < 1/2"
+    },
+    {
+      "experiment_id": "robot_corridor_gr1_eno_2_a_nash_gr1",
+      "series": [
+        "review_gr1_validation"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-GR1-BRANCH",
+      "benchmark_parameters": {
+        "m": 2,
+        "instance": "ENO",
+        "formula": "(G F at_0) -> (G F (progress_1 and progress_2))"
+      },
+      "instance_path": "experiments/review_v1/robot_corridor_gr1_eno_2.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "gr1",
+      "expected_result": false,
+      "gr1_branch_exercised": "A-Nash NO via guarantee_fails"
+    },
+    {
+      "experiment_id": "robot_corridor_gr1_eno_2_a_nash_ltl",
+      "series": [
+        "review_gr1_validation"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-GR1-BRANCH",
+      "benchmark_parameters": {
+        "m": 2,
+        "instance": "ENO",
+        "formula": "(G F at_0) -> (G F (progress_1 and progress_2))"
+      },
+      "instance_path": "experiments/review_v1/robot_corridor_gr1_eno_2.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false,
+      "gr1_branch_exercised": "A-Nash NO via guarantee_fails"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "manifest_id": "review_charge_anash_v1",
+  "description": "Item 12: A-Nash for GF work_1 & GF work_2 on CHARGE-SHARE b=2,3 (same models as charge_share_enash_both_work_v1). No expected answer.",
+  "entries": [
+    {
+      "experiment_id": "charge_share_2_2_a_nash_both_work_ltl",
+      "series": [
+        "review_charge_anash"
+      ],
+      "benchmark_family": "CHARGE-SHARE",
+      "benchmark_parameters": {
+        "n": 2,
+        "b": 2,
+        "query": "both_work"
+      },
+      "instance_path": "experiments/charge_share_enash_v1/charge_share_2_2_both_work.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": null,
+      "source_manifest": "charge_share_enash_both_work_v1.json",
+      "source_experiment_id": "charge_share_2_2_e_nash_both_work_ltl",
+      "witness": true
+    },
+    {
+      "experiment_id": "charge_share_2_3_a_nash_both_work_ltl",
+      "series": [
+        "review_charge_anash"
+      ],
+      "benchmark_family": "CHARGE-SHARE",
+      "benchmark_parameters": {
+        "n": 2,
+        "b": 3,
+        "query": "both_work"
+      },
+      "instance_path": "experiments/charge_share_enash_v1/charge_share_2_3_both_work.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": null,
+      "source_manifest": "charge_share_enash_both_work_v1.json",
+      "source_experiment_id": "charge_share_2_3_e_nash_both_work_ltl",
+      "witness": true
+    }
+  ]
+}

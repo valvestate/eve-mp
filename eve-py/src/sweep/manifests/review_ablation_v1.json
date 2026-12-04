@@ -1,0 +1,284 @@
+{
+  "manifest_id": "review_ablation_v1",
+  "description": "Item 9: hybrid LP+SMT vs smt-only closed-walk feasibility. Instances and expected answers reused verbatim from the paper's manifests; each instance once per mode.",
+  "entries": [
+    {
+      "experiment_id": "cycle_anti_4_zero_0_e_nash__hybrid",
+      "series": [
+        "review_ablation"
+      ],
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 4,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/final_v1/cycle_anti_4.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_cycle_core_v1.json",
+      "source_experiment_id": "cycle_anti_4_zero_0_e_nash",
+      "feasibility_mode": "hybrid"
+    },
+    {
+      "experiment_id": "cycle_anti_4_zero_0_e_nash__smt_only",
+      "series": [
+        "review_ablation"
+      ],
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 4,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/final_v1/cycle_anti_4.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_cycle_core_v1.json",
+      "source_experiment_id": "cycle_anti_4_zero_0_e_nash",
+      "feasibility_mode": "smt-only"
+    },
+    {
+      "experiment_id": "cycle_anti_5_zero_0_e_nash__hybrid",
+      "series": [
+        "review_ablation"
+      ],
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 5,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/final_v1/cycle_anti_5.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false,
+      "source_manifest": "final_cycle_core_v1.json",
+      "source_experiment_id": "cycle_anti_5_zero_0_e_nash",
+      "feasibility_mode": "hybrid"
+    },
+    {
+      "experiment_id": "cycle_anti_5_zero_0_e_nash__smt_only",
+      "series": [
+        "review_ablation"
+      ],
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 5,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/final_v1/cycle_anti_5.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false,
+      "source_manifest": "final_cycle_core_v1.json",
+      "source_experiment_id": "cycle_anti_5_zero_0_e_nash",
+      "feasibility_mode": "smt-only"
+    },
+    {
+      "experiment_id": "punish_threshold_2_0_target_e_nash__hybrid",
+      "series": [
+        "review_ablation"
+      ],
+      "benchmark_family": "PUNISH-THRESHOLD",
+      "benchmark_parameters": {
+        "d": 2,
+        "delta": 0,
+        "query": "target"
+      },
+      "instance_path": "experiments/final_v1/punish_threshold_2_0.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_punishment_v1.json",
+      "source_experiment_id": "punish_threshold_2_0_target_e_nash",
+      "feasibility_mode": "hybrid",
+      "measured_reps": 3
+    },
+    {
+      "experiment_id": "punish_threshold_2_0_target_e_nash__smt_only",
+      "series": [
+        "review_ablation"
+      ],
+      "benchmark_family": "PUNISH-THRESHOLD",
+      "benchmark_parameters": {
+        "d": 2,
+        "delta": 0,
+        "query": "target"
+      },
+      "instance_path": "experiments/final_v1/punish_threshold_2_0.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_punishment_v1.json",
+      "source_experiment_id": "punish_threshold_2_0_target_e_nash",
+      "feasibility_mode": "smt-only",
+      "measured_reps": 3
+    },
+    {
+      "experiment_id": "punish_threshold_2_n1_target_e_nash__hybrid",
+      "series": [
+        "review_ablation"
+      ],
+      "benchmark_family": "PUNISH-THRESHOLD",
+      "benchmark_parameters": {
+        "d": 2,
+        "delta": -1,
+        "query": "target"
+      },
+      "instance_path": "experiments/final_v1/punish_threshold_2_n1.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false,
+      "source_manifest": "final_punishment_v1.json",
+      "source_experiment_id": "punish_threshold_2_n1_target_e_nash",
+      "feasibility_mode": "hybrid",
+      "measured_reps": 3
+    },
+    {
+      "experiment_id": "punish_threshold_2_n1_target_e_nash__smt_only",
+      "series": [
+        "review_ablation"
+      ],
+      "benchmark_family": "PUNISH-THRESHOLD",
+      "benchmark_parameters": {
+        "d": 2,
+        "delta": -1,
+        "query": "target"
+      },
+      "instance_path": "experiments/final_v1/punish_threshold_2_n1.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false,
+      "source_manifest": "final_punishment_v1.json",
+      "source_experiment_id": "punish_threshold_2_n1_target_e_nash",
+      "feasibility_mode": "smt-only",
+      "measured_reps": 3
+    },
+    {
+      "experiment_id": "robot_corridor_8_both_e_nash__hybrid",
+      "series": [
+        "review_ablation"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 8,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_8.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_8_both_e_nash",
+      "feasibility_mode": "hybrid"
+    },
+    {
+      "experiment_id": "robot_corridor_8_both_e_nash__smt_only",
+      "series": [
+        "review_ablation"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 8,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_8.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_8_both_e_nash",
+      "feasibility_mode": "smt-only"
+    },
+    {
+      "experiment_id": "robot_corridor_8_service_8_8_e_nash_gr1__hybrid",
+      "series": [
+        "review_ablation"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 8,
+        "a": 8,
+        "g": 8
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_service_8_8_8.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "gr1",
+      "expected_result": true,
+      "source_manifest": "final_temporal_v1.json",
+      "source_experiment_id": "robot_corridor_8_service_8_8_e_nash_gr1",
+      "feasibility_mode": "hybrid"
+    },
+    {
+      "experiment_id": "robot_corridor_8_service_8_8_e_nash_gr1__smt_only",
+      "series": [
+        "review_ablation"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 8,
+        "a": 8,
+        "g": 8
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_service_8_8_8.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "gr1",
+      "expected_result": true,
+      "source_manifest": "final_temporal_v1.json",
+      "source_experiment_id": "robot_corridor_8_service_8_8_e_nash_gr1",
+      "feasibility_mode": "smt-only"
+    },
+    {
+      "experiment_id": "robot_corridor_8_service_8_8_e_nash_ltl__hybrid",
+      "series": [
+        "review_ablation"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 8,
+        "a": 8,
+        "g": 8
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_service_8_8_8.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_temporal_v1.json",
+      "source_experiment_id": "robot_corridor_8_service_8_8_e_nash_ltl",
+      "feasibility_mode": "hybrid"
+    },
+    {
+      "experiment_id": "robot_corridor_8_service_8_8_e_nash_ltl__smt_only",
+      "series": [
+        "review_ablation"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 8,
+        "a": 8,
+        "g": 8
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_service_8_8_8.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_temporal_v1.json",
+      "source_experiment_id": "robot_corridor_8_service_8_8_e_nash_ltl",
+      "feasibility_mode": "smt-only"
+    }
+  ]
+}

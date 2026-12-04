@@ -216,7 +216,10 @@ def execute_one(entry, is_warmup, rep_index, run_id, out_dir, timeout_s, quiet_s
     cmd += ["--temporal-mode", entry.get("temporal_mode", "ltl")]
     if entry.get("feasibility_mode") is not None:
         cmd += ["--feasibility-mode", entry["feasibility_mode"]]
+    if witness_dir is None and entry.get("witness"):
+        witness_dir = os.path.join(out_dir, "witnesses")  # per-entry opt-in (review item 11)
     if witness_dir is not None:
+        os.makedirs(witness_dir, exist_ok=True)
         witness_path = os.path.join(witness_dir, f"{run_id}.json")
         cmd += ["--witness-out", witness_path]
     if entry.get("benchmark_family") is not None:

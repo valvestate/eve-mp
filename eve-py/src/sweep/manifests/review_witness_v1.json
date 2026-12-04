@@ -1,0 +1,601 @@
+{
+  "manifest_id": "review_witness_v1",
+  "description": "Item 11: every smoke, ROBOT-CORRIDOR and PUNISH-THRESHOLD entry of the paper's manifests, re-run once with --witness-out. Expected answers reused verbatim.",
+  "entries": [
+    {
+      "experiment_id": "smoke__robot_corridor_12_both_e_nash__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 12,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_12.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_package_smoke_v1.json",
+      "source_experiment_id": "smoke__robot_corridor_12_both_e_nash",
+      "witness": true
+    },
+    {
+      "experiment_id": "smoke__punish_threshold_2_n1_target_e_nash__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "PUNISH-THRESHOLD",
+      "benchmark_parameters": {
+        "d": 2,
+        "delta": -1,
+        "query": "target"
+      },
+      "instance_path": "experiments/final_v1/punish_threshold_2_n1.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false,
+      "source_manifest": "final_package_smoke_v1.json",
+      "source_experiment_id": "smoke__punish_threshold_2_n1_target_e_nash",
+      "witness": true
+    },
+    {
+      "experiment_id": "smoke__robot_corridor_8_service_2_2_e_nash_gr1__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {
+        "m": 8,
+        "a": 2,
+        "g": 2
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_service_8_2_2.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "gr1",
+      "expected_result": true,
+      "source_manifest": "final_package_smoke_v1.json",
+      "source_experiment_id": "smoke__robot_corridor_8_service_2_2_e_nash_gr1",
+      "witness": true
+    },
+    {
+      "experiment_id": "robot_corridor_2_both_nonemptiness__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 2,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_2.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_2_both_nonemptiness",
+      "witness": true
+    },
+    {
+      "experiment_id": "robot_corridor_2_both_e_nash__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 2,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_2.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_2_both_e_nash",
+      "witness": true
+    },
+    {
+      "experiment_id": "robot_corridor_2_both_a_nash__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 2,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_2.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_2_both_a_nash",
+      "witness": true
+    },
+    {
+      "experiment_id": "robot_corridor_4_both_nonemptiness__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 4,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_4.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_4_both_nonemptiness",
+      "witness": true
+    },
+    {
+      "experiment_id": "robot_corridor_4_both_e_nash__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 4,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_4.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_4_both_e_nash",
+      "witness": true
+    },
+    {
+      "experiment_id": "robot_corridor_4_both_a_nash__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 4,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_4.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_4_both_a_nash",
+      "witness": true
+    },
+    {
+      "experiment_id": "robot_corridor_6_both_nonemptiness__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 6,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_6.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_6_both_nonemptiness",
+      "witness": true
+    },
+    {
+      "experiment_id": "robot_corridor_6_both_e_nash__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 6,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_6.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_6_both_e_nash",
+      "witness": true
+    },
+    {
+      "experiment_id": "robot_corridor_6_both_a_nash__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 6,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_6.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_6_both_a_nash",
+      "witness": true
+    },
+    {
+      "experiment_id": "robot_corridor_8_both_nonemptiness__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 8,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_8.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_8_both_nonemptiness",
+      "witness": true
+    },
+    {
+      "experiment_id": "robot_corridor_8_both_e_nash__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 8,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_8.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_8_both_e_nash",
+      "witness": true
+    },
+    {
+      "experiment_id": "robot_corridor_8_both_a_nash__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 8,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_8.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_8_both_a_nash",
+      "witness": true
+    },
+    {
+      "experiment_id": "robot_corridor_12_both_nonemptiness__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 12,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_12.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_12_both_nonemptiness",
+      "witness": true
+    },
+    {
+      "experiment_id": "robot_corridor_12_both_e_nash__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 12,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_12.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_12_both_e_nash",
+      "witness": true
+    },
+    {
+      "experiment_id": "robot_corridor_12_both_a_nash__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 12,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_12.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_12_both_a_nash",
+      "witness": true
+    },
+    {
+      "experiment_id": "robot_corridor_16_both_nonemptiness__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 16,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_16.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_16_both_nonemptiness",
+      "witness": true
+    },
+    {
+      "experiment_id": "robot_corridor_16_both_e_nash__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 16,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_16.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_16_both_e_nash",
+      "witness": true
+    },
+    {
+      "experiment_id": "robot_corridor_16_both_a_nash__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 16,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_16.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_16_both_a_nash",
+      "witness": true
+    },
+    {
+      "experiment_id": "robot_corridor_20_both_nonemptiness__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 20,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_20.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_20_both_nonemptiness",
+      "witness": true
+    },
+    {
+      "experiment_id": "robot_corridor_20_both_e_nash__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 20,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_20.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_20_both_e_nash",
+      "witness": true
+    },
+    {
+      "experiment_id": "robot_corridor_20_both_a_nash__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 20,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_20.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_20_both_a_nash",
+      "witness": true
+    },
+    {
+      "experiment_id": "robot_corridor_24_both_nonemptiness__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 24,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_24.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_24_both_nonemptiness",
+      "witness": true
+    },
+    {
+      "experiment_id": "robot_corridor_24_both_e_nash__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 24,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_24.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_24_both_e_nash",
+      "witness": true
+    },
+    {
+      "experiment_id": "robot_corridor_24_both_a_nash__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 24,
+        "query": "both"
+      },
+      "instance_path": "experiments/final_v1/robot_corridor_24.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false,
+      "source_manifest": "final_robot_corridor_v1.json",
+      "source_experiment_id": "robot_corridor_24_both_a_nash",
+      "witness": true
+    },
+    {
+      "experiment_id": "punish_threshold_2_n1_target_e_nash__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "PUNISH-THRESHOLD",
+      "benchmark_parameters": {
+        "d": 2,
+        "delta": -1,
+        "query": "target"
+      },
+      "instance_path": "experiments/final_v1/punish_threshold_2_n1.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": false,
+      "source_manifest": "final_punishment_v1.json",
+      "source_experiment_id": "punish_threshold_2_n1_target_e_nash",
+      "witness": true
+    },
+    {
+      "experiment_id": "punish_threshold_2_0_target_e_nash__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "PUNISH-THRESHOLD",
+      "benchmark_parameters": {
+        "d": 2,
+        "delta": 0,
+        "query": "target"
+      },
+      "instance_path": "experiments/final_v1/punish_threshold_2_0.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_punishment_v1.json",
+      "source_experiment_id": "punish_threshold_2_0_target_e_nash",
+      "witness": true
+    },
+    {
+      "experiment_id": "punish_threshold_2_p1_target_e_nash__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "PUNISH-THRESHOLD",
+      "benchmark_parameters": {
+        "d": 2,
+        "delta": 1,
+        "query": "target"
+      },
+      "instance_path": "experiments/final_v1/punish_threshold_2_p1.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_punishment_v1.json",
+      "source_experiment_id": "punish_threshold_2_p1_target_e_nash",
+      "witness": true
+    },
+    {
+      "experiment_id": "punish_threshold_3_0_target_e_nash__witness",
+      "series": [
+        "review_witness"
+      ],
+      "benchmark_family": "PUNISH-THRESHOLD",
+      "benchmark_parameters": {
+        "d": 3,
+        "delta": 0,
+        "query": "target"
+      },
+      "instance_path": "experiments/final_v1/punish_threshold_3_0.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true,
+      "source_manifest": "final_punishment_v1.json",
+      "source_experiment_id": "punish_threshold_3_0_target_e_nash",
+      "witness": true
+    }
+  ]
+}
