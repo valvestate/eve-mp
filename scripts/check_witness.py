@@ -14,7 +14,7 @@ Uses none of the solver's own checks. It reads the .rml text directly and:
      (first matching (player, proposition, value) entry, file order) and the
      exact mean payoff over the period;
   3. checks the `property` formula on the lasso word with Spot
-     (spot.parse_word ... cycle{...}): it must hold for an E-Nash /
+     (spot.parse_word ... cycle{...}): it must hold for an E-Nash witness
      Non-Emptiness witness and fail for an A-Nash counterexample;
   4. optionally checks every player's mean payoff >= --min-payoff (an
      analytically known punishment value, e.g. 1/2 for ROBOT-CORRIDOR).
@@ -215,9 +215,26 @@ def main(argv=None):
         bound = Fraction(args.min_payoff)
         report['checks'][f'mean_payoff_at_least_{args.min_payoff}'] = all(v >= bound for v in mp.values())
 
-    # 3. the property on the lasso word, with Spot
+    # 3. the property on the lasso word, with Spot. Non-Emptiness asks about
+    # the temporal property `true` (any equilibrium), so for query 'n' the
+    # file's property is evaluated for information only and `true` is checked.
+    if w.get('query') == 'n':
+        report['file_property_holds_on_lasso_informational'] = None
+        info_f = to_spot(prop)
+        info_aut = spot.translate(info_f)
+        report['file_property_spot'] = str(info_f)
+        prop = 'true'
     f = to_spot(prop)
     aps = sorted(str(a) for a in spot.atomic_prop_collect(f))
+
+    def word_text_for(formula):
+        fa = sorted(str(a) for a in spot.atomic_prop_collect(formula))
+
+        def let(labs):
+            return '&'.join(a if a in labs else f'!{a}' for a in fa) if fa else 'true'
+        p_ = [let(labels[k]) for k in range(prefix_len)]
+        c_ = [let(labels[k]) for k in range(prefix_len, prefix_len + L)]
+        return '; '.join(p_ + [f'cycle{{{"; ".join(c_)}}}'])
 
     def letter(labs):
         return '&'.join(a if a in labs else f'!{a}' for a in aps) if aps else 'true'
@@ -231,6 +248,9 @@ def main(argv=None):
     report['property_holds_on_lasso'] = holds
     expect_holds = w.get('query') in ('e', 'n')
     report['checks']['property_as_expected'] = (holds == expect_holds)
+    if w.get('query') == 'n':
+        info_word = spot.parse_word(word_text_for(info_f), info_aut.get_dict())
+        report['file_property_holds_on_lasso_informational'] = info_aut.intersects(info_word.as_automaton())
 
     ok = all(report['checks'].values()) and not report['problems']
     report['all_ok'] = ok

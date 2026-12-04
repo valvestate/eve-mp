@@ -98,9 +98,14 @@ def ablation(out):
     header = ["instance", "mode", "verdict", "expected", "completed/total", "median wall (s)", "range wall (s)",
               "median feasibility time (s)", "median LP time (s)", "median fixed-support Z3 (s)",
               "median full-search Z3 (s)", "feasibility calls", "certified by fixed support",
-              "fallbacks to full search"]
+              "full search after failed certification", "full search, LP gave no candidate",
+              "calls on edgeless SCC"]
     table, by_inst = [], defaultdict(dict)
-    for eid, rr in g.items():
+    def percall(feas, pred):
+        vals = sorted(set(sum(1 for c in f.get("per_call", []) if pred(c)) for f in feas))
+        return "/".join(str(v) for v in vals)
+    for eid, rr in sorted(g.items(), key=lambda kv: (ents[kv[0]]["source_experiment_id"],
+                                                     ents[kv[0]]["feasibility_mode"])):
         e = ents[eid]
         inst = e["source_experiment_id"]
         mode = e["feasibility_mode"]
@@ -119,7 +124,11 @@ def ablation(out):
                       fmt(med([f.get("lp_time_s") for f in feas]), 3),
                       fmt(med([f.get("fixed_support_z3_time_s") for f in feas]), 3),
                       fmt(med([f.get("full_search_z3_time_s") for f in feas]), 3),
-                      counts("calls"), counts("fixed_support_sat"), counts("full_search_runs")])
+                      counts("calls"), counts("fixed_support_sat"),
+                      percall(feas, lambda c: c.get("candidate_proposed") and c.get("fixed_support_result") == "unsat"
+                              and c.get("full_search_ran")),
+                      percall(feas, lambda c: c.get("full_search_ran") and not c.get("candidate_proposed")),
+                      percall(feas, lambda c: c.get("edges") == 0)])
     notes = []
     for inst, modes in by_inst.items():
         if len(modes) == 2 and modes["hybrid"] and modes["smt-only"] and modes["hybrid"] != modes["smt-only"]:
@@ -178,7 +187,9 @@ def witness(out):
             c = checks.get(r["run_id"])
             table.append([r["experiment_id"].replace("__witness", ""), (w or {}).get("query", ""), verdict(r),
                           r["oracle_match"], "yes" if has else ("none (" + (w or {}).get("reason", "no file") + ")"),
-                          vl.get("valid") if has else "", ("PASS" if c["all_ok"] else "FAIL") if c else "",
+                          vl.get("valid") if has else "",
+                          ("n/a (no witness)" if c and c.get("all_ok") is None else
+                           ("PASS" if c["all_ok"] else "FAIL") if c else ""),
                           (w or {}).get("period_length", ""),
                           ", ".join(f"{p}={v}" for p, v in (w or {}).get("mean_payoff_over_period", {}).items()),
                           fmt(r["outer_wall_time_s"])])

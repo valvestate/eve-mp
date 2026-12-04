@@ -158,3 +158,18 @@ no answer is assumed. The runs are recorded as "no
 expected answer". If the answer is NO, the counterexample is exported with
 item 11, checked with `scripts/check_witness.py`, and explained in the
 report.
+
+## Erratum (added after the runs, 2026-12-04)
+
+The item 11 acceptance criterion above said the property must hold on
+**Non-Emptiness** witnesses. That is wrong. Non-Emptiness asks whether any
+equilibrium exists, i.e. it checks the temporal property `true`; the `.rml`
+file's property is not part of the question. The first independent check
+applied the file's property to Non-Emptiness witnesses and flagged
+`robot_corridor_6_both_nonemptiness`: its witness (R2 always wins, payoffs
+1/2 and 1) correctly does not satisfy GF progress_1 ∧ GF progress_2.
+`scripts/check_witness.py` was corrected to check `true` for query `n`, and
+reports the file's property for information only. All witnesses were
+re-checked. The first attempt is kept as
+`outputs/review_witness_v1/independent_checks/exports_attempt1_nonemptiness_criterion_bug.jsonl`.
+No expected verdict was changed.
