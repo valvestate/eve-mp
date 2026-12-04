@@ -192,6 +192,7 @@ def merge_checker_metrics(profile: Optional[dict], subprocess_wall_s: float,
     if checker["lp_time_available"]:
         checker["checker_non_lp_time_s"] = checker["checker_wall_time_s"] - checker["checker_lp_time_s"]
     bump(profile, "lp_calls", int(child_metrics.get("lp_calls", 0) or 0))
+    merge_feasibility_calls(profile, child_metrics.get("feasibility_calls"))
 
     def _accumulate(key, value):
         if value is None:
@@ -217,6 +218,62 @@ def merge_checker_metrics(profile: Optional[dict], subprocess_wall_s: float,
             value = child_metrics.get(key)
             if value is not None:
                 temporal[key] = (temporal.get(key) or 0) + value
+
+
+_FEASIBILITY_COUNT_KEYS = (
+    "calls", "candidates_proposed", "fixed_support_sat", "fixed_support_unsat",
+    "fixed_support_skipped", "full_search_runs", "full_search_sat", "full_search_unsat",
+)
+_FEASIBILITY_TIME_KEYS = (
+    ("lp_time_s", "lp_time_s"),
+    ("fixed_support_time_s", "fixed_support_z3_time_s"),
+    ("full_search_time_s", "full_search_z3_time_s"),
+    ("feasibility_time_s", "feasibility_time_s"),
+    ("total_time_s", "total_time_s"),
+)
+
+
+def new_feasibility_block(mode=None) -> dict:
+    """Empty aggregate for closed-walk feasibility calls (review item 9).
+    feasibility_time_s = LP + fixed-support Z3 + full Z3 search (+ graph
+    setup) per mscc_flow_feasibility call; total_time_s additionally
+    includes building and re-validating the lasso witness."""
+    block = {"mode": mode}
+    block.update({k: 0 for k in _FEASIBILITY_COUNT_KEYS})
+    block.update({out: 0.0 for _, out in _FEASIBILITY_TIME_KEYS})
+    block["per_call"] = []
+    return block
+
+
+def merge_feasibility_calls(profile: Optional[dict], calls):
+    """Fold the checker's per-call `feasibility_calls` list (written by
+    flow_lp.mscc_flow_feasibility when metrics are collected) into
+    profile['feasibility']. No-op if profile is None or the checker sent
+    no such list (e.g. no flow-LP call happened)."""
+    if profile is None or calls is None:
+        return
+    block = profile.get("feasibility")
+    if block is None:
+        block = profile["feasibility"] = new_feasibility_block()
+    for c in calls:
+        block["calls"] += 1
+        block["candidates_proposed"] += 1 if c.get("candidate_proposed") else 0
+        fs = c.get("fixed_support_result")
+        if fs == "sat":
+            block["fixed_support_sat"] += 1
+        elif fs == "unsat":
+            block["fixed_support_unsat"] += 1
+        else:
+            block["fixed_support_skipped"] += 1
+        if c.get("full_search_ran"):
+            block["full_search_runs"] += 1
+            if c.get("full_search_result") == "sat":
+                block["full_search_sat"] += 1
+            elif c.get("full_search_result") == "unsat":
+                block["full_search_unsat"] += 1
+        for src, out in _FEASIBILITY_TIME_KEYS:
+            block[out] += float(c.get(src) or 0.0)
+        block["per_call"].append(c)
 
 
 _QUERY_TYPE_ALIASES = {
@@ -352,4 +409,6 @@ def build_record(*, instance, query_type, result, total_wall_time_s,
         "counters": profile.get("counters", {}),
         "checker": profile.get("checker", {}),
         "temporal": profile.get("temporal", {}),
+        **({"feasibility": profile["feasibility"]} if "feasibility" in profile else {}),
+        **({"witness_summary": profile["witness_summary"]} if "witness_summary" in profile else {}),
     }

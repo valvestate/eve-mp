@@ -56,6 +56,7 @@ exact fractions.Fraction -- no float ever reaches a Z3 constraint here.
 from __future__ import annotations
 
 import math
+import time
 from dataclasses import dataclass, field
 from fractions import Fraction
 from typing import Callable, Dict, FrozenSet, Hashable, Iterable, List, Optional, Sequence, Set, Tuple
@@ -347,7 +348,8 @@ def check_exact_feasibility(vertices: Iterable[Vertex], edges: Sequence[Edge],
                              edge_weight: Callable[[Edge], Dict[str, object]],
                              bounds: Sequence[Bound],
                              required_witness_sets: Optional[Sequence[Set[Vertex]]] = None,
-                             candidate_support: Optional[Iterable[Edge]] = None) -> ExactFeasibilityResult:
+                             candidate_support: Optional[Iterable[Edge]] = None,
+                             stats: Optional[Dict[str, object]] = None) -> ExactFeasibilityResult:
     """The one common exact finite-memory feasibility API (see module
     docstring). `edge_weight(e)` may return int/Fraction/float values;
     they are converted once, up front, via to_exact_fraction -- every
@@ -360,11 +362,27 @@ def check_exact_feasibility(vertices: Iterable[Vertex], edges: Sequence[Edge],
     always falls through to the full exact search below, and a feasible
     one is still only accepted because the exact certification (not
     SciPy) said SAT.
+
+    `stats`, if given a dict (review instrumentation, default None = no
+    timers, no extra work), is filled in place with:
+      fixed_support_result: 'sat' | 'unsat' | 'skipped' ('skipped' = no
+          nonempty candidate was given; 'unsat' also covers a candidate
+          rejected before Z3 ran, see fixed_support_method);
+      fixed_support_method: the fixed-support ExactFeasibilityResult.method
+          ('fixed-support', 'fixed-support-unsat', 'fixed-support-disconnected',
+          'fixed-support-recurrence-miss') or None if skipped;
+      fixed_support_time_s, full_search_ran, full_search_result
+          ('sat' | 'unsat' | None), full_search_time_s.
+    It never influences the verdict.
     """
     vertices = list(dict.fromkeys(vertices))
     edges = list(dict.fromkeys(edges))
     required_witness_sets = [set(w) for w in (required_witness_sets or [])]
     bounds = [(var, to_exact_fraction(c)) for var, c in bounds]
+
+    if stats is not None:
+        stats.update(fixed_support_result='skipped', fixed_support_method=None, fixed_support_time_s=0.0,
+                     full_search_ran=False, full_search_result=None, full_search_time_s=0.0)
 
     if not edges:
         return ExactFeasibilityResult(feasible=False, method='no-edges')
@@ -374,11 +392,25 @@ def check_exact_feasibility(vertices: Iterable[Vertex], edges: Sequence[Edge],
     if candidate_support is not None:
         candidate = frozenset(e for e in candidate_support if e in weights)
         if candidate:
-            result = _certify_fixed_support(vertices, edges, weights, bounds, required_witness_sets, candidate)
+            if stats is None:
+                result = _certify_fixed_support(vertices, edges, weights, bounds, required_witness_sets, candidate)
+            else:
+                t0 = time.perf_counter()
+                result = _certify_fixed_support(vertices, edges, weights, bounds, required_witness_sets, candidate)
+                stats['fixed_support_time_s'] = time.perf_counter() - t0
+                stats['fixed_support_result'] = 'sat' if result.feasible else 'unsat'
+                stats['fixed_support_method'] = result.method
             if result.feasible:
                 return result
 
-    return _full_connected_support_search(vertices, edges, weights, bounds, required_witness_sets)
+    if stats is None:
+        return _full_connected_support_search(vertices, edges, weights, bounds, required_witness_sets)
+    t0 = time.perf_counter()
+    result = _full_connected_support_search(vertices, edges, weights, bounds, required_witness_sets)
+    stats['full_search_time_s'] = time.perf_counter() - t0
+    stats['full_search_ran'] = True
+    stats['full_search_result'] = 'sat' if result.feasible else 'unsat'
+    return result
 
 
 # ---------------------------------------------------------------------------

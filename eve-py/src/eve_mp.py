@@ -28,6 +28,7 @@ import argparse
 import contextlib
 import io
 import json
+import os
 import sys
 import time
 import traceback
@@ -45,6 +46,11 @@ from mean_payoff import (
 )
 from srml2lts import Arena2LTS
 from srmlutil import updateLabM
+
+# Must match ltl_lim_avg_checker/core/flow_lp.py (not imported from there:
+# that module lives in the checker subprocess's import tree, not this one).
+FEASIBILITY_MODES = ("hybrid", "smt-only")
+FEASIBILITY_MODE_ENV = "EVE_MP_FEASIBILITY_MODE"
 
 # label, generic-LTL-backend solver, direct-GR(1)-backend solver (None where
 # no _gr1 variant exists -- Non-Emptiness has none, see mean_payoff.py).
@@ -90,7 +96,7 @@ def load_game(file_path: str):
 
 def run(problem: str, file_path: str, quiet: bool = False, profile_out: str = None,
         benchmark_family: str = None, benchmark_parameters: dict = None,
-        temporal_mode: str = "ltl") -> bool:
+        temporal_mode: str = "ltl", feasibility_mode: str = None) -> bool:
     """Load file_path and solve `problem` ('e'/'a'/'n'). Returns the
     boolean verdict. With quiet=True, the solver's own (currently quite
     verbose -- see mean_payoff.py) progress output is captured and
@@ -114,7 +120,12 @@ def run(problem: str, file_path: str, quiet: bool = False, profile_out: str = No
     `temporal_mode`: 'ltl' (default -- identical solver selection to
     before this parameter existed) or 'gr1' (dispatches problem's direct
     GR(1)-backend solver instead, e.g. mean_payoff.solve_e_nash_mp_gr1 --
-    raises ValueError if problem has no such variant, i.e. 'n')."""
+    raises ValueError if problem has no such variant, i.e. 'n').
+
+    `feasibility_mode`: None (default -- environment untouched, so the
+    checker uses its own default, 'hybrid') or 'hybrid'/'smt-only' (review
+    ablation, see ltl_lim_avg_checker/core/flow_lp.py FEASIBILITY_MODES):
+    exported as EVE_MP_FEASIBILITY_MODE for the checker subprocess."""
     label, ltl_solver, gr1_solver = PROBLEMS[problem]
     if temporal_mode == "ltl":
         solver = ltl_solver
@@ -129,6 +140,11 @@ def run(problem: str, file_path: str, quiet: bool = False, profile_out: str = No
     else:
         raise ValueError(f"temporal_mode must be 'ltl' or 'gr1', got {temporal_mode!r}")
 
+    if feasibility_mode is not None:
+        if feasibility_mode not in FEASIBILITY_MODES:
+            raise ValueError(f"feasibility_mode must be one of {FEASIBILITY_MODES}, got {feasibility_mode!r}")
+        os.environ[FEASIBILITY_MODE_ENV] = feasibility_mode
+
     model_start = time.perf_counter()
     lts = load_game(file_path)
     model_elapsed = time.perf_counter() - model_start
@@ -140,6 +156,8 @@ def run(problem: str, file_path: str, quiet: bool = False, profile_out: str = No
     profile = mp_profiling.new_profile() if profile_out else None
     if profile is not None:
         profile['phases']['model_construction'] = model_elapsed
+        profile['feasibility'] = mp_profiling.new_feasibility_block(
+            os.environ.get(FEASIBILITY_MODE_ENV, "hybrid"))
 
     start = time.perf_counter()
     status, error, result = "success", None, None
@@ -209,6 +227,13 @@ def main(argv=None):
              "solve_a_nash_mp_gr1; Non-Emptiness has no GR(1) variant). Mirrors "
              "ltl_lim_avg_checker/main.py's own --temporal-mode flag.",
     )
+    parser.add_argument(
+        "--feasibility-mode", default="hybrid", choices=list(FEASIBILITY_MODES),
+        help="closed-walk feasibility check: 'hybrid' (default, unchanged: SciPy/HiGHS LP proposes "
+             "a support, Z3 certifies it, full Z3 connected-support search only as fallback) or "
+             "'smt-only' (review ablation: skip SciPy, run the full Z3 search directly). Passed to "
+             "the checker subprocess via EVE_MP_FEASIBILITY_MODE.",
+    )
     args = parser.parse_args(argv)
 
     benchmark_parameters = None
@@ -221,7 +246,8 @@ def main(argv=None):
 
     try:
         result = run(args.problem, args.file, args.quiet, args.profile_out,
-                     args.benchmark_family, benchmark_parameters, args.temporal_mode)
+                     args.benchmark_family, benchmark_parameters, args.temporal_mode,
+                     feasibility_mode=args.feasibility_mode)
     except ValueError as e:
         print(f"ERROR: {e}", file=sys.stderr)
         sys.exit(2)
