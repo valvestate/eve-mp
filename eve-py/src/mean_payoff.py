@@ -566,15 +566,31 @@ def compute_G_z(g, punishments, z_vector):
                     return False
         return True
 
-    valid_states = set()
-    secure_edges = []
-
+    secure_out = {}
     for v in g.vs:
         out_edges = [g.es[idx] for idx in g.incident(v, mode="out")]
         v_secure_edges = [e for e in out_edges if edge_is_secure(e, out_edges)]
         if v_secure_edges:
-            valid_states.add(v.index)
-            secure_edges.extend(v_secure_edges)
+            secure_out[v.index] = v_secure_edges
+
+    # Keep a state only while it has a secure edge INTO the kept set,
+    # iterated to the greatest fixpoint. Without this, a state whose only
+    # secure edges lead to dropped states stayed in G_z with no outgoing
+    # edge at all (e.g. medium_access_21, z = (P1:0, P2:1): init's only
+    # secure edge leads to a state with no secure edge), and the LTL+MP
+    # checker's QKS loader rejected the structure ("State s0 has no
+    # outgoing transitions") instead of the z-vector being skipped. Such a
+    # state lies on no infinite path of G_z, so removing it changes no
+    # answer; callers already skip z when init is not in G_z.
+    valid_states = set(secure_out)
+    changed = True
+    while changed:
+        changed = False
+        for v in list(valid_states):
+            if not any(e.target in valid_states for e in secure_out[v]):
+                valid_states.discard(v)
+                changed = True
+    secure_edges = [e for v in sorted(valid_states) for e in secure_out[v]]
 
     G_z = Graph(directed=True)
     old_to_new_map = {}
