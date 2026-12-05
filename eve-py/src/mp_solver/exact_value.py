@@ -109,11 +109,18 @@ def _solve_recursive(g: Graph, low: Fraction, high: Fraction, results: Dict) -> 
     a2 = _best_at_least(target, n, ceil_bound=high)
 
     # Every true value in this subgame has denominator <= n and lies in
-    # [low, high] (invariant maintained by the caller); a1/a2 both search
-    # exactly that space, so both must be found. A None here means the
-    # invariant was violated somewhere -- surface it loudly rather than
-    # silently falling back to an approximate value, which would defeat
-    # the purpose of an exact solver.
+    # [low, high] (invariant maintained by the caller). a1 can legitimately
+    # be missing when no such fraction lies in [low, midpoint] (e.g.
+    # [8/3, 3] with n = 2: only 3 qualifies), and symmetrically a2; then
+    # every possible value is on the other side, so the one threshold that
+    # exists is used for both (a1 == a2: V_lt / V_eq / V_gt is still an
+    # exact three-way split and nothing can lie strictly between). Only
+    # both missing means the invariant was violated -- surface it loudly
+    # rather than silently falling back to an approximate value.
+    if a1 is None:
+        a1 = a2
+    elif a2 is None:
+        a2 = a1
     if a1 is None or a2 is None:
         raise AssertionError(
             f"_solve_recursive: could not find a1/a2 in [{low}, {high}] with "
@@ -122,7 +129,10 @@ def _solve_recursive(g: Graph, low: Fraction, high: Fraction, results: Dict) -> 
         )
 
     V_lt, V_eq1, V_rest1 = partition_by_threshold_fraction(g, a1)
-    V_lt2, V_eq2, V_gt = partition_by_threshold_fraction(g, a2)
+    if a2 == a1:
+        V_lt2, V_eq2, V_gt = V_lt, set(), V_rest1
+    else:
+        V_lt2, V_eq2, V_gt = partition_by_threshold_fraction(g, a2)
 
     # Sanity check on the Farey-neighbour guarantee: nothing should be
     # strictly between a1 and a2 (i.e. > a1 and < a2 simultaneously).
@@ -169,4 +179,112 @@ def solve_mean_payoff_exact(g: Graph) -> Dict:
     high = Fraction(W)
 
     _solve_recursive(g, low, high, results)
+    return results
+
+
+def solve_mean_payoff_exact_scc(g: Graph) -> Dict:
+    """Same contract and result as solve_mean_payoff_exact ({vid: Fraction},
+    Brim owner convention), computed one strongly connected component at a
+    time, sinks of the component DAG first.
+
+    Soundness: mean payoff ignores any finite prefix, and a play that
+    leaves a component C never comes back to it. So the value of v in C
+    equals its value in the game restricted to C in which every edge
+    leaving C is redirected to a fresh sink whose self-loop carries the
+    (already computed, exact) value of the edge's target -- the weight on
+    the exit edge itself is transient and irrelevant. Exit values are
+    rationals; all weights of that subgame are multiplied by the lcm D of
+    their denominators (values scale by D), solved with
+    solve_mean_payoff_exact, and divided by D again.
+
+    A single vertex without a self-loop is never revisited, so its value
+    is directly the best exit value for its owner (owner 0, Brim's MAX
+    role: max; owner 1: min).
+
+    Why: Algorithm 2's denominator bound and SEPM's M_G grow with the
+    size of the graph being solved; EVE's punishment games are often
+    mostly acyclic (e.g. Praline's power control / medium access), so
+    solving each small component separately avoids most of that cost.
+    """
+    _ensure_vertex_ids(g)
+    results: Dict = {}
+    n = len(g.vs)
+    if n == 0:
+        return results
+
+    membership = g.connected_components(mode="strong").membership
+    k = max(membership) + 1
+    comps = [[] for _ in range(k)]
+    for idx, c in enumerate(membership):
+        comps[c].append(idx)
+
+    out = [[] for _ in range(n)]
+    for (src, tgt), w in zip(g.get_edgelist(), g.es['weight']):
+        out[src].append((tgt, w))
+
+    # Kahn's algorithm on the component DAG, then process in reverse
+    # topological order (a component only after every component it exits to).
+    succ_comps = [set() for _ in range(k)]
+    indeg = [0] * k
+    for idx in range(n):
+        for tgt, _ in out[idx]:
+            a, b = membership[idx], membership[tgt]
+            if a != b and b not in succ_comps[a]:
+                succ_comps[a].add(b)
+                indeg[b] += 1
+    order = [c for c in range(k) if indeg[c] == 0]
+    for c in order:
+        for d in succ_comps[c]:
+            indeg[d] -= 1
+            if indeg[d] == 0:
+                order.append(d)
+    if len(order) != k:
+        raise AssertionError("solve_mean_payoff_exact_scc: component graph is not a DAG")
+
+    vids = g.vs['vid']
+    owners = g.vs['owner']
+    value = [None] * n  # Fraction per vertex index, filled component by component
+
+    for c in reversed(order):
+        members = comps[c]
+        if len(members) == 1 and all(t != members[0] for t, _ in out[members[0]]):
+            v = members[0]
+            vals = [value[t] for t, _ in out[v]]
+            if not vals:
+                raise ValueError("solve_mean_payoff_exact_scc: vertex without outgoing edges")
+            value[v] = max(vals) if owners[v] == 0 else min(vals)
+            continue
+
+        local = {idx: i for i, idx in enumerate(members)}
+        exit_vals = sorted({value[t] for idx in members for t, _ in out[idx] if t not in local})
+        D = 1
+        for x in exit_vals:
+            D = D * x.denominator // math.gcd(D, x.denominator)
+        sink_of = {x: len(members) + j for j, x in enumerate(exit_vals)}
+
+        sub = Graph(directed=True)
+        sub.add_vertices(len(members) + len(exit_vals))
+        sub.vs['owner'] = [owners[idx] for idx in members] + [0] * len(exit_vals)
+        sub.vs['label'] = [f"m{i}" for i in range(len(members))] + [f"sink{j}" for j in range(len(exit_vals))]
+        sub.vs['vid'] = list(range(len(members) + len(exit_vals)))
+        edges, weights = [], []
+        for idx in members:
+            for tgt, w in out[idx]:
+                if tgt in local:
+                    edges.append((local[idx], local[tgt]))
+                    weights.append(w * D)
+                else:
+                    edges.append((local[idx], sink_of[value[tgt]]))
+                    weights.append(0)
+        for x, s in sink_of.items():
+            edges.append((s, s))
+            weights.append(int(x * D))
+        sub.add_edges(edges)
+        sub.es['weight'] = weights
+        sub_vals = solve_mean_payoff_exact(sub)
+        for idx in members:
+            value[idx] = sub_vals[local[idx]] / D
+
+    for idx in range(n):
+        results[vids[idx]] = value[idx]
     return results

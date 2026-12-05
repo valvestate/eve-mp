@@ -16,7 +16,7 @@ from igraph import Graph
 import mp_profiling
 import parsrml as game_spec
 from mp_solver.energy_games import eve_to_brim_owner
-from mp_solver.exact_value import solve_mean_payoff_exact
+from mp_solver.exact_value import solve_mean_payoff_exact_scc
 from srmlutil import productInit, getValuation
 
 # mp_solver.value_iteration.solve_mp_game_exact (the old lcm(1..|V|)-bound,
@@ -473,7 +473,8 @@ def solve_mean_payoff_game(g: Graph) -> Dict[int, Fraction]:
     only (see mp_solver/test_exact_value.py).
     """
     brim_g = eve_to_brim_owner(g)  # also assigns g.vs['vid'] in place (idempotent)
-    raw_values = solve_mean_payoff_exact(brim_g)  # {vid: Fraction}
+    # Same values as solve_mean_payoff_exact, one SCC at a time (see its docstring).
+    raw_values = solve_mean_payoff_exact_scc(brim_g)  # {vid: Fraction}
 
     game_values = {}
     for v in g.vs:
