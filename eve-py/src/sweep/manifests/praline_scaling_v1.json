@@ -1,0 +1,804 @@
+{
+  "manifest_id": "praline_scaling_v1",
+  "description": "Praline's 2-player examples scaled past the published constants.",
+  "entries": [
+    {
+      "experiment_id": "praline_power_control_2p_L3__ne",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-POWER-CONTROL",
+      "benchmark_parameters": {
+        "players": 2,
+        "levelMax": 3,
+        "formula": "true",
+        "praline_source": "power_control_22.game with the constant set to 3"
+      },
+      "instance_path": "experiments/praline_v1/praline_power_control_2p_L3__ne.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "an equilibrium exists",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_power_control_2p_L3__e_f_g_hi_110",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-POWER-CONTROL",
+      "benchmark_parameters": {
+        "players": 2,
+        "levelMax": 3,
+        "formula": "F G hi_110",
+        "praline_source": "power_control_22.game with the constant set to 3"
+      },
+      "instance_path": "experiments/praline_v1/praline_power_control_2p_L3__e_f_g_hi_110.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "an equilibrium ends in a state where every payoff is >= 110",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_power_control_2p_L3__e_f_g_hi_78",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-POWER-CONTROL",
+      "benchmark_parameters": {
+        "players": 2,
+        "levelMax": 3,
+        "formula": "F G hi_78",
+        "praline_source": "power_control_22.game with the constant set to 3"
+      },
+      "instance_path": "experiments/praline_v1/praline_power_control_2p_L3__e_f_g_hi_78.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "the worst equilibrium (minimum payoff 78) qualifies",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_power_control_2p_L3__e_f_g_hi_111",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-POWER-CONTROL",
+      "benchmark_parameters": {
+        "players": 2,
+        "levelMax": 3,
+        "formula": "F G hi_111",
+        "praline_source": "power_control_22.game with the constant set to 3"
+      },
+      "instance_path": "experiments/praline_v1/praline_power_control_2p_L3__e_f_g_hi_111.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": false,
+      "oracle_reason": "no equilibrium has every payoff >= 111 (110 is the best minimum payoff)",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_power_control_2p_L3__a_f_g_hi_110",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-POWER-CONTROL",
+      "benchmark_parameters": {
+        "players": 2,
+        "levelMax": 3,
+        "formula": "F G hi_110",
+        "praline_source": "power_control_22.game with the constant set to 3"
+      },
+      "instance_path": "experiments/praline_v1/praline_power_control_2p_L3__a_f_g_hi_110.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": false,
+      "oracle_reason": "some equilibrium has a payoff 78 < 110",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_power_control_2p_L3__a_f_g_hi_78",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-POWER-CONTROL",
+      "benchmark_parameters": {
+        "players": 2,
+        "levelMax": 3,
+        "formula": "F G hi_78",
+        "praline_source": "power_control_22.game with the constant set to 3"
+      },
+      "instance_path": "experiments/praline_v1/praline_power_control_2p_L3__a_f_g_hi_78.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "every equilibrium has every payoff >= 78",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_power_control_2p_L4__ne",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-POWER-CONTROL",
+      "benchmark_parameters": {
+        "players": 2,
+        "levelMax": 4,
+        "formula": "true",
+        "praline_source": "power_control_22.game with the constant set to 4"
+      },
+      "instance_path": "experiments/praline_v1/praline_power_control_2p_L4__ne.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "an equilibrium exists",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_power_control_2p_L4__e_f_g_hi_110",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-POWER-CONTROL",
+      "benchmark_parameters": {
+        "players": 2,
+        "levelMax": 4,
+        "formula": "F G hi_110",
+        "praline_source": "power_control_22.game with the constant set to 4"
+      },
+      "instance_path": "experiments/praline_v1/praline_power_control_2p_L4__e_f_g_hi_110.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "an equilibrium ends in a state where every payoff is >= 110",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_power_control_2p_L4__e_f_g_hi_65",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-POWER-CONTROL",
+      "benchmark_parameters": {
+        "players": 2,
+        "levelMax": 4,
+        "formula": "F G hi_65",
+        "praline_source": "power_control_22.game with the constant set to 4"
+      },
+      "instance_path": "experiments/praline_v1/praline_power_control_2p_L4__e_f_g_hi_65.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "the worst equilibrium (minimum payoff 65) qualifies",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_power_control_2p_L4__e_f_g_hi_111",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-POWER-CONTROL",
+      "benchmark_parameters": {
+        "players": 2,
+        "levelMax": 4,
+        "formula": "F G hi_111",
+        "praline_source": "power_control_22.game with the constant set to 4"
+      },
+      "instance_path": "experiments/praline_v1/praline_power_control_2p_L4__e_f_g_hi_111.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": false,
+      "oracle_reason": "no equilibrium has every payoff >= 111 (110 is the best minimum payoff)",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_power_control_2p_L4__a_f_g_hi_110",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-POWER-CONTROL",
+      "benchmark_parameters": {
+        "players": 2,
+        "levelMax": 4,
+        "formula": "F G hi_110",
+        "praline_source": "power_control_22.game with the constant set to 4"
+      },
+      "instance_path": "experiments/praline_v1/praline_power_control_2p_L4__a_f_g_hi_110.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": false,
+      "oracle_reason": "some equilibrium has a payoff 65 < 110",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_power_control_2p_L4__a_f_g_hi_65",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-POWER-CONTROL",
+      "benchmark_parameters": {
+        "players": 2,
+        "levelMax": 4,
+        "formula": "F G hi_65",
+        "praline_source": "power_control_22.game with the constant set to 4"
+      },
+      "instance_path": "experiments/praline_v1/praline_power_control_2p_L4__a_f_g_hi_65.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "every equilibrium has every payoff >= 65",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_power_control_2p_L5__ne",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-POWER-CONTROL",
+      "benchmark_parameters": {
+        "players": 2,
+        "levelMax": 5,
+        "formula": "true",
+        "praline_source": "power_control_22.game with the constant set to 5"
+      },
+      "instance_path": "experiments/praline_v1/praline_power_control_2p_L5__ne.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "an equilibrium exists",
+      "measured_reps": 1
+    },
+    {
+      "experiment_id": "praline_power_control_2p_L5__e_f_g_hi_110",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-POWER-CONTROL",
+      "benchmark_parameters": {
+        "players": 2,
+        "levelMax": 5,
+        "formula": "F G hi_110",
+        "praline_source": "power_control_22.game with the constant set to 5"
+      },
+      "instance_path": "experiments/praline_v1/praline_power_control_2p_L5__e_f_g_hi_110.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "an equilibrium ends in a state where every payoff is >= 110",
+      "measured_reps": 1
+    },
+    {
+      "experiment_id": "praline_power_control_2p_L5__e_f_g_hi_56",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-POWER-CONTROL",
+      "benchmark_parameters": {
+        "players": 2,
+        "levelMax": 5,
+        "formula": "F G hi_56",
+        "praline_source": "power_control_22.game with the constant set to 5"
+      },
+      "instance_path": "experiments/praline_v1/praline_power_control_2p_L5__e_f_g_hi_56.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "the worst equilibrium (minimum payoff 56) qualifies",
+      "measured_reps": 1
+    },
+    {
+      "experiment_id": "praline_power_control_2p_L5__e_f_g_hi_111",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-POWER-CONTROL",
+      "benchmark_parameters": {
+        "players": 2,
+        "levelMax": 5,
+        "formula": "F G hi_111",
+        "praline_source": "power_control_22.game with the constant set to 5"
+      },
+      "instance_path": "experiments/praline_v1/praline_power_control_2p_L5__e_f_g_hi_111.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": false,
+      "oracle_reason": "no equilibrium has every payoff >= 111 (110 is the best minimum payoff)",
+      "measured_reps": 1
+    },
+    {
+      "experiment_id": "praline_power_control_2p_L5__a_f_g_hi_110",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-POWER-CONTROL",
+      "benchmark_parameters": {
+        "players": 2,
+        "levelMax": 5,
+        "formula": "F G hi_110",
+        "praline_source": "power_control_22.game with the constant set to 5"
+      },
+      "instance_path": "experiments/praline_v1/praline_power_control_2p_L5__a_f_g_hi_110.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": false,
+      "oracle_reason": "some equilibrium has a payoff 56 < 110",
+      "measured_reps": 1
+    },
+    {
+      "experiment_id": "praline_power_control_2p_L5__a_f_g_hi_56",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-POWER-CONTROL",
+      "benchmark_parameters": {
+        "players": 2,
+        "levelMax": 5,
+        "formula": "F G hi_56",
+        "praline_source": "power_control_22.game with the constant set to 5"
+      },
+      "instance_path": "experiments/praline_v1/praline_power_control_2p_L5__a_f_g_hi_56.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "every equilibrium has every payoff >= 56",
+      "measured_reps": 1
+    },
+    {
+      "experiment_id": "praline_medium_access_2p_E2__ne",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-MEDIUM-ACCESS",
+      "benchmark_parameters": {
+        "players": 2,
+        "energy": 2,
+        "formula": "true",
+        "praline_source": "medium_access_21.game with the constant set to 2"
+      },
+      "instance_path": "experiments/praline_v1/praline_medium_access_2p_E2__ne.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "an equilibrium exists",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_medium_access_2p_E2__e_f_g_hi_2",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-MEDIUM-ACCESS",
+      "benchmark_parameters": {
+        "players": 2,
+        "energy": 2,
+        "formula": "F G hi_2",
+        "praline_source": "medium_access_21.game with the constant set to 2"
+      },
+      "instance_path": "experiments/praline_v1/praline_medium_access_2p_E2__e_f_g_hi_2.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "an equilibrium ends in a state where every payoff is >= 2",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_medium_access_2p_E2__e_f_g_hi_3",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-MEDIUM-ACCESS",
+      "benchmark_parameters": {
+        "players": 2,
+        "energy": 2,
+        "formula": "F G hi_3",
+        "praline_source": "medium_access_21.game with the constant set to 2"
+      },
+      "instance_path": "experiments/praline_v1/praline_medium_access_2p_E2__e_f_g_hi_3.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": false,
+      "oracle_reason": "no equilibrium has every payoff >= 3 (2 is the best minimum payoff)",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_medium_access_2p_E2__a_f_g_hi_2",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-MEDIUM-ACCESS",
+      "benchmark_parameters": {
+        "players": 2,
+        "energy": 2,
+        "formula": "F G hi_2",
+        "praline_source": "medium_access_21.game with the constant set to 2"
+      },
+      "instance_path": "experiments/praline_v1/praline_medium_access_2p_E2__a_f_g_hi_2.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "every equilibrium has every payoff >= 2",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_medium_access_2p_E3__ne",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-MEDIUM-ACCESS",
+      "benchmark_parameters": {
+        "players": 2,
+        "energy": 3,
+        "formula": "true",
+        "praline_source": "medium_access_21.game with the constant set to 3"
+      },
+      "instance_path": "experiments/praline_v1/praline_medium_access_2p_E3__ne.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "an equilibrium exists",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_medium_access_2p_E3__e_f_g_hi_3",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-MEDIUM-ACCESS",
+      "benchmark_parameters": {
+        "players": 2,
+        "energy": 3,
+        "formula": "F G hi_3",
+        "praline_source": "medium_access_21.game with the constant set to 3"
+      },
+      "instance_path": "experiments/praline_v1/praline_medium_access_2p_E3__e_f_g_hi_3.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "an equilibrium ends in a state where every payoff is >= 3",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_medium_access_2p_E3__e_f_g_hi_4",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-MEDIUM-ACCESS",
+      "benchmark_parameters": {
+        "players": 2,
+        "energy": 3,
+        "formula": "F G hi_4",
+        "praline_source": "medium_access_21.game with the constant set to 3"
+      },
+      "instance_path": "experiments/praline_v1/praline_medium_access_2p_E3__e_f_g_hi_4.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": false,
+      "oracle_reason": "no equilibrium has every payoff >= 4 (3 is the best minimum payoff)",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_medium_access_2p_E3__a_f_g_hi_3",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-MEDIUM-ACCESS",
+      "benchmark_parameters": {
+        "players": 2,
+        "energy": 3,
+        "formula": "F G hi_3",
+        "praline_source": "medium_access_21.game with the constant set to 3"
+      },
+      "instance_path": "experiments/praline_v1/praline_medium_access_2p_E3__a_f_g_hi_3.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "every equilibrium has every payoff >= 3",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_medium_access_2p_E4__ne",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-MEDIUM-ACCESS",
+      "benchmark_parameters": {
+        "players": 2,
+        "energy": 4,
+        "formula": "true",
+        "praline_source": "medium_access_21.game with the constant set to 4"
+      },
+      "instance_path": "experiments/praline_v1/praline_medium_access_2p_E4__ne.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "an equilibrium exists",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_medium_access_2p_E4__e_f_g_hi_4",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-MEDIUM-ACCESS",
+      "benchmark_parameters": {
+        "players": 2,
+        "energy": 4,
+        "formula": "F G hi_4",
+        "praline_source": "medium_access_21.game with the constant set to 4"
+      },
+      "instance_path": "experiments/praline_v1/praline_medium_access_2p_E4__e_f_g_hi_4.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "an equilibrium ends in a state where every payoff is >= 4",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_medium_access_2p_E4__e_f_g_hi_5",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-MEDIUM-ACCESS",
+      "benchmark_parameters": {
+        "players": 2,
+        "energy": 4,
+        "formula": "F G hi_5",
+        "praline_source": "medium_access_21.game with the constant set to 4"
+      },
+      "instance_path": "experiments/praline_v1/praline_medium_access_2p_E4__e_f_g_hi_5.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": false,
+      "oracle_reason": "no equilibrium has every payoff >= 5 (4 is the best minimum payoff)",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_medium_access_2p_E4__a_f_g_hi_4",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-MEDIUM-ACCESS",
+      "benchmark_parameters": {
+        "players": 2,
+        "energy": 4,
+        "formula": "F G hi_4",
+        "praline_source": "medium_access_21.game with the constant set to 4"
+      },
+      "instance_path": "experiments/praline_v1/praline_medium_access_2p_E4__a_f_g_hi_4.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "every equilibrium has every payoff >= 4",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_medium_access_2p_E5__ne",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-MEDIUM-ACCESS",
+      "benchmark_parameters": {
+        "players": 2,
+        "energy": 5,
+        "formula": "true",
+        "praline_source": "medium_access_21.game with the constant set to 5"
+      },
+      "instance_path": "experiments/praline_v1/praline_medium_access_2p_E5__ne.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "an equilibrium exists",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_medium_access_2p_E5__e_f_g_hi_5",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-MEDIUM-ACCESS",
+      "benchmark_parameters": {
+        "players": 2,
+        "energy": 5,
+        "formula": "F G hi_5",
+        "praline_source": "medium_access_21.game with the constant set to 5"
+      },
+      "instance_path": "experiments/praline_v1/praline_medium_access_2p_E5__e_f_g_hi_5.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "an equilibrium ends in a state where every payoff is >= 5",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_medium_access_2p_E5__e_f_g_hi_6",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-MEDIUM-ACCESS",
+      "benchmark_parameters": {
+        "players": 2,
+        "energy": 5,
+        "formula": "F G hi_6",
+        "praline_source": "medium_access_21.game with the constant set to 5"
+      },
+      "instance_path": "experiments/praline_v1/praline_medium_access_2p_E5__e_f_g_hi_6.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": false,
+      "oracle_reason": "no equilibrium has every payoff >= 6 (5 is the best minimum payoff)",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_medium_access_2p_E5__a_f_g_hi_5",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-MEDIUM-ACCESS",
+      "benchmark_parameters": {
+        "players": 2,
+        "energy": 5,
+        "formula": "F G hi_5",
+        "praline_source": "medium_access_21.game with the constant set to 5"
+      },
+      "instance_path": "experiments/praline_v1/praline_medium_access_2p_E5__a_f_g_hi_5.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "every equilibrium has every payoff >= 5",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_medium_access_2p_E6__ne",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-MEDIUM-ACCESS",
+      "benchmark_parameters": {
+        "players": 2,
+        "energy": 6,
+        "formula": "true",
+        "praline_source": "medium_access_21.game with the constant set to 6"
+      },
+      "instance_path": "experiments/praline_v1/praline_medium_access_2p_E6__ne.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "an equilibrium exists",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_medium_access_2p_E6__e_f_g_hi_6",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-MEDIUM-ACCESS",
+      "benchmark_parameters": {
+        "players": 2,
+        "energy": 6,
+        "formula": "F G hi_6",
+        "praline_source": "medium_access_21.game with the constant set to 6"
+      },
+      "instance_path": "experiments/praline_v1/praline_medium_access_2p_E6__e_f_g_hi_6.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "an equilibrium ends in a state where every payoff is >= 6",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_medium_access_2p_E6__e_f_g_hi_7",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-MEDIUM-ACCESS",
+      "benchmark_parameters": {
+        "players": 2,
+        "energy": 6,
+        "formula": "F G hi_7",
+        "praline_source": "medium_access_21.game with the constant set to 6"
+      },
+      "instance_path": "experiments/praline_v1/praline_medium_access_2p_E6__e_f_g_hi_7.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": false,
+      "oracle_reason": "no equilibrium has every payoff >= 7 (6 is the best minimum payoff)",
+      "measured_reps": 5
+    },
+    {
+      "experiment_id": "praline_medium_access_2p_E6__a_f_g_hi_6",
+      "series": [
+        "praline"
+      ],
+      "benchmark_family": "PRALINE-MEDIUM-ACCESS",
+      "benchmark_parameters": {
+        "players": 2,
+        "energy": 6,
+        "formula": "F G hi_6",
+        "praline_source": "medium_access_21.game with the constant set to 6"
+      },
+      "instance_path": "experiments/praline_v1/praline_medium_access_2p_E6__a_f_g_hi_6.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "every equilibrium has every payoff >= 6",
+      "measured_reps": 5
+    }
+  ]
+}

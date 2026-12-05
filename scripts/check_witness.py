@@ -15,7 +15,8 @@ Uses none of the solver's own checks. It reads the .rml text directly and:
      exact mean payoff over the period;
   3. checks the `property` formula on the lasso word with Spot
      (spot.parse_word ... cycle{...}): it must hold for an E-Nash witness
-     Non-Emptiness witness and fail for an A-Nash counterexample;
+     and fail for an A-Nash counterexample; for Non-Emptiness the property
+     asked is `true` (the file's property is reported for information);
   4. optionally checks every player's mean payoff >= --min-payoff (an
      analytically known punishment value, e.g. 1/2 for ROBOT-CORRIDOR).
 
