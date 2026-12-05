@@ -62,12 +62,27 @@ def guardEval(s, mdl):
     return enabled
 
 
+_PARSED_UPDATES = {}
+
+
+def _parsed_update(u):
+    """eval(u) for an environment update string, computed once per distinct
+    string. envTransition used to re-eval the same (possibly very long)
+    string for every state. The cached items are never mutated: callers
+    of envTransition only read them (dict(...)/without_keys copies)."""
+    items = _PARSED_UPDATES.get(u)
+    if items is None:
+        items = tuple(eval(u).items())
+        _PARSED_UPDATES[u] = items
+    return items
+
+
 def envTransition(s, env):
     enabled = []
     commands = []
     for u in env[4]:
         #            print ('updates',u)
-        for command in eval(u).items():
+        for command in _parsed_update(u):
             gEvaluation = parse_rpn(s, command[1]['guard'])
             #                print gEvaluation
             if gEvaluation:

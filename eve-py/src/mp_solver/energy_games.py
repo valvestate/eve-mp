@@ -40,6 +40,7 @@ translation happens -- the SEPM core never looks at 'player' at all, so it
 cannot silently inherit an orientation mistake from the adapter.
 """
 import math
+from collections import deque
 from fractions import Fraction
 from typing import Dict, Set, Tuple, Union
 
@@ -162,7 +163,78 @@ def _lift_value(owner: int, progs):
 
 
 def solve_sepm(g: Graph) -> Dict:
-    """Brim et al. Algorithm 1: Small Energy Progress Measures.
+    """Brim et al. Algorithm 1: Small Energy Progress Measures, worklist
+    version (same contract and same result as _solve_sepm_sweep).
+
+    g's vertices must carry an integer 'owner' attribute (0 or 1, Brim's
+    own convention -- see the module docstring) and its edges an integer
+    'weight' attribute. Returns {vid: value} keyed by the STABLE vertex
+    id (see _ensure_vertex_ids -- assigned here if g doesn't already
+    have one), value in {0, ..., M_G} or the TOP sentinel.
+
+    f starts at the bottom element 0 everywhere and a vertex is lifted
+    only when it is on the worklist; whenever f(v) changes, v's
+    predecessors (the only vertices whose lift reads f(v)) are queued
+    again. Lift is monotone, so this chaotic iteration from bottom reaches
+    the same least fixed point as the full synchronous sweeps of
+    _solve_sepm_sweep (Brim et al. present Algorithm 1 this way), but each
+    lift costs O(out-degree) and is only redone when an input changed.
+    Internally TOP is the integer M_G + 1 (never a reachable finite
+    value), mapped back to the TOP sentinel on return.
+    """
+    n = len(g.vs)
+    if n == 0:
+        return {}
+
+    _ensure_vertex_ids(g)
+    M_G = compute_bound(g)
+    INF = M_G + 1
+    vids = list(g.vs['vid'])
+    owners = list(g.vs['owner'])
+    succ = [[] for _ in range(n)]
+    pred = [[] for _ in range(n)]
+    for (src, tgt), w in zip(g.get_edgelist(), g.es['weight']):
+        succ[src].append((tgt, w))
+        pred[tgt].append(src)
+
+    f = [0] * n
+    queue = deque(range(n))
+    queued = [True] * n
+    while queue:
+        v = queue.popleft()
+        queued[v] = False
+        is_min = owners[v] == 0
+        new_val = INF if is_min else 0
+        for tgt, w in succ[v]:
+            ft = f[tgt]
+            if ft == INF:
+                p = INF
+            else:
+                p = ft - w
+                if p < 0:
+                    p = 0
+                elif p > M_G:
+                    p = INF
+            if is_min:
+                if p < new_val:
+                    new_val = p
+            elif p > new_val:
+                new_val = p
+        if new_val != f[v]:
+            f[v] = new_val
+            for u in pred[v]:
+                if not queued[u]:
+                    queued[u] = True
+                    queue.append(u)
+
+    return {vids[i]: (TOP if f[i] == INF else f[i]) for i in range(n)}
+
+
+def _solve_sepm_sweep(g: Graph) -> Dict:
+    """REFERENCE ONLY (differential tests): the original full-sweep SEPM,
+    kept verbatim apart from its name. Production code uses solve_sepm.
+
+    Brim et al. Algorithm 1: Small Energy Progress Measures.
 
     g's vertices must carry an integer 'owner' attribute (0 or 1, Brim's
     own convention -- see the module docstring) and its edges an integer
