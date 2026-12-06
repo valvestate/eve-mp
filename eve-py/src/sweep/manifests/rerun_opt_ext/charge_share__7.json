@@ -1,0 +1,57 @@
+{
+  "manifest_id": "rerun_opt_ext__charge_share__7",
+  "description": "rerun_opt_extension_v1: charge_share at size 7",
+  "entries": [
+    {
+      "experiment_id": "charge_share_2_7_nonemptiness",
+      "benchmark_family": "CHARGE-SHARE",
+      "benchmark_parameters": {
+        "n": 2,
+        "b": 7,
+        "query": "nonempty"
+      },
+      "instance_path": "experiments/rerun_opt_ext_v1/charge_share_2_7_nonempty.rml",
+      "query_type": "nonemptiness",
+      "expected_result": true,
+      "series": [
+        "rerun_opt_extension"
+      ],
+      "fixture_status": "present",
+      "temporal_mode": "ltl"
+    },
+    {
+      "experiment_id": "charge_share_2_7_e_nash_both_work_ltl",
+      "benchmark_family": "CHARGE-SHARE",
+      "benchmark_parameters": {
+        "n": 2,
+        "b": 7,
+        "query": "both_work"
+      },
+      "instance_path": "experiments/rerun_opt_ext_v1/charge_share_2_7_both_work.rml",
+      "query_type": "e_nash",
+      "expected_result": true,
+      "series": [
+        "rerun_opt_extension"
+      ],
+      "fixture_status": "present",
+      "temporal_mode": "ltl"
+    },
+    {
+      "experiment_id": "charge_share_2_7_a_nash_both_work_ltl",
+      "benchmark_family": "CHARGE-SHARE",
+      "benchmark_parameters": {
+        "n": 2,
+        "b": 7,
+        "query": "both_work"
+      },
+      "instance_path": "experiments/rerun_opt_ext_v1/charge_share_2_7_both_work.rml",
+      "query_type": "a_nash",
+      "expected_result": true,
+      "series": [
+        "rerun_opt_extension"
+      ],
+      "fixture_status": "present",
+      "temporal_mode": "ltl"
+    }
+  ]
+}

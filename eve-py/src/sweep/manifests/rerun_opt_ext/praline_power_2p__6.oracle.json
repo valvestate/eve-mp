@@ -1,0 +1,156 @@
+{
+  "states": 49,
+  "praline_edges": 169,
+  "distinct_successor_pairs": 169,
+  "eve_mp_action_edges": 196,
+  "eventually_constant": true,
+  "actions_inferable": true,
+  "v_best": 110,
+  "v_worst": 50,
+  "hi_values": [
+    50,
+    110,
+    111
+  ],
+  "instance": "praline_power_control_2p_L6",
+  "family": "power_control",
+  "players": 2,
+  "constant": 6,
+  "source": "power_control_22.game with the constant set to 6",
+  "equilibrium_payoffs": [
+    [
+      131,
+      76
+    ],
+    [
+      131,
+      58
+    ],
+    [
+      110,
+      110
+    ],
+    [
+      98,
+      73
+    ],
+    [
+      97,
+      60
+    ],
+    [
+      94,
+      94
+    ],
+    [
+      94,
+      51
+    ],
+    [
+      78,
+      78
+    ],
+    [
+      78,
+      64
+    ],
+    [
+      77,
+      55
+    ],
+    [
+      76,
+      131
+    ],
+    [
+      73,
+      98
+    ],
+    [
+      65,
+      65
+    ],
+    [
+      65,
+      56
+    ],
+    [
+      64,
+      78
+    ],
+    [
+      60,
+      97
+    ],
+    [
+      58,
+      131
+    ],
+    [
+      56,
+      65
+    ],
+    [
+      56,
+      56
+    ],
+    [
+      56,
+      50
+    ],
+    [
+      55,
+      77
+    ],
+    [
+      51,
+      94
+    ],
+    [
+      50,
+      56
+    ]
+  ],
+  "initial_punishment": [
+    50,
+    50
+  ],
+  "queries": [
+    {
+      "query": "nonemptiness",
+      "formula": "true",
+      "expected": true,
+      "reason": "an equilibrium exists"
+    },
+    {
+      "query": "e_nash",
+      "formula": "F G hi_110",
+      "expected": true,
+      "reason": "an equilibrium ends in a state where every payoff is >= 110"
+    },
+    {
+      "query": "e_nash",
+      "formula": "F G hi_50",
+      "expected": true,
+      "reason": "the worst equilibrium (minimum payoff 50) qualifies"
+    },
+    {
+      "query": "e_nash",
+      "formula": "F G hi_111",
+      "expected": false,
+      "reason": "no equilibrium has every payoff >= 111 (110 is the best minimum payoff)"
+    },
+    {
+      "query": "a_nash",
+      "formula": "F G hi_110",
+      "expected": false,
+      "reason": "some equilibrium has a payoff 50 < 110"
+    },
+    {
+      "query": "a_nash",
+      "formula": "F G hi_50",
+      "expected": true,
+      "reason": "every equilibrium has every payoff >= 50"
+    }
+  ]
+}
