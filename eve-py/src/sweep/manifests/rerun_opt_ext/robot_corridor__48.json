@@ -1,0 +1,54 @@
+{
+  "manifest_id": "rerun_opt_ext__robot_corridor__48",
+  "description": "rerun_opt_extension_v1: robot_corridor at size 48",
+  "entries": [
+    {
+      "experiment_id": "robot_corridor_48_both_nonemptiness",
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 48,
+        "query": "both"
+      },
+      "instance_path": "experiments/rerun_opt_ext_v1/robot_corridor_48.rml",
+      "query_type": "nonemptiness",
+      "expected_result": true,
+      "series": [
+        "rerun_opt_extension"
+      ],
+      "fixture_status": "present",
+      "temporal_mode": "ltl"
+    },
+    {
+      "experiment_id": "robot_corridor_48_both_e_nash",
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 48,
+        "query": "both"
+      },
+      "instance_path": "experiments/rerun_opt_ext_v1/robot_corridor_48.rml",
+      "query_type": "e_nash",
+      "expected_result": true,
+      "series": [
+        "rerun_opt_extension"
+      ],
+      "fixture_status": "present",
+      "temporal_mode": "ltl"
+    },
+    {
+      "experiment_id": "robot_corridor_48_both_a_nash",
+      "benchmark_family": "ROBOT-CORRIDOR",
+      "benchmark_parameters": {
+        "m": 48,
+        "query": "both"
+      },
+      "instance_path": "experiments/rerun_opt_ext_v1/robot_corridor_48.rml",
+      "query_type": "a_nash",
+      "expected_result": false,
+      "series": [
+        "rerun_opt_extension"
+      ],
+      "fixture_status": "present",
+      "temporal_mode": "ltl"
+    }
+  ]
+}

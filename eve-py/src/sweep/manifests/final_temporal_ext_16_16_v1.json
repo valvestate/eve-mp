@@ -1,0 +1,27 @@
+{
+  "manifest_id": "final_temporal_ext_16_16_v1",
+  "entries": [
+    {
+      "experiment_id": "robot_corridor_16_service_16_16_e_nash_ltl",
+      "series": ["C2-ext"],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {"m": 16, "a": 16, "g": 16},
+      "instance_path": "experiments/final_v1/robot_corridor_service_16_16_16.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "expected_result": true
+    },
+    {
+      "experiment_id": "robot_corridor_16_service_16_16_e_nash_gr1",
+      "series": ["C2-ext"],
+      "benchmark_family": "ROBOT-CORRIDOR-SERVICE",
+      "benchmark_parameters": {"m": 16, "a": 16, "g": 16},
+      "instance_path": "experiments/final_v1/robot_corridor_service_16_16_16.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "gr1",
+      "expected_result": true
+    }
+  ]
+}

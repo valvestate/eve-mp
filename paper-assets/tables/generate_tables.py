@@ -44,7 +44,7 @@ def main():
             counts["matched"] += 1
         else:
             parameters = json.loads(attempts[0]["benchmark_parameters"])
-            assert family == "CHARGE-SHARE" and parameters["n"] == 2 and parameters["b"] in (2, 3)
+            assert family == "CHARGE-SHARE" and parameters["n"] == 2 and parameters["b"] in (2, 3, 4)  # rerun_opt: b=4 Non-Emptiness now completes
             assert all(r["observed_result"] == "True" for r in completed)
             counts["analytical"] += 1
     lines = [

@@ -434,7 +434,10 @@ def check_gr1(qks: QuantitativeKripkeStructure, spec: GR1RecurrenceSpec,
             return {'feasible': True}
         if collect_metrics:
             t0 = time.perf_counter()
-        result = mscc_flow_feasibility(adapter, scc, mp_bounds or [], required_witness_sets)
+        result = mscc_flow_feasibility(
+            adapter, scc, mp_bounds or [], required_witness_sets,
+            call_stats=(metrics.setdefault('feasibility_calls', []) if collect_metrics else None),
+        )
         if collect_metrics:
             metrics['flow_lp_time'] += time.perf_counter() - t0
             metrics['lp_calls'] += 1
@@ -600,7 +603,10 @@ def check_gr1_violation(qks: QuantitativeKripkeStructure, spec: GR1RecurrenceSpe
             return {'feasible': True}
         if collect_metrics:
             t0 = time.perf_counter()
-        result = mscc_flow_feasibility(adapter, scc, mp_bounds or [], required_witness_sets)
+        result = mscc_flow_feasibility(
+            adapter, scc, mp_bounds or [], required_witness_sets,
+            call_stats=(metrics.setdefault('feasibility_calls', []) if collect_metrics else None),
+        )
         if collect_metrics:
             metrics['flow_lp_time'] += time.perf_counter() - t0
             metrics['lp_calls'] += 1

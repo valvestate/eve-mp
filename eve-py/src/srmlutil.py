@@ -28,10 +28,23 @@ def jointEnabled(action):
 '''returns list of variables that are true'''
 
 
+_LITERALS = {}
+
+
+def _literal_items(var):
+    """ast.literal_eval(var).items(), parsed once per distinct string (the
+    same few '{name: bool}' strings recur for every state). Read-only."""
+    items = _LITERALS.get(var)
+    if items is None:
+        items = tuple(ast.literal_eval(var).items())
+        _LITERALS[var] = items
+    return items
+
+
 def getValuation(s):
     invert_dict = {}
     for var in s:
-        for k, v in ast.literal_eval(var).items():
+        for k, v in _literal_items(var):
             invert_dict[v] = invert_dict.get(v, [])
             invert_dict[v].append(k)
     #    print (invert_dict.get(True))
@@ -62,13 +75,35 @@ def guardEval(s, mdl):
     return enabled
 
 
+_PARSED_UPDATES = {}
+
+
+def _parsed_update(u):
+    """eval(u) for an environment update string, computed once per distinct
+    string. envTransition used to re-eval the same (possibly very long)
+    string for every state. The cached items are never mutated: callers
+    of envTransition only read them (dict(...)/without_keys copies)."""
+    items = _PARSED_UPDATES.get(u)
+    if items is None:
+        items = tuple(eval(u).items())
+        _PARSED_UPDATES[u] = items
+    return items
+
+
 def envTransition(s, env):
     enabled = []
     commands = []
+    # parse_rpn only tests `str(l) in s`; a frozenset answers that exactly
+    # like the list does, in O(1). Keep s itself when it is not iterable/
+    # hashable (e.g. None), so parse_rpn's TypeError path is unchanged.
+    try:
+        s_lookup = frozenset(s)
+    except TypeError:
+        s_lookup = s
     for u in env[4]:
         #            print ('updates',u)
-        for command in eval(u).items():
-            gEvaluation = parse_rpn(s, command[1]['guard'])
+        for command in _parsed_update(u):
+            gEvaluation = parse_rpn(s_lookup, command[1]['guard'])
             #                print gEvaluation
             if gEvaluation:
                 commands.append(command)

@@ -28,6 +28,7 @@ import argparse
 import contextlib
 import io
 import json
+import os
 import sys
 import time
 import traceback
@@ -45,6 +46,11 @@ from mean_payoff import (
 )
 from srml2lts import Arena2LTS
 from srmlutil import updateLabM
+
+# Must match ltl_lim_avg_checker/core/flow_lp.py (not imported from there:
+# that module lives in the checker subprocess's import tree, not this one).
+FEASIBILITY_MODES = ("hybrid", "smt-only")
+FEASIBILITY_MODE_ENV = "EVE_MP_FEASIBILITY_MODE"
 
 # label, generic-LTL-backend solver, direct-GR(1)-backend solver (None where
 # no _gr1 variant exists -- Non-Emptiness has none, see mean_payoff.py).
@@ -90,7 +96,7 @@ def load_game(file_path: str):
 
 def run(problem: str, file_path: str, quiet: bool = False, profile_out: str = None,
         benchmark_family: str = None, benchmark_parameters: dict = None,
-        temporal_mode: str = "ltl") -> bool:
+        temporal_mode: str = "ltl", feasibility_mode: str = None, witness_out: str = None) -> bool:
     """Load file_path and solve `problem` ('e'/'a'/'n'). Returns the
     boolean verdict. With quiet=True, the solver's own (currently quite
     verbose -- see mean_payoff.py) progress output is captured and
@@ -114,7 +120,17 @@ def run(problem: str, file_path: str, quiet: bool = False, profile_out: str = No
     `temporal_mode`: 'ltl' (default -- identical solver selection to
     before this parameter existed) or 'gr1' (dispatches problem's direct
     GR(1)-backend solver instead, e.g. mean_payoff.solve_e_nash_mp_gr1 --
-    raises ValueError if problem has no such variant, i.e. 'n')."""
+    raises ValueError if problem has no such variant, i.e. 'n').
+
+    `feasibility_mode`: None (default -- environment untouched, so the
+    checker uses its own default, 'hybrid') or 'hybrid'/'smt-only' (review
+    ablation, see ltl_lim_avg_checker/core/flow_lp.py FEASIBILITY_MODES):
+    exported as EVE_MP_FEASIBILITY_MODE for the checker subprocess.
+
+    `witness_out`: None (default -- solver called exactly as before) or a
+    path: the solver is additionally given a `witness` dict to fill (review
+    item 11, see witness_export.py), written there as JSON, and a short
+    summary is printed."""
     label, ltl_solver, gr1_solver = PROBLEMS[problem]
     if temporal_mode == "ltl":
         solver = ltl_solver
@@ -129,6 +145,11 @@ def run(problem: str, file_path: str, quiet: bool = False, profile_out: str = No
     else:
         raise ValueError(f"temporal_mode must be 'ltl' or 'gr1', got {temporal_mode!r}")
 
+    if feasibility_mode is not None:
+        if feasibility_mode not in FEASIBILITY_MODES:
+            raise ValueError(f"feasibility_mode must be one of {FEASIBILITY_MODES}, got {feasibility_mode!r}")
+        os.environ[FEASIBILITY_MODE_ENV] = feasibility_mode
+
     model_start = time.perf_counter()
     lts = load_game(file_path)
     model_elapsed = time.perf_counter() - model_start
@@ -140,20 +161,44 @@ def run(problem: str, file_path: str, quiet: bool = False, profile_out: str = No
     profile = mp_profiling.new_profile() if profile_out else None
     if profile is not None:
         profile['phases']['model_construction'] = model_elapsed
+        profile['feasibility'] = mp_profiling.new_feasibility_block(
+            os.environ.get(FEASIBILITY_MODE_ENV, "hybrid"))
+
+    solver_kwargs = {}
+    if profile_out:
+        solver_kwargs['profile'] = profile
+    witness = None
+    if witness_out:
+        witness = {}
+        solver_kwargs['witness'] = witness
 
     start = time.perf_counter()
     status, error, result = "success", None, None
     try:
         if quiet:
             with contextlib.redirect_stdout(io.StringIO()):
-                result = solver(lts, profile=profile) if profile_out else solver(lts)
+                result = solver(lts, **solver_kwargs)
         else:
-            result = solver(lts, profile=profile) if profile_out else solver(lts)
+            result = solver(lts, **solver_kwargs)
     except Exception as e:
         status, error = "error", str(e)
         raise
     finally:
         elapsed = time.perf_counter() - start
+        if witness_out and status == "success":
+            witness_record = {'instance': file_path, 'problem': label, 'temporal_mode': temporal_mode,
+                              'feasibility_mode': os.environ.get(FEASIBILITY_MODE_ENV, "hybrid"),
+                              **witness}
+            with open(witness_out, 'w') as f:
+                json.dump(witness_record, f, indent=1, default=str)
+            if profile is not None:
+                vl = witness.get('validate_lasso') or {}
+                profile['witness_summary'] = {
+                    'path': witness_out,
+                    'has_witness': 'steps' in witness,
+                    'error': witness.get('error'),
+                    'validate_lasso_valid': vl.get('valid') if vl else None,
+                }
         if profile_out:
             provenance = mp_profiling.git_provenance()
             record = mp_profiling.build_record(
@@ -174,6 +219,11 @@ def run(problem: str, file_path: str, quiet: bool = False, profile_out: str = No
                 json.dump(record, f, indent=2)
 
     print(f"\n{label}: {'YES' if result else 'NO'}  ({elapsed:.4f}s)")
+    if witness_out:
+        import witness_export
+        for line in witness_export.summary_lines(witness):
+            print(line)
+        print(f"Witness written to {witness_out}")
     return result
 
 
@@ -209,6 +259,20 @@ def main(argv=None):
              "solve_a_nash_mp_gr1; Non-Emptiness has no GR(1) variant). Mirrors "
              "ltl_lim_avg_checker/main.py's own --temporal-mode flag.",
     )
+    parser.add_argument(
+        "--feasibility-mode", default="hybrid", choices=list(FEASIBILITY_MODES),
+        help="closed-walk feasibility check: 'hybrid' (default, unchanged: SciPy/HiGHS LP proposes "
+             "a support, Z3 certifies it, full Z3 connected-support search only as fallback) or "
+             "'smt-only' (review ablation: skip SciPy, run the full Z3 search directly). Passed to "
+             "the checker subprocess via EVE_MP_FEASIBILITY_MODE.",
+    )
+    parser.add_argument(
+        "--witness-out", metavar="PATH", default=None,
+        help="review item 11: write a JSON witness (E-Nash/Non-Emptiness YES: an equilibrium "
+             "outcome; A-Nash NO: a counterexample) as an arena-state lasso with labels, action "
+             "profiles, exact payoffs, z and the validate_lasso result, and print a short summary. "
+             "Off by default.",
+    )
     args = parser.parse_args(argv)
 
     benchmark_parameters = None
@@ -221,7 +285,8 @@ def main(argv=None):
 
     try:
         result = run(args.problem, args.file, args.quiet, args.profile_out,
-                     args.benchmark_family, benchmark_parameters, args.temporal_mode)
+                     args.benchmark_family, benchmark_parameters, args.temporal_mode,
+                     feasibility_mode=args.feasibility_mode, witness_out=args.witness_out)
     except ValueError as e:
         print(f"ERROR: {e}", file=sys.stderr)
         sys.exit(2)

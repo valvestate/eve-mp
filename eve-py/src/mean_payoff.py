@@ -16,7 +16,7 @@ from igraph import Graph
 import mp_profiling
 import parsrml as game_spec
 from mp_solver.energy_games import eve_to_brim_owner
-from mp_solver.exact_value import solve_mean_payoff_exact
+from mp_solver.exact_value import solve_mean_payoff_exact_scc
 from srmlutil import productInit, getValuation
 
 # mp_solver.value_iteration.solve_mp_game_exact (the old lcm(1..|V|)-bound,
@@ -74,11 +74,14 @@ def to_ltllim_syntax(formula):
     return formula.replace('[]', 'G').replace('<>', 'F')
 
 
-def solve_e_nash_mp(lts: Graph, profile: dict = None):
-    return _solve_mp_existence(lts, to_ltllim_syntax(''.join(game_spec.propFormula)), profile=profile)
+def solve_e_nash_mp(lts: Graph, profile: dict = None, witness: dict = None):
+    if witness is None:
+        return _solve_mp_existence(lts, to_ltllim_syntax(''.join(game_spec.propFormula)), profile=profile)
+    return _solve_mp_existence(lts, to_ltllim_syntax(''.join(game_spec.propFormula)), profile=profile,
+                               witness=witness, _query='e')
 
 
-def solve_mp_nonemptiness(lts: Graph, profile: dict = None):
+def solve_mp_nonemptiness(lts: Graph, profile: dict = None, witness: dict = None):
     """MP NON-EMPTINESS: does at least one Nash-equilibrium-consistent
     outcome exist at all, regardless of any temporal winning condition?
 
@@ -95,10 +98,13 @@ def solve_mp_nonemptiness(lts: Graph, profile: dict = None):
     solve_mp_nonemptiness(lts) is False precisely when every A-Nash query
     on lts is vacuously True regardless of phi.
     """
-    return _solve_mp_existence(lts, "true", profile=profile)
+    if witness is None:
+        return _solve_mp_existence(lts, "true", profile=profile)
+    return _solve_mp_existence(lts, "true", profile=profile, witness=witness, _query='n')
 
 
-def _solve_mp_existence(lts: Graph, game_property: str, profile: dict = None):
+def _solve_mp_existence(lts: Graph, game_property: str, profile: dict = None, witness: dict = None,
+                        _query: str = None):
     """Shared existence-check pipeline behind solve_e_nash_mp (real
     game_property) and solve_mp_nonemptiness (game_property="true"): is
     there a z-vector whose G[z] has a fair path satisfying
@@ -156,7 +162,8 @@ def _solve_mp_existence(lts: Graph, game_property: str, profile: dict = None):
         # the checker its negation and read SAT as "yes, satisfiable".
         negated_formula = f"!({e_nash_property})"
         mp_profiling.set_formula_size(profile, negated_formula)
-        returncode, stdout, stderr = _checked_run(run_limavg_checker, qks, negated_formula, profile, 'ltl')
+        wkw, wpath = _witness_request(witness)
+        returncode, stdout, stderr = _checked_run(run_limavg_checker, qks, negated_formula, profile, 'ltl', **wkw)
 
         if stdout:
             print(stdout)
@@ -165,9 +172,12 @@ def _solve_mp_existence(lts: Graph, game_property: str, profile: dict = None):
 
         if _checker_verdict(returncode, stdout, stderr, z_vector, _LTL_RESULT_LINES):
             print(f"  ✓ Property is SATISFIABLE for z_vector {z_vector}")
+            _witness_collect(witness, wpath, _query, True, 'ltl', z_vector, punishments, lts, G_z, qks)
             return True
+        _witness_discard(wpath)
 
     print(f"  ✗ Property is UNSATISFIABLE")
+    _witness_none(witness, _query, False, 'ltl')
     return False
 
 
@@ -193,7 +203,7 @@ def _checker_verdict(returncode, stdout, stderr, z_vector, result_lines):
     )
 
 
-def solve_a_nash_mp(lts: Graph, profile: dict = None):
+def solve_a_nash_mp(lts: Graph, profile: dict = None, witness: dict = None):
     with mp_profiling.phase(profile, 'punishment_value'):
         punishments = find_punishment_values(lts)
     mp_profiling.bump(profile, 'punishment_value_calls', len(punishments))
@@ -240,7 +250,8 @@ def solve_a_nash_mp(lts: Graph, profile: dict = None):
         # negation and read SAT as "yes, a counterexample exists".
         negated_formula = f"!({negated_game_property})"
         mp_profiling.set_formula_size(profile, negated_formula)
-        returncode, stdout, stderr = _checked_run(run_limavg_checker, qks, negated_formula, profile, 'ltl')
+        wkw, wpath = _witness_request(witness)
+        returncode, stdout, stderr = _checked_run(run_limavg_checker, qks, negated_formula, profile, 'ltl', **wkw)
 
         if stdout:
             print(stdout)
@@ -249,9 +260,12 @@ def solve_a_nash_mp(lts: Graph, profile: dict = None):
 
         if _checker_verdict(returncode, stdout, stderr, z_vector, _LTL_RESULT_LINES):
             print(f"  ✗ Property is UNSATISFIABLE")
+            _witness_collect(witness, wpath, 'a', False, 'ltl', z_vector, punishments, lts, G_z, qks)
             return False
+        _witness_discard(wpath)
 
     print(f"  ✓ all equilibrium are SATISFIABLE ")
+    _witness_none(witness, 'a', True, 'ltl')
     return True
 
 
@@ -459,7 +473,8 @@ def solve_mean_payoff_game(g: Graph) -> Dict[int, Fraction]:
     only (see mp_solver/test_exact_value.py).
     """
     brim_g = eve_to_brim_owner(g)  # also assigns g.vs['vid'] in place (idempotent)
-    raw_values = solve_mean_payoff_exact(brim_g)  # {vid: Fraction}
+    # Same values as solve_mean_payoff_exact, one SCC at a time (see its docstring).
+    raw_values = solve_mean_payoff_exact_scc(brim_g)  # {vid: Fraction}
 
     game_values = {}
     for v in g.vs:
@@ -551,15 +566,31 @@ def compute_G_z(g, punishments, z_vector):
                     return False
         return True
 
-    valid_states = set()
-    secure_edges = []
-
+    secure_out = {}
     for v in g.vs:
         out_edges = [g.es[idx] for idx in g.incident(v, mode="out")]
         v_secure_edges = [e for e in out_edges if edge_is_secure(e, out_edges)]
         if v_secure_edges:
-            valid_states.add(v.index)
-            secure_edges.extend(v_secure_edges)
+            secure_out[v.index] = v_secure_edges
+
+    # Keep a state only while it has a secure edge INTO the kept set,
+    # iterated to the greatest fixpoint. Without this, a state whose only
+    # secure edges lead to dropped states stayed in G_z with no outgoing
+    # edge at all (e.g. medium_access_21, z = (P1:0, P2:1): init's only
+    # secure edge leads to a state with no secure edge), and the LTL+MP
+    # checker's QKS loader rejected the structure ("State s0 has no
+    # outgoing transitions") instead of the z-vector being skipped. Such a
+    # state lies on no infinite path of G_z, so removing it changes no
+    # answer; callers already skip z when init is not in G_z.
+    valid_states = set(secure_out)
+    changed = True
+    while changed:
+        changed = False
+        for v in list(valid_states):
+            if not any(e.target in valid_states for e in secure_out[v]):
+                valid_states.discard(v)
+                changed = True
+    secure_edges = [e for v in sorted(valid_states) for e in secure_out[v]]
 
     G_z = Graph(directed=True)
     old_to_new_map = {}
@@ -600,7 +631,7 @@ def get_punishment_value(state_id: int, punishment_dict: Dict[int, Fraction]):
     return punishment_dict.get(state_id, float('inf'))
 
 
-def run_limavg_checker(qks_dict, formula, quiet=True, metrics_out=None):
+def run_limavg_checker(qks_dict, formula, quiet=True, metrics_out=None, witness_out=None):
     """`metrics_out`, if given a file path, is passed straight through as
     ltl_lim_avg_checker/main.py's own --metrics-out flag (see there) --
     default None omits the flag entirely, identical subprocess command
@@ -622,6 +653,8 @@ def run_limavg_checker(qks_dict, formula, quiet=True, metrics_out=None):
         cmd.append("--quiet")
     if metrics_out:
         cmd += ["--metrics-out", metrics_out]
+    if witness_out:
+        cmd += ["--witness-out", witness_out]
     cmd.append(formula)
 
     proc = subprocess.Popen(
@@ -638,7 +671,7 @@ def run_limavg_checker(qks_dict, formula, quiet=True, metrics_out=None):
 
 
 def run_limavg_checker_gr1(qks_dict, formula, mp_constraint=None, gr1_check="satisfy", quiet=True,
-                            metrics_out=None):
+                            metrics_out=None, witness_out=None):
     """Same subprocess mechanism as run_limavg_checker, but dispatches
     ltl_lim_avg_checker/main.py's --temporal-mode gr1 path (direct SCC +
     flow-LP, core/gr1_checker.py) instead of its default generic-LTL
@@ -674,6 +707,8 @@ def run_limavg_checker_gr1(qks_dict, formula, mp_constraint=None, gr1_check="sat
         cmd.append("--quiet")
     if metrics_out:
         cmd += ["--metrics-out", metrics_out]
+    if witness_out:
+        cmd += ["--witness-out", witness_out]
     cmd.append(formula)
 
     proc = subprocess.Popen(
@@ -742,6 +777,55 @@ def _checked_run(checker_fn, qks, formula, profile, temporal_mode, **checker_kwa
     return returncode, stdout, stderr
 
 
+def _witness_request(witness):
+    """Review item 11. ({}, None) when no witness was requested (the
+    default), so the checker call is exactly the original one; otherwise a
+    fresh temp path for the checker's --witness-out."""
+    if witness is None:
+        return {}, None
+    fd, path = tempfile.mkstemp(suffix=".witness.json")
+    os.close(fd)
+    os.remove(path)  # the checker creates it only on a SAT/VIOLATED verdict
+    return {"witness_out": path}, path
+
+
+def _witness_discard(path):
+    if path is not None:
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+
+
+def _witness_collect(witness, path, query, verdict, temporal_mode, z_vector, punishments, lts, G_z, qks):
+    if witness is None:
+        return
+    import witness_export
+    try:
+        witness.update(witness_export.build_record(
+            checker_witness_path=path, query=query, verdict=verdict, temporal_mode=temporal_mode,
+            z_vector=z_vector, punishments=punishments, lts=lts, G_z=G_z, qks=qks, game_spec=game_spec,
+            get_valuation_from_label=get_valuation_from_label, get_state_payoff=get_state_payoff,
+        ))
+    except Exception as e:  # export is diagnostic only; the verdict stands
+        import traceback
+        witness.update({'query': query, 'verdict': verdict, 'temporal_mode': temporal_mode,
+                        'error': f'witness export failed: {type(e).__name__}: {e}',
+                        'traceback': traceback.format_exc()})
+    finally:
+        _witness_discard(path)
+
+
+def _witness_none(witness, query, verdict, temporal_mode):
+    if witness is None:
+        return
+    reason = {('e', False): 'E-Nash NO has no witness lasso',
+              ('n', False): 'Non-Emptiness NO has no witness lasso',
+              ('a', True): 'A-Nash YES has no counterexample lasso'}.get((query, verdict), 'no witness')
+    witness.update({'query': query, 'verdict': verdict, 'temporal_mode': temporal_mode,
+                    'witness': None, 'reason': reason})
+
+
 def _mp_constraint_text(z_vector: dict) -> str:
     """z_vector formatted as the '(LimInfAvg(var)>=c) ∧ (LimInfAvg(var)>=c) ...'
     conjunction flow_lp.extract_supported_fragment requires (NOT '&&' --
@@ -754,7 +838,7 @@ def _mp_constraint_text(z_vector: dict) -> str:
     )
 
 
-def solve_e_nash_mp_gr1(lts: Graph, profile: dict = None):
+def solve_e_nash_mp_gr1(lts: Graph, profile: dict = None, witness: dict = None):
     """E-Nash via the direct GR(1) backend: the SAME punishment/z-vector/
     G[z] existence pipeline as solve_e_nash_mp (find_punishment_values,
     generate_z_vectors, compute_G_z, convert_gz_to_qks all reused
@@ -791,9 +875,10 @@ def solve_e_nash_mp_gr1(lts: Graph, profile: dict = None):
 
         mp_constraint = _mp_constraint_text(z_vector)
         print(f"\nChecking property (GR(1) mode): {game_property}  [mp_constraint={mp_constraint}]")
+        wkw, wpath = _witness_request(witness)
         returncode, stdout, stderr = _checked_run(
             run_limavg_checker_gr1, qks, game_property, profile, 'gr1',
-            mp_constraint=mp_constraint, gr1_check="satisfy",
+            mp_constraint=mp_constraint, gr1_check="satisfy", **wkw,
         )
         if stdout:
             print(stdout)
@@ -802,13 +887,16 @@ def solve_e_nash_mp_gr1(lts: Graph, profile: dict = None):
 
         if _checker_verdict(returncode, stdout, stderr, z_vector, _LTL_RESULT_LINES):
             print(f"  ✓ Property is SATISFIABLE for z_vector {z_vector}")
+            _witness_collect(witness, wpath, 'e', True, 'gr1', z_vector, punishments, lts, G_z, qks)
             return True
+        _witness_discard(wpath)
 
     print(f"  ✗ Property is UNSATISFIABLE")
+    _witness_none(witness, 'e', False, 'gr1')
     return False
 
 
-def solve_a_nash_mp_gr1(lts: Graph, profile: dict = None):
+def solve_a_nash_mp_gr1(lts: Graph, profile: dict = None, witness: dict = None):
     """A-Nash via the direct GR(1) backend, mirroring solve_a_nash_mp's
     z-vector counterexample search exactly, but asking
     run_limavg_checker_gr1 (gr1_check="violate") directly whether some
@@ -846,9 +934,10 @@ def solve_a_nash_mp_gr1(lts: Graph, profile: dict = None):
         mp_constraint = _mp_constraint_text(z_vector)
         print(f"\nChecking a-nash property (GR(1) mode, violation search): {game_property}  "
               f"[mp_constraint={mp_constraint}]")
+        wkw, wpath = _witness_request(witness)
         returncode, stdout, stderr = _checked_run(
             run_limavg_checker_gr1, qks, game_property, profile, 'gr1',
-            mp_constraint=mp_constraint, gr1_check="violate",
+            mp_constraint=mp_constraint, gr1_check="violate", **wkw,
         )
         if stdout:
             print(stdout)
@@ -857,9 +946,12 @@ def solve_a_nash_mp_gr1(lts: Graph, profile: dict = None):
 
         if _checker_verdict(returncode, stdout, stderr, z_vector, _GR1_VIOLATE_RESULT_LINES):
             print(f"  ✗ Property is VIOLATED by some z-secure computation")
+            _witness_collect(witness, wpath, 'a', False, 'gr1', z_vector, punishments, lts, G_z, qks)
             return False
+        _witness_discard(wpath)
 
     print(f"  ✓ all equilibria are SATISFIABLE ")
+    _witness_none(witness, 'a', True, 'gr1')
     return True
 
 

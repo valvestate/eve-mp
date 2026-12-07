@@ -1,0 +1,126 @@
+{
+  "manifest_id": "rerun_opt_ext__praline_power_2p__7",
+  "description": "rerun_opt_extension_v1: praline_power_2p at size 7",
+  "entries": [
+    {
+      "experiment_id": "praline_power_control_2p_L7__ne",
+      "series": [
+        "rerun_opt_extension"
+      ],
+      "benchmark_family": "PRALINE-POWER-CONTROL",
+      "benchmark_parameters": {
+        "players": 2,
+        "levelMax": 7,
+        "formula": "true",
+        "praline_source": "power_control_22.game with the constant set to 7"
+      },
+      "instance_path": "experiments/praline_v1/praline_power_control_2p_L7__ne.rml",
+      "fixture_status": "present",
+      "query_type": "nonemptiness",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "an equilibrium exists"
+    },
+    {
+      "experiment_id": "praline_power_control_2p_L7__e_f_g_hi_110",
+      "series": [
+        "rerun_opt_extension"
+      ],
+      "benchmark_family": "PRALINE-POWER-CONTROL",
+      "benchmark_parameters": {
+        "players": 2,
+        "levelMax": 7,
+        "formula": "F G hi_110",
+        "praline_source": "power_control_22.game with the constant set to 7"
+      },
+      "instance_path": "experiments/praline_v1/praline_power_control_2p_L7__e_f_g_hi_110.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "an equilibrium ends in a state where every payoff is >= 110"
+    },
+    {
+      "experiment_id": "praline_power_control_2p_L7__e_f_g_hi_44",
+      "series": [
+        "rerun_opt_extension"
+      ],
+      "benchmark_family": "PRALINE-POWER-CONTROL",
+      "benchmark_parameters": {
+        "players": 2,
+        "levelMax": 7,
+        "formula": "F G hi_44",
+        "praline_source": "power_control_22.game with the constant set to 7"
+      },
+      "instance_path": "experiments/praline_v1/praline_power_control_2p_L7__e_f_g_hi_44.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "the worst equilibrium (minimum payoff 44) qualifies"
+    },
+    {
+      "experiment_id": "praline_power_control_2p_L7__e_f_g_hi_111",
+      "series": [
+        "rerun_opt_extension"
+      ],
+      "benchmark_family": "PRALINE-POWER-CONTROL",
+      "benchmark_parameters": {
+        "players": 2,
+        "levelMax": 7,
+        "formula": "F G hi_111",
+        "praline_source": "power_control_22.game with the constant set to 7"
+      },
+      "instance_path": "experiments/praline_v1/praline_power_control_2p_L7__e_f_g_hi_111.rml",
+      "fixture_status": "present",
+      "query_type": "e_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": false,
+      "oracle_reason": "no equilibrium has every payoff >= 111 (110 is the best minimum payoff)"
+    },
+    {
+      "experiment_id": "praline_power_control_2p_L7__a_f_g_hi_110",
+      "series": [
+        "rerun_opt_extension"
+      ],
+      "benchmark_family": "PRALINE-POWER-CONTROL",
+      "benchmark_parameters": {
+        "players": 2,
+        "levelMax": 7,
+        "formula": "F G hi_110",
+        "praline_source": "power_control_22.game with the constant set to 7"
+      },
+      "instance_path": "experiments/praline_v1/praline_power_control_2p_L7__a_f_g_hi_110.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": false,
+      "oracle_reason": "some equilibrium has a payoff 44 < 110"
+    },
+    {
+      "experiment_id": "praline_power_control_2p_L7__a_f_g_hi_44",
+      "series": [
+        "rerun_opt_extension"
+      ],
+      "benchmark_family": "PRALINE-POWER-CONTROL",
+      "benchmark_parameters": {
+        "players": 2,
+        "levelMax": 7,
+        "formula": "F G hi_44",
+        "praline_source": "power_control_22.game with the constant set to 7"
+      },
+      "instance_path": "experiments/praline_v1/praline_power_control_2p_L7__a_f_g_hi_44.rml",
+      "fixture_status": "present",
+      "query_type": "a_nash",
+      "temporal_mode": "ltl",
+      "feasibility_mode": "hybrid",
+      "expected_result": true,
+      "oracle_reason": "every equilibrium has every payoff >= 44"
+    }
+  ]
+}

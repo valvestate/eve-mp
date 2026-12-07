@@ -129,7 +129,24 @@ def create_example_qks() -> QuantitativeKripkeStructure:
     )
 
 
-def verify_single(processor, formula: str, quiet: bool = False, metrics_out: str = None):
+def _write_witness(witness_out, verdict_line, build):
+    """Review item 11: write `build()`'s witness payload (plus the verdict
+    line) to witness_out. Opt-in only; an export failure is recorded in
+    the file and never changes the checker's verdict or exit code."""
+    if not witness_out:
+        return
+    try:
+        payload = build()
+    except Exception as e:  # export is diagnostic; the verdict stands
+        payload = {'error': f'witness export failed: {type(e).__name__}: {e}',
+                   'traceback': traceback.format_exc()}
+    payload['checker_result'] = verdict_line
+    with open(witness_out, 'w') as f:
+        json.dump(payload, f, indent=1, default=str)
+
+
+def verify_single(processor, formula: str, quiet: bool = False, metrics_out: str = None,
+                  witness_out: str = None):
     "Verify a single formula.\n\n    `metrics_out`, if given a file path, collects\n    complete_pipeline_with_product's own `metrics` dict (parse/\n    spot_translation/product/scc/flow_lp timings, nbw/product\n    states/edges, lp_calls -- see that function's docstring) and writes\n    it there as JSON on every exit path (including the exception one, as\n    {} ) -- default None leaves behavior identical to before this\n    parameter existed."
 
 
@@ -173,6 +190,9 @@ def verify_single(processor, formula: str, quiet: bool = False, metrics_out: str
 
         # Final result
         if satisfiable:
+            if witness_out:
+                from core.witness_lasso import ltl_payload
+                _write_witness(witness_out, "SATISFIABLE", lambda: ltl_payload(results, formula))
             print(f"\n-RESULT: SATISFIABLE")
             return 0  # Success exit code
         else:
@@ -214,7 +234,7 @@ def _write_metrics_out(metrics_out, instrumentation, temporal_mode=None, tempora
 
 
 def verify_gr1(qks: QuantitativeKripkeStructure, formula: str, mp_constraint: str = None, quiet: bool = False,
-                metrics_out: str = None) -> int:
+                metrics_out: str = None, witness_out: str = None) -> int:
     """GR(1)-mode verification: direct SCC + flow-LP checking
     (core.gr1_checker), never LTL->NBW translation. Exit codes: 0 = SAT,
     1 = UNSAT, 2 = invalid GR(1) specification, 3 = internal error
@@ -249,6 +269,12 @@ def verify_gr1(qks: QuantitativeKripkeStructure, formula: str, mp_constraint: st
             print(f"  branch={result['branch']} witness_scc_size={len(result['witness_scc'])}")
 
     if result['satisfiable']:
+        if witness_out:
+            from core.witness_lasso import gr1_payload
+            from core.ltllim_parser import LTLimProcessor
+            render = LTLimProcessor().tree_to_string
+            _write_witness(witness_out, "SATISFIABLE",
+                           lambda: gr1_payload(result, qks, formula, render, 'satisfy'))
         print("\n-RESULT: SATISFIABLE")
         return 0
     else:
@@ -257,7 +283,7 @@ def verify_gr1(qks: QuantitativeKripkeStructure, formula: str, mp_constraint: st
 
 
 def verify_gr1_violation(qks: QuantitativeKripkeStructure, formula: str, mp_constraint: str = None,
-                          quiet: bool = False, metrics_out: str = None) -> int:
+                          quiet: bool = False, metrics_out: str = None, witness_out: str = None) -> int:
     """GR(1)-mode counterexample check: is `formula` VIOLATED by some
     computation of qks (core.gr1_checker.check_gr1_violation_specification)?
     Needed for callers deciding VALIDITY (e.g. A-Nash) via the direct
@@ -290,6 +316,12 @@ def verify_gr1_violation(qks: QuantitativeKripkeStructure, formula: str, mp_cons
             print(f"  branch={result['branch']} witness_scc_size={len(result['witness_scc'])}")
 
     if result['violated']:
+        if witness_out:
+            from core.witness_lasso import gr1_payload
+            from core.ltllim_parser import LTLimProcessor
+            render = LTLimProcessor().tree_to_string
+            _write_witness(witness_out, "VIOLATED",
+                           lambda: gr1_payload(result, qks, formula, render, 'violate'))
         print("\n-RESULT: VIOLATED")
         return 0
     else:
@@ -408,6 +440,13 @@ def main():
              "False / metrics None, identical behavior to before this flag existed.",
     )
 
+    parser.add_argument(
+        '--witness-out',
+        help="Optional file path (review item 11): on a SATISFIABLE/VIOLATED verdict, write the "
+             "lasso witness (prefix + period, temporal justification, validate_lasso result) "
+             "there as JSON. Off by default; never changes the verdict.",
+    )
+
     # If no arguments provided, show help
     if len(sys.argv) == 1:
         parser.print_help()
@@ -454,10 +493,12 @@ def main():
                     sys.exit(0)
                 if args.gr1_check == 'violate':
                     exit_code = verify_gr1_violation(qks, args.formula, args.mp_constraint, args.quiet,
-                                                      metrics_out=args.metrics_out)
+                                                      metrics_out=args.metrics_out,
+                                                      witness_out=args.witness_out)
                 elif args.gr1_check == 'satisfy':
                     exit_code = verify_gr1(qks, args.formula, args.mp_constraint, args.quiet,
-                                            metrics_out=args.metrics_out)
+                                            metrics_out=args.metrics_out,
+                                            witness_out=args.witness_out)
                 else:
                     print(f"Error: --gr1-check must be 'satisfy' or 'violate', got {args.gr1_check!r}")
                     sys.exit(2)
@@ -476,7 +517,8 @@ def main():
         if args.batch:
             exit_code = verify_batch(processor, args.batch, args.quiet)
         elif args.formula:
-            exit_code = verify_single(processor, args.formula, args.quiet, metrics_out=args.metrics_out)
+            exit_code = verify_single(processor, args.formula, args.quiet, metrics_out=args.metrics_out,
+                                      witness_out=args.witness_out)
         else:
             parser.print_help()
             exit_code = 0

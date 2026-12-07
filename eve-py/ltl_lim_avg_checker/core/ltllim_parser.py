@@ -1683,7 +1683,10 @@ class EnhancedLTLimProcessor(WSLSpotLTLimProcessor):
 
         for i, mscc in enumerate(fair_msccs):
             t0 = time.perf_counter() if metrics is not None else None
-            lp_result = mscc_flow_feasibility(product, mscc, bounds, required_witness_sets=[mscc & product.accepting_states])
+            lp_result = mscc_flow_feasibility(
+                product, mscc, bounds, required_witness_sets=[mscc & product.accepting_states],
+                call_stats=(metrics.setdefault('feasibility_calls', []) if metrics is not None else None),
+            )
             if metrics is not None:
                 metrics['flow_lp_time'] = metrics.get('flow_lp_time', 0.0) + (time.perf_counter() - t0)
                 metrics['lp_calls'] = metrics.get('lp_calls', 0) + 1

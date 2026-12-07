@@ -1,0 +1,74 @@
+[
+ {
+  "instance": "praline_power_control_2p_L2",
+  "file": "praline_power_control_2p_L2.game",
+  "source": "power_control_22.game",
+  "sha256": "230d23eb159f8b5dbd549c701bb750fa15947575890095a0ae5ddcc04f8bc795"
+ },
+ {
+  "instance": "praline_medium_access_2p_E1",
+  "file": "praline_medium_access_2p_E1.game",
+  "source": "medium_access_21.game",
+  "sha256": "de67120f420ce20e716aaafba85b26ae3cd169a480405d3b58dfe246fa68aba2"
+ },
+ {
+  "instance": "praline_power_control_3p_L5",
+  "file": "praline_power_control_3p_L5.game",
+  "source": "power_control.game",
+  "sha256": "375d6dc3e736ca2f680dadcec2664f1cf9f6882c036b8988d32ccb804027c065"
+ },
+ {
+  "instance": "praline_medium_access_3p_E2",
+  "file": "praline_medium_access_3p_E2.game",
+  "source": "medium_access.game",
+  "sha256": "97c4d6c392467de7419f4e7c3c35adc3c7d36ab500b3ae29a7a9ef1d83bb622f"
+ },
+ {
+  "instance": "praline_power_control_2p_L3",
+  "file": "praline_power_control_2p_L3.game",
+  "source": "power_control_22.game with the constant set to 3",
+  "sha256": "8354d679c3f48bc4461cab342c8e1dd9fde282e12fbecd1476faa5c0fcc64a80"
+ },
+ {
+  "instance": "praline_power_control_2p_L4",
+  "file": "praline_power_control_2p_L4.game",
+  "source": "power_control_22.game with the constant set to 4",
+  "sha256": "0a27d339ee2a5774949cd3e8801eac5326a8a6c7b39ecebb2e609d0764f5185a"
+ },
+ {
+  "instance": "praline_power_control_2p_L5",
+  "file": "praline_power_control_2p_L5.game",
+  "source": "power_control_22.game with the constant set to 5",
+  "sha256": "4ab41e0ef82dabf12525c18f6e01126e4e07c8afce454d1308ea463d1e166857"
+ },
+ {
+  "instance": "praline_medium_access_2p_E2",
+  "file": "praline_medium_access_2p_E2.game",
+  "source": "medium_access_21.game with the constant set to 2",
+  "sha256": "431527c68d78f640c7620a24bfe161cc7f4786ed1488d149e167f92a02b5301f"
+ },
+ {
+  "instance": "praline_medium_access_2p_E3",
+  "file": "praline_medium_access_2p_E3.game",
+  "source": "medium_access_21.game with the constant set to 3",
+  "sha256": "6f1ccd9147bfbb68fa19bb03b4b3d51bcc9d850d58a974d0e8348fc338f0cd3a"
+ },
+ {
+  "instance": "praline_medium_access_2p_E4",
+  "file": "praline_medium_access_2p_E4.game",
+  "source": "medium_access_21.game with the constant set to 4",
+  "sha256": "a025b9f0ca025ca94efadfaa9a17e7a2ae074d1da8c6d6798b2e9c9e857e6e79"
+ },
+ {
+  "instance": "praline_medium_access_2p_E5",
+  "file": "praline_medium_access_2p_E5.game",
+  "source": "medium_access_21.game with the constant set to 5",
+  "sha256": "96dfa087289760d6195958be0847a0a00f07a4d1515d7bbd6b9a13ac90130383"
+ },
+ {
+  "instance": "praline_medium_access_2p_E6",
+  "file": "praline_medium_access_2p_E6.game",
+  "source": "medium_access_21.game with the constant set to 6",
+  "sha256": "3146c6438b0282321dd6adef4640c3311d2843e74555f2b6d1c011add59cd00c"
+ }
+]

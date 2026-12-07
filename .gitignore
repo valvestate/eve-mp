@@ -8,3 +8,7 @@ outputs/
 Thumbs.db
 eve-mp-review-image-*.tar
 eve-mp-review-image-*.tar.gz
+
+# Praline 3-player power-control models (7-81 MB each): regenerated, see
+# PRALINE-REPORT.md section 10; hashes in eve-py/src/experiments/praline_v1/GENERATED.sha256
+eve-py/src/experiments/praline_v1/praline_power_control_3p_L[5-8]__*.rml

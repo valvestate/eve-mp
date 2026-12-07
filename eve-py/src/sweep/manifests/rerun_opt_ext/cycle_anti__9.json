@@ -1,0 +1,54 @@
+{
+  "manifest_id": "rerun_opt_ext__cycle_anti__9",
+  "description": "rerun_opt_extension_v1: cycle_anti at size 9",
+  "entries": [
+    {
+      "experiment_id": "cycle_anti_9_zero_0_nonemptiness",
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 9,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/rerun_opt_ext_v1/cycle_anti_9.rml",
+      "query_type": "nonemptiness",
+      "expected_result": false,
+      "series": [
+        "rerun_opt_extension"
+      ],
+      "fixture_status": "present",
+      "temporal_mode": "ltl"
+    },
+    {
+      "experiment_id": "cycle_anti_9_zero_0_e_nash",
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 9,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/rerun_opt_ext_v1/cycle_anti_9.rml",
+      "query_type": "e_nash",
+      "expected_result": false,
+      "series": [
+        "rerun_opt_extension"
+      ],
+      "fixture_status": "present",
+      "temporal_mode": "ltl"
+    },
+    {
+      "experiment_id": "cycle_anti_9_zero_0_a_nash",
+      "benchmark_family": "CYCLE-ANTI",
+      "benchmark_parameters": {
+        "n": 9,
+        "property": "zero_0"
+      },
+      "instance_path": "experiments/rerun_opt_ext_v1/cycle_anti_9.rml",
+      "query_type": "a_nash",
+      "expected_result": true,
+      "series": [
+        "rerun_opt_extension"
+      ],
+      "fixture_status": "present",
+      "temporal_mode": "ltl"
+    }
+  ]
+}

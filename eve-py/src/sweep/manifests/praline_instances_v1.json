@@ -1,0 +1,1277 @@
+{
+  "praline_examples": {
+    "power_control_22.game": {
+      "family": "power_control",
+      "players": 2,
+      "constant": 2,
+      "sha256": "230d23eb159f8b5dbd549c701bb750fa15947575890095a0ae5ddcc04f8bc795"
+    },
+    "medium_access_21.game": {
+      "family": "medium_access",
+      "players": 2,
+      "constant": 1,
+      "sha256": "de67120f420ce20e716aaafba85b26ae3cd169a480405d3b58dfe246fa68aba2"
+    },
+    "power_control.game": {
+      "family": "power_control",
+      "players": 3,
+      "constant": 5,
+      "sha256": "375d6dc3e736ca2f680dadcec2664f1cf9f6882c036b8988d32ccb804027c065"
+    },
+    "medium_access.game": {
+      "family": "medium_access",
+      "players": 3,
+      "constant": 2,
+      "sha256": "97c4d6c392467de7419f4e7c3c35adc3c7d36ab500b3ae29a7a9ef1d83bb622f"
+    }
+  },
+  "instances": [
+    {
+      "states": 9,
+      "praline_edges": 25,
+      "distinct_successor_pairs": 25,
+      "eve_mp_action_edges": 36,
+      "eventually_constant": true,
+      "actions_inferable": true,
+      "v_best": 110,
+      "v_worst": 94,
+      "hi_values": [
+        94,
+        110,
+        111
+      ],
+      "instance": "praline_power_control_2p_L2",
+      "family": "power_control",
+      "players": 2,
+      "constant": 2,
+      "source": "power_control_22.game",
+      "equilibrium_payoffs": [
+        [
+          110,
+          110
+        ],
+        [
+          94,
+          94
+        ]
+      ],
+      "initial_punishment": [
+        94,
+        94
+      ],
+      "queries": [
+        {
+          "query": "nonemptiness",
+          "formula": "true",
+          "expected": true,
+          "reason": "an equilibrium exists"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_110",
+          "expected": true,
+          "reason": "an equilibrium ends in a state where every payoff is >= 110"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_94",
+          "expected": true,
+          "reason": "the worst equilibrium (minimum payoff 94) qualifies"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_111",
+          "expected": false,
+          "reason": "no equilibrium has every payoff >= 111 (110 is the best minimum payoff)"
+        },
+        {
+          "query": "a_nash",
+          "formula": "F G hi_110",
+          "expected": false,
+          "reason": "some equilibrium has a payoff 94 < 110"
+        },
+        {
+          "query": "a_nash",
+          "formula": "F G hi_94",
+          "expected": true,
+          "reason": "every equilibrium has every payoff >= 94"
+        }
+      ],
+      "game_sha256": "230d23eb159f8b5dbd549c701bb750fa15947575890095a0ae5ddcc04f8bc795"
+    },
+    {
+      "states": 5,
+      "praline_edges": 10,
+      "distinct_successor_pairs": 10,
+      "eve_mp_action_edges": 20,
+      "eventually_constant": true,
+      "actions_inferable": true,
+      "v_best": 1,
+      "v_worst": 1,
+      "hi_values": [
+        1,
+        2
+      ],
+      "instance": "praline_medium_access_2p_E1",
+      "family": "medium_access",
+      "players": 2,
+      "constant": 1,
+      "source": "medium_access_21.game",
+      "equilibrium_payoffs": [
+        [
+          1,
+          1
+        ]
+      ],
+      "initial_punishment": [
+        1,
+        1
+      ],
+      "queries": [
+        {
+          "query": "nonemptiness",
+          "formula": "true",
+          "expected": true,
+          "reason": "an equilibrium exists"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_1",
+          "expected": true,
+          "reason": "an equilibrium ends in a state where every payoff is >= 1"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_2",
+          "expected": false,
+          "reason": "no equilibrium has every payoff >= 2 (1 is the best minimum payoff)"
+        },
+        {
+          "query": "a_nash",
+          "formula": "F G hi_1",
+          "expected": true,
+          "reason": "every equilibrium has every payoff >= 1"
+        }
+      ],
+      "game_sha256": "de67120f420ce20e716aaafba85b26ae3cd169a480405d3b58dfe246fa68aba2"
+    },
+    {
+      "states": 216,
+      "praline_edges": 1331,
+      "distinct_successor_pairs": 1331,
+      "eve_mp_action_edges": 1728,
+      "eventually_constant": true,
+      "actions_inferable": true,
+      "v_best": 76,
+      "v_worst": 33,
+      "hi_values": [
+        33,
+        76,
+        77
+      ],
+      "instance": "praline_power_control_3p_L5",
+      "family": "power_control",
+      "players": 3,
+      "constant": 5,
+      "source": "power_control.game",
+      "equilibrium_payoffs": [
+        [
+          98,
+          47,
+          47
+        ],
+        [
+          97,
+          39,
+          39
+        ],
+        [
+          94,
+          58,
+          58
+        ],
+        [
+          94,
+          34,
+          34
+        ],
+        [
+          78,
+          60,
+          39
+        ],
+        [
+          78,
+          51,
+          34
+        ],
+        [
+          78,
+          39,
+          60
+        ],
+        [
+          78,
+          34,
+          51
+        ],
+        [
+          76,
+          76,
+          76
+        ],
+        [
+          73,
+          73,
+          47
+        ],
+        [
+          73,
+          47,
+          73
+        ],
+        [
+          65,
+          44,
+          44
+        ],
+        [
+          65,
+          39,
+          39
+        ],
+        [
+          64,
+          64,
+          34
+        ],
+        [
+          64,
+          51,
+          51
+        ],
+        [
+          64,
+          34,
+          64
+        ],
+        [
+          60,
+          78,
+          39
+        ],
+        [
+          60,
+          60,
+          60
+        ],
+        [
+          60,
+          39,
+          78
+        ],
+        [
+          58,
+          94,
+          58
+        ],
+        [
+          58,
+          58,
+          94
+        ],
+        [
+          56,
+          48,
+          39
+        ],
+        [
+          56,
+          42,
+          35
+        ],
+        [
+          56,
+          39,
+          48
+        ],
+        [
+          56,
+          35,
+          42
+        ],
+        [
+          55,
+          55,
+          44
+        ],
+        [
+          55,
+          44,
+          55
+        ],
+        [
+          51,
+          78,
+          34
+        ],
+        [
+          51,
+          64,
+          51
+        ],
+        [
+          51,
+          51,
+          64
+        ],
+        [
+          51,
+          34,
+          78
+        ],
+        [
+          50,
+          38,
+          38
+        ],
+        [
+          49,
+          49,
+          35
+        ],
+        [
+          49,
+          42,
+          42
+        ],
+        [
+          49,
+          35,
+          49
+        ],
+        [
+          48,
+          56,
+          39
+        ],
+        [
+          48,
+          48,
+          48
+        ],
+        [
+          48,
+          39,
+          56
+        ],
+        [
+          47,
+          98,
+          47
+        ],
+        [
+          47,
+          73,
+          73
+        ],
+        [
+          47,
+          47,
+          98
+        ],
+        [
+          44,
+          65,
+          44
+        ],
+        [
+          44,
+          55,
+          55
+        ],
+        [
+          44,
+          44,
+          65
+        ],
+        [
+          44,
+          44,
+          38
+        ],
+        [
+          44,
+          39,
+          34
+        ],
+        [
+          44,
+          38,
+          44
+        ],
+        [
+          44,
+          34,
+          39
+        ],
+        [
+          42,
+          56,
+          35
+        ],
+        [
+          42,
+          49,
+          42
+        ],
+        [
+          42,
+          42,
+          49
+        ],
+        [
+          42,
+          35,
+          56
+        ],
+        [
+          40,
+          36,
+          36
+        ],
+        [
+          39,
+          97,
+          39
+        ],
+        [
+          39,
+          78,
+          60
+        ],
+        [
+          39,
+          65,
+          39
+        ],
+        [
+          39,
+          60,
+          78
+        ],
+        [
+          39,
+          56,
+          48
+        ],
+        [
+          39,
+          48,
+          56
+        ],
+        [
+          39,
+          44,
+          34
+        ],
+        [
+          39,
+          39,
+          97
+        ],
+        [
+          39,
+          39,
+          65
+        ],
+        [
+          39,
+          39,
+          39
+        ],
+        [
+          39,
+          34,
+          44
+        ],
+        [
+          38,
+          50,
+          38
+        ],
+        [
+          38,
+          44,
+          44
+        ],
+        [
+          38,
+          38,
+          50
+        ],
+        [
+          36,
+          40,
+          36
+        ],
+        [
+          36,
+          36,
+          40
+        ],
+        [
+          36,
+          36,
+          33
+        ],
+        [
+          36,
+          33,
+          36
+        ],
+        [
+          35,
+          56,
+          42
+        ],
+        [
+          35,
+          49,
+          49
+        ],
+        [
+          35,
+          42,
+          56
+        ],
+        [
+          34,
+          94,
+          34
+        ],
+        [
+          34,
+          78,
+          51
+        ],
+        [
+          34,
+          64,
+          64
+        ],
+        [
+          34,
+          51,
+          78
+        ],
+        [
+          34,
+          44,
+          39
+        ],
+        [
+          34,
+          39,
+          44
+        ],
+        [
+          34,
+          34,
+          94
+        ],
+        [
+          33,
+          36,
+          36
+        ],
+        [
+          33,
+          33,
+          33
+        ]
+      ],
+      "initial_punishment": [
+        33,
+        33,
+        33
+      ],
+      "queries": [
+        {
+          "query": "nonemptiness",
+          "formula": "true",
+          "expected": true,
+          "reason": "an equilibrium exists"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_76",
+          "expected": true,
+          "reason": "an equilibrium ends in a state where every payoff is >= 76"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_33",
+          "expected": true,
+          "reason": "the worst equilibrium (minimum payoff 33) qualifies"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_77",
+          "expected": false,
+          "reason": "no equilibrium has every payoff >= 77 (76 is the best minimum payoff)"
+        },
+        {
+          "query": "a_nash",
+          "formula": "F G hi_76",
+          "expected": false,
+          "reason": "some equilibrium has a payoff 33 < 76"
+        },
+        {
+          "query": "a_nash",
+          "formula": "F G hi_33",
+          "expected": true,
+          "reason": "every equilibrium has every payoff >= 33"
+        }
+      ],
+      "game_sha256": "375d6dc3e736ca2f680dadcec2664f1cf9f6882c036b8988d32ccb804027c065"
+    },
+    {
+      "states": 99,
+      "praline_edges": 339,
+      "distinct_successor_pairs": 339,
+      "eve_mp_action_edges": 792,
+      "eventually_constant": true,
+      "actions_inferable": true,
+      "v_best": 2,
+      "v_worst": 2,
+      "hi_values": [
+        2,
+        3
+      ],
+      "instance": "praline_medium_access_3p_E2",
+      "family": "medium_access",
+      "players": 3,
+      "constant": 2,
+      "source": "medium_access.game",
+      "equilibrium_payoffs": [
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "initial_punishment": [
+        2,
+        2,
+        2
+      ],
+      "queries": [
+        {
+          "query": "nonemptiness",
+          "formula": "true",
+          "expected": true,
+          "reason": "an equilibrium exists"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_2",
+          "expected": true,
+          "reason": "an equilibrium ends in a state where every payoff is >= 2"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_3",
+          "expected": false,
+          "reason": "no equilibrium has every payoff >= 3 (2 is the best minimum payoff)"
+        },
+        {
+          "query": "a_nash",
+          "formula": "F G hi_2",
+          "expected": true,
+          "reason": "every equilibrium has every payoff >= 2"
+        }
+      ],
+      "game_sha256": "97c4d6c392467de7419f4e7c3c35adc3c7d36ab500b3ae29a7a9ef1d83bb622f"
+    },
+    {
+      "states": 16,
+      "praline_edges": 49,
+      "distinct_successor_pairs": 49,
+      "eve_mp_action_edges": 64,
+      "eventually_constant": true,
+      "actions_inferable": true,
+      "v_best": 110,
+      "v_worst": 78,
+      "hi_values": [
+        78,
+        110,
+        111
+      ],
+      "instance": "praline_power_control_2p_L3",
+      "family": "power_control",
+      "players": 2,
+      "constant": 3,
+      "source": "power_control_22.game with the constant set to 3",
+      "equilibrium_payoffs": [
+        [
+          110,
+          110
+        ],
+        [
+          94,
+          94
+        ],
+        [
+          78,
+          78
+        ]
+      ],
+      "initial_punishment": [
+        78,
+        78
+      ],
+      "queries": [
+        {
+          "query": "nonemptiness",
+          "formula": "true",
+          "expected": true,
+          "reason": "an equilibrium exists"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_110",
+          "expected": true,
+          "reason": "an equilibrium ends in a state where every payoff is >= 110"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_78",
+          "expected": true,
+          "reason": "the worst equilibrium (minimum payoff 78) qualifies"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_111",
+          "expected": false,
+          "reason": "no equilibrium has every payoff >= 111 (110 is the best minimum payoff)"
+        },
+        {
+          "query": "a_nash",
+          "formula": "F G hi_110",
+          "expected": false,
+          "reason": "some equilibrium has a payoff 78 < 110"
+        },
+        {
+          "query": "a_nash",
+          "formula": "F G hi_78",
+          "expected": true,
+          "reason": "every equilibrium has every payoff >= 78"
+        }
+      ]
+    },
+    {
+      "states": 25,
+      "praline_edges": 81,
+      "distinct_successor_pairs": 81,
+      "eve_mp_action_edges": 100,
+      "eventually_constant": true,
+      "actions_inferable": true,
+      "v_best": 110,
+      "v_worst": 65,
+      "hi_values": [
+        65,
+        110,
+        111
+      ],
+      "instance": "praline_power_control_2p_L4",
+      "family": "power_control",
+      "players": 2,
+      "constant": 4,
+      "source": "power_control_22.game with the constant set to 4",
+      "equilibrium_payoffs": [
+        [
+          131,
+          76
+        ],
+        [
+          110,
+          110
+        ],
+        [
+          98,
+          73
+        ],
+        [
+          94,
+          94
+        ],
+        [
+          78,
+          78
+        ],
+        [
+          76,
+          131
+        ],
+        [
+          73,
+          98
+        ],
+        [
+          65,
+          65
+        ]
+      ],
+      "initial_punishment": [
+        65,
+        65
+      ],
+      "queries": [
+        {
+          "query": "nonemptiness",
+          "formula": "true",
+          "expected": true,
+          "reason": "an equilibrium exists"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_110",
+          "expected": true,
+          "reason": "an equilibrium ends in a state where every payoff is >= 110"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_65",
+          "expected": true,
+          "reason": "the worst equilibrium (minimum payoff 65) qualifies"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_111",
+          "expected": false,
+          "reason": "no equilibrium has every payoff >= 111 (110 is the best minimum payoff)"
+        },
+        {
+          "query": "a_nash",
+          "formula": "F G hi_110",
+          "expected": false,
+          "reason": "some equilibrium has a payoff 65 < 110"
+        },
+        {
+          "query": "a_nash",
+          "formula": "F G hi_65",
+          "expected": true,
+          "reason": "every equilibrium has every payoff >= 65"
+        }
+      ]
+    },
+    {
+      "states": 36,
+      "praline_edges": 121,
+      "distinct_successor_pairs": 121,
+      "eve_mp_action_edges": 144,
+      "eventually_constant": true,
+      "actions_inferable": true,
+      "v_best": 110,
+      "v_worst": 56,
+      "hi_values": [
+        56,
+        110,
+        111
+      ],
+      "instance": "praline_power_control_2p_L5",
+      "family": "power_control",
+      "players": 2,
+      "constant": 5,
+      "source": "power_control_22.game with the constant set to 5",
+      "equilibrium_payoffs": [
+        [
+          131,
+          76
+        ],
+        [
+          131,
+          58
+        ],
+        [
+          110,
+          110
+        ],
+        [
+          98,
+          73
+        ],
+        [
+          97,
+          60
+        ],
+        [
+          94,
+          94
+        ],
+        [
+          78,
+          78
+        ],
+        [
+          78,
+          64
+        ],
+        [
+          76,
+          131
+        ],
+        [
+          73,
+          98
+        ],
+        [
+          65,
+          65
+        ],
+        [
+          65,
+          56
+        ],
+        [
+          64,
+          78
+        ],
+        [
+          60,
+          97
+        ],
+        [
+          58,
+          131
+        ],
+        [
+          56,
+          65
+        ],
+        [
+          56,
+          56
+        ]
+      ],
+      "initial_punishment": [
+        56,
+        56
+      ],
+      "queries": [
+        {
+          "query": "nonemptiness",
+          "formula": "true",
+          "expected": true,
+          "reason": "an equilibrium exists"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_110",
+          "expected": true,
+          "reason": "an equilibrium ends in a state where every payoff is >= 110"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_56",
+          "expected": true,
+          "reason": "the worst equilibrium (minimum payoff 56) qualifies"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_111",
+          "expected": false,
+          "reason": "no equilibrium has every payoff >= 111 (110 is the best minimum payoff)"
+        },
+        {
+          "query": "a_nash",
+          "formula": "F G hi_110",
+          "expected": false,
+          "reason": "some equilibrium has a payoff 56 < 110"
+        },
+        {
+          "query": "a_nash",
+          "formula": "F G hi_56",
+          "expected": true,
+          "reason": "every equilibrium has every payoff >= 56"
+        }
+      ]
+    },
+    {
+      "states": 14,
+      "praline_edges": 35,
+      "distinct_successor_pairs": 35,
+      "eve_mp_action_edges": 56,
+      "eventually_constant": true,
+      "actions_inferable": true,
+      "v_best": 2,
+      "v_worst": 2,
+      "hi_values": [
+        2,
+        3
+      ],
+      "instance": "praline_medium_access_2p_E2",
+      "family": "medium_access",
+      "players": 2,
+      "constant": 2,
+      "source": "medium_access_21.game with the constant set to 2",
+      "equilibrium_payoffs": [
+        [
+          2,
+          2
+        ]
+      ],
+      "initial_punishment": [
+        2,
+        2
+      ],
+      "queries": [
+        {
+          "query": "nonemptiness",
+          "formula": "true",
+          "expected": true,
+          "reason": "an equilibrium exists"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_2",
+          "expected": true,
+          "reason": "an equilibrium ends in a state where every payoff is >= 2"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_3",
+          "expected": false,
+          "reason": "no equilibrium has every payoff >= 3 (2 is the best minimum payoff)"
+        },
+        {
+          "query": "a_nash",
+          "formula": "F G hi_2",
+          "expected": true,
+          "reason": "every equilibrium has every payoff >= 2"
+        }
+      ]
+    },
+    {
+      "states": 30,
+      "praline_edges": 84,
+      "distinct_successor_pairs": 84,
+      "eve_mp_action_edges": 120,
+      "eventually_constant": true,
+      "actions_inferable": true,
+      "v_best": 3,
+      "v_worst": 3,
+      "hi_values": [
+        3,
+        4
+      ],
+      "instance": "praline_medium_access_2p_E3",
+      "family": "medium_access",
+      "players": 2,
+      "constant": 3,
+      "source": "medium_access_21.game with the constant set to 3",
+      "equilibrium_payoffs": [
+        [
+          3,
+          3
+        ]
+      ],
+      "initial_punishment": [
+        3,
+        3
+      ],
+      "queries": [
+        {
+          "query": "nonemptiness",
+          "formula": "true",
+          "expected": true,
+          "reason": "an equilibrium exists"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_3",
+          "expected": true,
+          "reason": "an equilibrium ends in a state where every payoff is >= 3"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_4",
+          "expected": false,
+          "reason": "no equilibrium has every payoff >= 4 (3 is the best minimum payoff)"
+        },
+        {
+          "query": "a_nash",
+          "formula": "F G hi_3",
+          "expected": true,
+          "reason": "every equilibrium has every payoff >= 3"
+        }
+      ]
+    },
+    {
+      "states": 55,
+      "praline_edges": 165,
+      "distinct_successor_pairs": 165,
+      "eve_mp_action_edges": 220,
+      "eventually_constant": true,
+      "actions_inferable": true,
+      "v_best": 4,
+      "v_worst": 4,
+      "hi_values": [
+        4,
+        5
+      ],
+      "instance": "praline_medium_access_2p_E4",
+      "family": "medium_access",
+      "players": 2,
+      "constant": 4,
+      "source": "medium_access_21.game with the constant set to 4",
+      "equilibrium_payoffs": [
+        [
+          4,
+          4
+        ]
+      ],
+      "initial_punishment": [
+        4,
+        4
+      ],
+      "queries": [
+        {
+          "query": "nonemptiness",
+          "formula": "true",
+          "expected": true,
+          "reason": "an equilibrium exists"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_4",
+          "expected": true,
+          "reason": "an equilibrium ends in a state where every payoff is >= 4"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_5",
+          "expected": false,
+          "reason": "no equilibrium has every payoff >= 5 (4 is the best minimum payoff)"
+        },
+        {
+          "query": "a_nash",
+          "formula": "F G hi_4",
+          "expected": true,
+          "reason": "every equilibrium has every payoff >= 4"
+        }
+      ]
+    },
+    {
+      "states": 91,
+      "praline_edges": 286,
+      "distinct_successor_pairs": 286,
+      "eve_mp_action_edges": 364,
+      "eventually_constant": true,
+      "actions_inferable": true,
+      "v_best": 5,
+      "v_worst": 5,
+      "hi_values": [
+        5,
+        6
+      ],
+      "instance": "praline_medium_access_2p_E5",
+      "family": "medium_access",
+      "players": 2,
+      "constant": 5,
+      "source": "medium_access_21.game with the constant set to 5",
+      "equilibrium_payoffs": [
+        [
+          5,
+          5
+        ]
+      ],
+      "initial_punishment": [
+        5,
+        5
+      ],
+      "queries": [
+        {
+          "query": "nonemptiness",
+          "formula": "true",
+          "expected": true,
+          "reason": "an equilibrium exists"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_5",
+          "expected": true,
+          "reason": "an equilibrium ends in a state where every payoff is >= 5"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_6",
+          "expected": false,
+          "reason": "no equilibrium has every payoff >= 6 (5 is the best minimum payoff)"
+        },
+        {
+          "query": "a_nash",
+          "formula": "F G hi_5",
+          "expected": true,
+          "reason": "every equilibrium has every payoff >= 5"
+        }
+      ]
+    },
+    {
+      "states": 140,
+      "praline_edges": 455,
+      "distinct_successor_pairs": 455,
+      "eve_mp_action_edges": 560,
+      "eventually_constant": true,
+      "actions_inferable": true,
+      "v_best": 6,
+      "v_worst": 6,
+      "hi_values": [
+        6,
+        7
+      ],
+      "instance": "praline_medium_access_2p_E6",
+      "family": "medium_access",
+      "players": 2,
+      "constant": 6,
+      "source": "medium_access_21.game with the constant set to 6",
+      "equilibrium_payoffs": [
+        [
+          6,
+          6
+        ]
+      ],
+      "initial_punishment": [
+        6,
+        6
+      ],
+      "queries": [
+        {
+          "query": "nonemptiness",
+          "formula": "true",
+          "expected": true,
+          "reason": "an equilibrium exists"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_6",
+          "expected": true,
+          "reason": "an equilibrium ends in a state where every payoff is >= 6"
+        },
+        {
+          "query": "e_nash",
+          "formula": "F G hi_7",
+          "expected": false,
+          "reason": "no equilibrium has every payoff >= 7 (6 is the best minimum payoff)"
+        },
+        {
+          "query": "a_nash",
+          "formula": "F G hi_6",
+          "expected": true,
+          "reason": "every equilibrium has every payoff >= 6"
+        }
+      ]
+    }
+  ]
+}

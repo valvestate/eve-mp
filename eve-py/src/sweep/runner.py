@@ -54,6 +54,7 @@ def _utc_now_compact():
 
 
 VALID_TEMPORAL_MODES = ("ltl", "gr1")
+VALID_FEASIBILITY_MODES = ("hybrid", "smt-only")
 
 
 def load_manifest(path):
@@ -70,6 +71,18 @@ def load_manifest(path):
             raise ValueError(
                 f"manifest entry {entry.get('experiment_id')!r}: temporal_mode "
                 f"{temporal_mode!r} must be one of {VALID_TEMPORAL_MODES}"
+            )
+        feasibility_mode = entry.get("feasibility_mode")
+        if feasibility_mode is not None and feasibility_mode not in VALID_FEASIBILITY_MODES:
+            raise ValueError(
+                f"manifest entry {entry.get('experiment_id')!r}: feasibility_mode "
+                f"{feasibility_mode!r} must be one of {VALID_FEASIBILITY_MODES}"
+            )
+        entry_reps = entry.get("measured_reps")
+        if entry_reps is not None and (not isinstance(entry_reps, int) or entry_reps < 0):
+            raise ValueError(
+                f"manifest entry {entry.get('experiment_id')!r}: measured_reps must be a "
+                f"non-negative int, got {entry_reps!r}"
             )
         if temporal_mode == "gr1" and entry["query_type"] == "nonemptiness":
             raise ValueError(
@@ -101,18 +114,29 @@ def plan_runs(entries, measured_reps, warmup_reps, seed=None):
     `seed`, if given, deterministically shuffles the ENTRY order once
     (via random.Random(seed).shuffle) before interleaving -- the
     resulting run_id sequence is still fully deterministic for a given
-    seed, just not manifest-file order."""
+    seed, just not manifest-file order.
+
+    An entry may carry its own optional "measured_reps" (review addition):
+    it then gets that many measured slots instead of `measured_reps`, still
+    interleaved round-robin with the others. Entries without the field get
+    exactly the schedule they had before it existed."""
     ordered_entries = list(entries)
     if seed is not None:
         import random
         random.Random(seed).shuffle(ordered_entries)
 
+    def reps_for(entry):
+        own = entry.get("measured_reps")
+        return measured_reps if own is None else own
+
     for rep_index in range(warmup_reps):
         for entry in ordered_entries:
             yield entry, True, rep_index
-    for rep_index in range(measured_reps):
+    max_reps = max([measured_reps] + [reps_for(e) for e in ordered_entries])
+    for rep_index in range(max_reps):
         for entry in ordered_entries:
-            yield entry, False, rep_index
+            if rep_index < reps_for(entry):
+                yield entry, False, rep_index
 
 
 def read_completed_run_ids(results_path):
@@ -161,7 +185,7 @@ def _tail_lines(path, n):
     return "".join(lines[-n:])
 
 
-def execute_one(entry, is_warmup, rep_index, run_id, out_dir, timeout_s, quiet_solver):
+def execute_one(entry, is_warmup, rep_index, run_id, out_dir, timeout_s, quiet_solver, witness_dir=None):
     """Run one attempt of `entry` as a fresh eve_mp.py subprocess, in its
     own process session (so the ENTIRE tree -- eve_mp.py plus any
     ltl_lim_avg_checker/main.py checker subprocess IT spawns, since that
@@ -190,6 +214,14 @@ def execute_one(entry, is_warmup, rep_index, run_id, out_dir, timeout_s, quiet_s
         cmd.append("-q")
     cmd += ["--profile-out", profile_path]
     cmd += ["--temporal-mode", entry.get("temporal_mode", "ltl")]
+    if entry.get("feasibility_mode") is not None:
+        cmd += ["--feasibility-mode", entry["feasibility_mode"]]
+    if witness_dir is None and entry.get("witness"):
+        witness_dir = os.path.join(out_dir, "witnesses")  # per-entry opt-in (review item 11)
+    if witness_dir is not None:
+        os.makedirs(witness_dir, exist_ok=True)
+        witness_path = os.path.join(witness_dir, f"{run_id}.json")
+        cmd += ["--witness-out", witness_path]
     if entry.get("benchmark_family") is not None:
         cmd += ["--benchmark-family", entry["benchmark_family"]]
     if entry.get("benchmark_parameters") is not None:
@@ -291,6 +323,9 @@ def main(argv=None):
                               "never deletes/rewrites the existing one).")
     parser.add_argument("--require-clean", action="store_true",
                          help="Refuse to run at all if the git tree is dirty.")
+    parser.add_argument("--witness-dir", default=None,
+                         help="Review addition: pass eve_mp.py --witness-out <DIR>/<run_id>.json for every "
+                              "attempt (default: off, command unchanged).")
     parser.add_argument("--verbose-solver", action="store_true",
                          help="Omit eve_mp.py's -q flag (default: pass -q for smaller log files).")
     args = parser.parse_args(argv)
@@ -317,8 +352,12 @@ def main(argv=None):
             skipped += 1
             continue
         print(f"[{ran + skipped + 1}/{len(planned)}] running {run_id} ...")
+        witness_dir = None
+        if args.witness_dir is not None:
+            witness_dir = os.path.abspath(args.witness_dir)
+            os.makedirs(witness_dir, exist_ok=True)
         row = execute_one(entry, is_warmup, rep_index, run_id, args.out_dir, args.timeout,
-                           quiet_solver=not args.verbose_solver)
+                           quiet_solver=not args.verbose_solver, witness_dir=witness_dir)
         append_jsonl(results_path, row)
         completed.add(run_id)
         ran += 1
