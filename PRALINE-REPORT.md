@@ -310,6 +310,8 @@ scripts/review_run_batch.sh OUT/witness  sweep/manifests/praline_witness_v1.json
 python3 scripts/praline_analyze.py outputs/praline_report
 ```
 
+The 24 three-player power-control models `eve-py/src/experiments/praline_v1/praline_power_control_3p_L[5-8]__*.rml` (7–81 MB each) are not committed: regenerate them with `cd eve-py/src && python3 -m sweep.build_praline_manifests PRALINE_EXAMPLES_DIR && python3 ../../scripts/rerun_opt/build_extension.py` (L5 from the first, L6–L8 from the second; neither overwrites a different existing file) and check them with `cd experiments/praline_v1 && sha256sum -c GENERATED.sha256`.
+
 ## Appendix A. Per-query results
 
 Answer, median wall-clock [min–max], repetitions. "Witness check" is the independent replay of the final version's exported witness, for the queries in the witness manifest.
