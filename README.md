@@ -90,7 +90,7 @@ bind-mounted host directory (see `CONTAINER.md`). Expected output, in this
 order (`...` marks omitted lines):
 
 ```
-Verified NNN packaged files.
+Verified 1478 packaged files.
 ...
 Done: 3 run(s) executed, 0 skipped (already completed).
 All three smoke verdicts match their expected answers.
