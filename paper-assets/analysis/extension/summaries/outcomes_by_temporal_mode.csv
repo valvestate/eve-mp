@@ -1,0 +1,3 @@
+baseline,temporal_mode,true,false,timeout,no_oracle,error,mismatch,total
+Final temporal ext 16 16 @ unknown,gr1,5,0,0,0,0,0,5
+Final temporal ext 16 16 @ unknown,ltl,0,0,5,0,0,0,5

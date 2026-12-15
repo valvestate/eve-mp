@@ -1,0 +1,69 @@
+baseline,benchmark_family,query_type,temporal_mode,benchmark_parameters,size_parameter,instance_size,completed,timed_out,errors,mismatched,total,median_wall_time_s,q1_wall_time_s,q3_wall_time_s,iqr_wall_time_s
+Final charge share @ unknown,CHARGE-SHARE,nonemptiness,ltl,"{""b"":2,""n"":2,""query"":""nonempty""}",n,2,3,0,0,0,3,1.630095300002722,1.628859034501147,1.657862746002138,0.029003711500990903
+Final charge share @ unknown,CHARGE-SHARE,nonemptiness,ltl,"{""b"":3,""n"":2,""query"":""nonempty""}",n,2,3,0,0,0,3,9.00222205099999,8.901763517998916,10.749217517999568,1.8474540000006527
+Final charge share @ unknown,CHARGE-SHARE,nonemptiness,ltl,"{""b"":4,""n"":2,""query"":""nonempty""}",n,2,3,0,0,0,3,27.545220748001157,26.807569717500883,33.74582101250053,6.938251294999645
+Final cycle boundary @ unknown,CYCLE-ANTI,a_nash,ltl,"{""n"":7,""property"":""zero_0""}",n,7,0,1,0,0,1,,,,
+Final cycle boundary @ unknown,CYCLE-ANTI,a_nash,ltl,"{""n"":8,""property"":""zero_0""}",n,8,0,1,0,0,1,,,,
+Final cycle boundary @ unknown,CYCLE-ANTI,e_nash,ltl,"{""n"":7,""property"":""zero_0""}",n,7,0,1,0,0,1,,,,
+Final cycle boundary @ unknown,CYCLE-ANTI,e_nash,ltl,"{""n"":8,""property"":""zero_0""}",n,8,0,1,0,0,1,,,,
+Final cycle boundary @ unknown,CYCLE-ANTI,nonemptiness,ltl,"{""n"":7,""property"":""zero_0""}",n,7,0,1,0,0,1,,,,
+Final cycle boundary @ unknown,CYCLE-ANTI,nonemptiness,ltl,"{""n"":8,""property"":""zero_0""}",n,8,0,1,0,0,1,,,,
+Final cycle core @ unknown,CYCLE-ANTI,a_nash,ltl,"{""n"":2,""property"":""zero_0""}",n,2,5,0,0,0,5,1.3023164460028056,1.2901385240002128,1.4215275899987319,0.13138906599851907
+Final cycle core @ unknown,CYCLE-ANTI,a_nash,ltl,"{""n"":3,""property"":""zero_0""}",n,3,5,0,0,0,5,1.2965461219973804,1.2937792779994197,1.308474462999584,0.014695185000164201
+Final cycle core @ unknown,CYCLE-ANTI,a_nash,ltl,"{""n"":4,""property"":""zero_0""}",n,4,5,0,0,0,5,1.3883318820007844,1.3517911679991812,1.392584380999324,0.040793213000142714
+Final cycle core @ unknown,CYCLE-ANTI,a_nash,ltl,"{""n"":5,""property"":""zero_0""}",n,5,5,0,0,0,5,3.2928798149987415,3.106545657999959,3.5433664140000474,0.4368207560000883
+Final cycle core @ unknown,CYCLE-ANTI,a_nash,ltl,"{""n"":6,""property"":""zero_0""}",n,6,5,0,0,0,5,12.917758354000398,12.52934494299916,12.9316743590025,0.40232941600334016
+Final cycle core @ unknown,CYCLE-ANTI,e_nash,ltl,"{""n"":2,""property"":""zero_0""}",n,2,5,0,0,0,5,1.3041565480016288,1.2850446560005366,1.3069157739992079,0.021871117998671252
+Final cycle core @ unknown,CYCLE-ANTI,e_nash,ltl,"{""n"":3,""property"":""zero_0""}",n,3,5,0,0,0,5,1.8551543520006817,1.8536804130017117,1.9197005040005024,0.06602009099879069
+Final cycle core @ unknown,CYCLE-ANTI,e_nash,ltl,"{""n"":4,""property"":""zero_0""}",n,4,5,0,0,0,5,1.401527421996434,1.384023356000398,1.408024894000846,0.02400153800044791
+Final cycle core @ unknown,CYCLE-ANTI,e_nash,ltl,"{""n"":5,""property"":""zero_0""}",n,5,5,0,0,0,5,54.59234280099918,54.45756086300025,55.37735309099662,0.9197922279963677
+Final cycle core @ unknown,CYCLE-ANTI,e_nash,ltl,"{""n"":6,""property"":""zero_0""}",n,6,5,0,0,0,5,13.1015018720027,12.76625339399834,13.111448880998068,0.345195486999728
+Final cycle core @ unknown,CYCLE-ANTI,nonemptiness,ltl,"{""n"":2,""property"":""zero_0""}",n,2,5,0,0,0,5,1.3929332279985829,1.2574463070013735,1.4456527809998079,0.18820647399843438
+Final cycle core @ unknown,CYCLE-ANTI,nonemptiness,ltl,"{""n"":3,""property"":""zero_0""}",n,3,5,0,0,0,5,1.6809456330011017,1.624990568998328,1.7183043149998412,0.09331374600151321
+Final cycle core @ unknown,CYCLE-ANTI,nonemptiness,ltl,"{""n"":4,""property"":""zero_0""}",n,4,5,0,0,0,5,1.3655339120014105,1.3630140380009834,1.3887437529992894,0.025729714998306008
+Final cycle core @ unknown,CYCLE-ANTI,nonemptiness,ltl,"{""n"":5,""property"":""zero_0""}",n,5,5,0,0,0,5,9.372464028998365,9.274584168000729,9.385412566000014,0.11082839799928479
+Final cycle core @ unknown,CYCLE-ANTI,nonemptiness,ltl,"{""n"":6,""property"":""zero_0""}",n,6,5,0,0,0,5,13.33046987600028,12.94932291800069,13.362876918999973,0.41355400099928374
+Final punishment @ unknown,PUNISH-THRESHOLD,e_nash,ltl,"{""d"":2,""delta"":-1,""query"":""target""}",d,2,3,0,0,0,3,4.810759858999518,4.8081372954984545,4.91110296449915,0.10296566900069593
+Final punishment @ unknown,PUNISH-THRESHOLD,e_nash,ltl,"{""d"":2,""delta"":0,""query"":""target""}",d,2,3,0,0,0,3,2.2340868640021654,2.192006469500484,2.2494061534998764,0.05739968399939244
+Final punishment @ unknown,PUNISH-THRESHOLD,e_nash,ltl,"{""d"":2,""delta"":1,""query"":""target""}",d,2,3,0,0,0,3,2.5296483490019455,2.5128598415012675,2.6503768100010348,0.13751696849976724
+Final punishment @ unknown,PUNISH-THRESHOLD,e_nash,ltl,"{""d"":3,""delta"":0,""query"":""target""}",d,3,3,0,0,0,3,2.349277125998924,2.3285891159994208,2.3831600619996607,0.05457094600023993
+Final robot corridor @ unknown,ROBOT-CORRIDOR,a_nash,ltl,"{""m"":2,""query"":""both""}",m,2,5,0,0,0,5,1.3008955190016422,1.287978201999067,1.3251136690014391,0.037135467002372025
+Final robot corridor @ unknown,ROBOT-CORRIDOR,a_nash,ltl,"{""m"":4,""query"":""both""}",m,4,5,0,0,0,5,1.3515143349977734,1.3113951779996569,1.4677248200023314,0.15632964200267452
+Final robot corridor @ unknown,ROBOT-CORRIDOR,a_nash,ltl,"{""m"":6,""query"":""both""}",m,6,5,0,0,0,5,1.408375711998815,1.3613277270014805,1.4588913939987833,0.09756366699730279
+Final robot corridor @ unknown,ROBOT-CORRIDOR,a_nash,ltl,"{""m"":8,""query"":""both""}",m,8,5,0,0,0,5,1.3906028450001031,1.3700368589998106,1.4046676629986905,0.034630803998879855
+Final robot corridor @ unknown,ROBOT-CORRIDOR,a_nash,ltl,"{""m"":12,""query"":""both""}",m,12,5,0,0,0,5,1.586904528998275,1.5740372500004014,1.60526120799841,0.0312239579980087
+Final robot corridor @ unknown,ROBOT-CORRIDOR,a_nash,ltl,"{""m"":16,""query"":""both""}",m,16,5,0,0,0,5,1.7570581149993814,1.7289643229996727,1.7663734609996027,0.03740913799992995
+Final robot corridor @ unknown,ROBOT-CORRIDOR,a_nash,ltl,"{""m"":20,""query"":""both""}",m,20,5,0,0,0,5,1.9465875560017594,1.9371093949994247,1.9723585100000491,0.03524911500062444
+Final robot corridor @ unknown,ROBOT-CORRIDOR,a_nash,ltl,"{""m"":24,""query"":""both""}",m,24,5,0,0,0,5,2.2222331529992516,2.199876728001982,2.274009248998482,0.0741325209964998
+Final robot corridor @ unknown,ROBOT-CORRIDOR,e_nash,ltl,"{""m"":2,""query"":""both""}",m,2,5,0,0,0,5,1.3087983439982054,1.3058831340022152,1.3112276190004195,0.00534448499820428
+Final robot corridor @ unknown,ROBOT-CORRIDOR,e_nash,ltl,"{""m"":4,""query"":""both""}",m,4,5,0,0,0,5,1.3140821779998078,1.300539119001769,1.3144314019991725,0.013892282997403527
+Final robot corridor @ unknown,ROBOT-CORRIDOR,e_nash,ltl,"{""m"":6,""query"":""both""}",m,6,5,0,0,0,5,1.4394013450000784,1.3552927169985196,1.5180448819992307,0.1627521650007111
+Final robot corridor @ unknown,ROBOT-CORRIDOR,e_nash,ltl,"{""m"":8,""query"":""both""}",m,8,5,0,0,0,5,1.4203834740001184,1.4060062059979828,1.459040814999753,0.05303460900177015
+Final robot corridor @ unknown,ROBOT-CORRIDOR,e_nash,ltl,"{""m"":12,""query"":""both""}",m,12,5,0,0,0,5,1.5547356259994558,1.5105296839974471,1.6043878119999135,0.0938581280024664
+Final robot corridor @ unknown,ROBOT-CORRIDOR,e_nash,ltl,"{""m"":16,""query"":""both""}",m,16,5,0,0,0,5,1.727915399002086,1.6915348490001634,1.7344943389980472,0.04295948999788379
+Final robot corridor @ unknown,ROBOT-CORRIDOR,e_nash,ltl,"{""m"":20,""query"":""both""}",m,20,5,0,0,0,5,1.9146443409990752,1.8951617480015557,1.9479065400009858,0.05274479199943016
+Final robot corridor @ unknown,ROBOT-CORRIDOR,e_nash,ltl,"{""m"":24,""query"":""both""}",m,24,5,0,0,0,5,2.2688567400000466,2.2670677289970627,2.2917262880000635,0.024658559003000846
+Final robot corridor @ unknown,ROBOT-CORRIDOR,nonemptiness,ltl,"{""m"":2,""query"":""both""}",m,2,5,0,0,0,5,1.3064948550018016,1.303490084999794,1.3065149569993082,0.003024871999514289
+Final robot corridor @ unknown,ROBOT-CORRIDOR,nonemptiness,ltl,"{""m"":4,""query"":""both""}",m,4,5,0,0,0,5,1.342501140999957,1.3052777479970246,1.4127868610012229,0.1075091130041983
+Final robot corridor @ unknown,ROBOT-CORRIDOR,nonemptiness,ltl,"{""m"":6,""query"":""both""}",m,6,5,0,0,0,5,1.4559768330000225,1.40234153900019,1.5771220749993518,0.17478053599916166
+Final robot corridor @ unknown,ROBOT-CORRIDOR,nonemptiness,ltl,"{""m"":8,""query"":""both""}",m,8,5,0,0,0,5,1.418645555000694,1.4125137049995828,1.4656409519993758,0.05312724699979299
+Final robot corridor @ unknown,ROBOT-CORRIDOR,nonemptiness,ltl,"{""m"":12,""query"":""both""}",m,12,5,0,0,0,5,1.5340400629975193,1.517791917998693,1.5516808080028568,0.03388889000416384
+Final robot corridor @ unknown,ROBOT-CORRIDOR,nonemptiness,ltl,"{""m"":16,""query"":""both""}",m,16,5,0,0,0,5,1.724799741001334,1.7176455529988743,1.7810962030016526,0.06345065000277827
+Final robot corridor @ unknown,ROBOT-CORRIDOR,nonemptiness,ltl,"{""m"":20,""query"":""both""}",m,20,5,0,0,0,5,1.9288428649997513,1.9217344130011043,1.946643735998805,0.024909322997700656
+Final robot corridor @ unknown,ROBOT-CORRIDOR,nonemptiness,ltl,"{""m"":24,""query"":""both""}",m,24,5,0,0,0,5,2.2131184970021422,2.18677851800021,2.292088550999324,0.1053100329991139
+Final temporal @ unknown,ROBOT-CORRIDOR-SERVICE,e_nash,gr1,"{""a"":1,""g"":1,""m"":2}",m,2,5,0,0,0,5,1.295503549001296,1.2824938240009942,1.299429187001806,0.016935363000811776
+Final temporal @ unknown,ROBOT-CORRIDOR-SERVICE,e_nash,gr1,"{""a"":1,""g"":1,""m"":4}",m,4,5,0,0,0,5,1.3563869329991576,1.3008859080000548,1.3732070360019861,0.07232112800193136
+Final temporal @ unknown,ROBOT-CORRIDOR-SERVICE,e_nash,gr1,"{""a"":1,""g"":1,""m"":8}",m,8,5,0,0,0,5,1.451403263999964,1.401914427002339,1.4738607300023432,0.07194630300000426
+Final temporal @ unknown,ROBOT-CORRIDOR-SERVICE,e_nash,gr1,"{""a"":2,""g"":2,""m"":8}",m,8,5,0,0,0,5,1.3948901609983295,1.3911089630018978,1.4192882099996496,0.02817924699775176
+Final temporal @ unknown,ROBOT-CORRIDOR-SERVICE,e_nash,gr1,"{""a"":4,""g"":4,""m"":8}",m,8,5,0,0,0,5,1.4363096029992448,1.3631911480006238,1.4494716939989303,0.08628054599830648
+Final temporal @ unknown,ROBOT-CORRIDOR-SERVICE,e_nash,gr1,"{""a"":8,""g"":8,""m"":8}",m,8,5,0,0,0,5,1.4842655379979988,1.416487237002002,1.6594139730004827,0.24292673599848058
+Final temporal @ unknown,ROBOT-CORRIDOR-SERVICE,e_nash,gr1,"{""a"":1,""g"":1,""m"":12}",m,12,5,0,0,0,5,1.5703122570012056,1.513559727001848,1.6592728840005293,0.14571315699868137
+Final temporal @ unknown,ROBOT-CORRIDOR-SERVICE,e_nash,gr1,"{""a"":1,""g"":1,""m"":16}",m,16,5,0,0,0,5,1.7144369640009245,1.7017980250020628,1.7410137459992256,0.03921572099716286
+Final temporal @ unknown,ROBOT-CORRIDOR-SERVICE,e_nash,ltl,"{""a"":1,""g"":1,""m"":2}",m,2,5,0,0,0,5,1.3528295340001932,1.3439422350020322,1.3972425629981444,0.05330032799611217
+Final temporal @ unknown,ROBOT-CORRIDOR-SERVICE,e_nash,ltl,"{""a"":1,""g"":1,""m"":4}",m,4,5,0,0,0,5,1.3547928580010193,1.3478679360014212,1.35849257800146,0.010624642000038875
+Final temporal @ unknown,ROBOT-CORRIDOR-SERVICE,e_nash,ltl,"{""a"":1,""g"":1,""m"":8}",m,8,5,0,0,0,5,1.5186070249983459,1.506752889999916,1.6402508790015418,0.13349798900162568
+Final temporal @ unknown,ROBOT-CORRIDOR-SERVICE,e_nash,ltl,"{""a"":2,""g"":2,""m"":8}",m,8,5,0,0,0,5,1.5064409500009788,1.4999975099999574,1.5127318240010936,0.012734314001136227
+Final temporal @ unknown,ROBOT-CORRIDOR-SERVICE,e_nash,ltl,"{""a"":4,""g"":4,""m"":8}",m,8,5,0,0,0,5,1.7162631229984981,1.6743116729994654,1.8416889760010235,0.16737730300155818
+Final temporal @ unknown,ROBOT-CORRIDOR-SERVICE,e_nash,ltl,"{""a"":8,""g"":8,""m"":8}",m,8,5,0,0,0,5,177.25445677399694,175.64033785500214,179.86139776399796,4.221059908995812
+Final temporal @ unknown,ROBOT-CORRIDOR-SERVICE,e_nash,ltl,"{""a"":1,""g"":1,""m"":12}",m,12,5,0,0,0,5,1.6588208470020618,1.6184658329984813,1.660426398000709,0.04196056500222767
+Final temporal @ unknown,ROBOT-CORRIDOR-SERVICE,e_nash,ltl,"{""a"":1,""g"":1,""m"":16}",m,16,5,0,0,0,5,1.891454109998449,1.8650594829996407,1.9414913239997986,0.07643184100015787

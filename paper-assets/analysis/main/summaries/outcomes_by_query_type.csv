@@ -1,0 +1,13 @@
+baseline,query_type,true,false,timeout,no_oracle,error,mismatch,total
+Final charge share @ unknown,nonemptiness,0,0,0,9,0,0,9
+Final cycle boundary @ unknown,a_nash,0,0,2,0,0,0,2
+Final cycle boundary @ unknown,e_nash,0,0,2,0,0,0,2
+Final cycle boundary @ unknown,nonemptiness,0,0,2,0,0,0,2
+Final cycle core @ unknown,a_nash,10,15,0,0,0,0,25
+Final cycle core @ unknown,e_nash,15,10,0,0,0,0,25
+Final cycle core @ unknown,nonemptiness,15,10,0,0,0,0,25
+Final punishment @ unknown,e_nash,9,3,0,0,0,0,12
+Final robot corridor @ unknown,a_nash,0,40,0,0,0,0,40
+Final robot corridor @ unknown,e_nash,40,0,0,0,0,0,40
+Final robot corridor @ unknown,nonemptiness,40,0,0,0,0,0,40
+Final temporal @ unknown,e_nash,80,0,0,0,0,0,80

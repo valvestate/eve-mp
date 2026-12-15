@@ -58,7 +58,7 @@ def axis_style(axis, title, xlabel, limits, ticks):
     axis.tick_params(direction='out', labelsize=8)
 
 
-def plot_series(axis, rows, name, show_iqr=False):
+def plot_series(axis, rows, name, show_iqr=False, show_partial=True):
     label, color, marker = STYLES[name]
     x = [r['x'] for r in rows]
     y = [r[f'{name}_median'] for r in rows]
@@ -71,7 +71,7 @@ def plot_series(axis, rows, name, show_iqr=False):
     else:
         axis.plot(x, y, **style)
     for row in rows:
-        if math.isfinite(row[f'{name}_partial']):
+        if show_partial and math.isfinite(row[f'{name}_partial']):
             axis.plot(row['x'], row[f'{name}_partial'], marker=marker,
                       markersize=4, markerfacecolor='white', markeredgecolor=color,
                       linestyle='none', zorder=4)
@@ -137,17 +137,19 @@ def temporal(data_dir, output_dir, formats, show_iqr=False):
     axes[0].set_ylabel('Time (s)')
     for name in series:
         plot_series(axes[0], arena, name, show_iqr)
-        plot_series(axes[1], formula, name, show_iqr)
+        plot_series(axes[1], formula, name, show_iqr, show_partial=False)
     for row in formula:
-        if math.isfinite(row['ltl_partial']):
-            completed, total = int(row['ltl_completed']), int(row['ltl_total'])
-            axes[1].annotate(f'LTL: {completed}/{total} completed;\n{total-completed}/{total} timed out',
-                             (row['x'], row['ltl_partial']), xytext=(-10, -29),
-                             textcoords='offset points', ha='right', fontsize=7.5)
-            axes[1].annotate(f"GR(1): {int(row['gr1_completed'])}/{int(row['gr1_total'])} completed",
-                             (row['x'], row['gr1_median']), xytext=(-10, 12),
-                             textcoords='offset points', ha='right', fontsize=7.5,
-                             color=STYLES['gr1'][1])
+        if all(row[f'{name}_completed'] == row[f'{name}_total'] for name in series):
+            continue
+        axes[1].axvspan(row['x'] - 0.5, row['x'] + 0.5, color='#eeeeee', zorder=0)
+        counts = '\n'.join(
+            f"{STYLES[name][0]}: {int(row[f'{name}_completed'])}/{int(row[f'{name}_total'])}"
+            for name in series
+        )
+        axes[1].annotate(f'Completed in 300 s\n{counts}',
+                         (row['x'], 0.60), xycoords=('data', 'axes fraction'),
+                         xytext=(-9, 0), textcoords='offset points',
+                         ha='right', va='center', fontsize=7.5)
     legend(fig, series)
     save(fig, output_dir, 'temporal', formats)
 

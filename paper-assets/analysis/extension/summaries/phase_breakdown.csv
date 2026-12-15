@@ -1,0 +1,6 @@
+baseline,benchmark_family,query_type,temporal_mode,benchmark_parameters,phase,runs,median_seconds,q1_seconds,q3_seconds,iqr_seconds
+Final temporal ext 16 16 @ unknown,ROBOT-CORRIDOR-SERVICE,e_nash,gr1,"{""a"":16,""g"":16,""m"":16}",model_construction,5,0.31549273500058916,0.31435740800225176,0.3193196310021449,0.004962222999893129
+Final temporal ext 16 16 @ unknown,ROBOT-CORRIDOR-SERVICE,e_nash,gr1,"{""a"":16,""g"":16,""m"":16}",punishment_value,5,0.08427303300049971,0.08275547700031893,0.08485167899925727,0.0020962019989383407
+Final temporal ext 16 16 @ unknown,ROBOT-CORRIDOR-SERVICE,e_nash,gr1,"{""a"":16,""g"":16,""m"":16}",z_security_gz,5,0.002858554998965701,0.0028469110002333764,0.0028732400023727678,2.6329002139391378e-05
+Final temporal ext 16 16 @ unknown,ROBOT-CORRIDOR-SERVICE,e_nash,gr1,"{""a"":16,""g"":16,""m"":16}",checker_total,5,0.5986174259996915,0.5907961760021863,0.5986523110004782,0.007856134998291964
+Final temporal ext 16 16 @ unknown,ROBOT-CORRIDOR-SERVICE,e_nash,gr1,"{""a"":16,""g"":16,""m"":16}",residual,5,0.0008199630028684624,0.0008066329974099062,0.000823709004180273,1.7076006770366803e-05

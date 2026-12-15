@@ -1,0 +1,18 @@
+\begin{table}[!ht]
+\centering
+\caption{E-Nash with and without the LP stage of Algorithm~\ref{alg:closed-walk}: median times in seconds over five runs. SERVICE is ROBOT-CORRIDOR-SERVICE; without the LP, one of its five runs completed, and its closed-walk time is that of this run.}
+\label{tab:ablation}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcrrrr}
+\hline
+ & & \multicolumn{2}{c}{Whole run} & \multicolumn{2}{c}{Closed walks}\\
+Instance & Answer & LP+Z3 & Z3 & LP+Z3 & Z3\\
+\hline
+CYCLE-ANTI ($n=4$) & YES & 1.43 & 4.73 & 0.02 & 3.21\\
+CYCLE-ANTI ($n=5$) & NO & 55.66 & 52.02 & 53.06 & 49.64\\
+ROBOT-CORRIDOR ($m=8$) & YES & 1.56 & 5.53 & 0.02 & 4.04\\
+SERVICE ($m=a=g=8$), LTL & YES & 175.75 & Timeout & 0.29 & 128.66\\
+\hline
+\end{tabular}
+\end{table}

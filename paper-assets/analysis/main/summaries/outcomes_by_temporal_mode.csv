@@ -1,0 +1,8 @@
+baseline,temporal_mode,true,false,timeout,no_oracle,error,mismatch,total
+Final charge share @ unknown,ltl,0,0,0,9,0,0,9
+Final cycle boundary @ unknown,ltl,0,0,6,0,0,0,6
+Final cycle core @ unknown,ltl,40,35,0,0,0,0,75
+Final punishment @ unknown,ltl,9,3,0,0,0,0,12
+Final robot corridor @ unknown,ltl,80,40,0,0,0,0,120
+Final temporal @ unknown,gr1,40,0,0,0,0,0,40
+Final temporal @ unknown,ltl,40,0,0,0,0,0,40

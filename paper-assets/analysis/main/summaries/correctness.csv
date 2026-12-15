@@ -1,0 +1,11 @@
+baseline,expected_result,observed_result,oracle_match,count
+Final charge share @ unknown,unknown,true,unknown,9
+Final cycle boundary @ unknown,false,unknown,unknown,3
+Final cycle boundary @ unknown,true,unknown,unknown,3
+Final cycle core @ unknown,false,false,true,35
+Final cycle core @ unknown,true,true,true,40
+Final punishment @ unknown,false,false,true,3
+Final punishment @ unknown,true,true,true,9
+Final robot corridor @ unknown,false,false,true,40
+Final robot corridor @ unknown,true,true,true,80
+Final temporal @ unknown,true,true,true,80

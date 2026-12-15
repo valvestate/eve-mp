@@ -31,14 +31,14 @@ from sweep.build_review_manifests import MANIFESTS, SRC, _write_manifest, _write
 FIXTURES = os.path.join("experiments", "praline_v1")
 EXAMPLES = ("power_control_22.game", "medium_access_21.game", "power_control.game", "medium_access.game")
 # 2-player scaling: constants beyond Praline's own example, chosen from an
-# untimed probe (outputs/praline_probe_untimed/, see PRALINE-REPORT.md):
+# untimed probe (outputs/praline_probe_untimed/, see docs/PRALINE-REPORT.md):
 # power control completes at levelMax 4 (~35 s) and times out at 5; medium
 # access fails fast at every probed energy (see the report), so it is run
 # up to energy 6.
 SCALING = {POWER: range(3, 6), MEDIUM: range(2, 7)}
 REPS = 5
 # Instances the probe showed to hit the 300 s timeout get 1 measured
-# repetition per query instead of 5 (decision recorded in PRALINE-REPORT.md).
+# repetition per query instead of 5 (decision recorded in docs/PRALINE-REPORT.md).
 ONE_REP = {(POWER, 2, 5), (POWER, 3, 5), (MEDIUM, 3, 2)}
 
 

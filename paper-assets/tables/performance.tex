@@ -1,0 +1,21 @@
+\begin{table}[tb]
+\centering
+\caption{Arena sizes and median times in seconds for selected main-suite instances. All queries are E-Nash except CHARGE-SHARE (Non-Emptiness), and PUNISH-THRESHOLD uses $\delta=0$. Model covers parsing, arena construction and export of restricted arenas, Punish.\ the punishment values, and the temporal check also automaton translation and product construction for LTL. The largest phase median in each row is in bold. The total includes process startup.}
+\label{tab:performance}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{lrrrrrrr}
+\hline
+Instance & Players & States & Trans. & Model & Punish. & \shortstack{Temporal\\check} & Total\\
+\hline
+CYCLE-ANTI ($n=4$) & 4 & 16 & 256 & 0.02 & 0.05 & \textbf{0.62} & 1.40\\
+CYCLE-ANTI ($n=5$) & 5 & 32 & 1024 & 0.15 & 0.57 & \textbf{53.15} & 54.59\\
+CYCLE-ANTI ($n=6$) & 6 & 64 & 4096 & 1.11 & \textbf{9.03} & 1.40 & 13.10\\
+ROBOT-CORR.\ ($m=8$) & 2 & 40 & 160 & 0.09 & 0.03 & \textbf{0.61} & 1.42\\
+ROBOT-CORR.\ ($m=24$) & 2 & 120 & 480 & \textbf{0.71} & 0.20 & 0.67 & 2.27\\
+PUNISH-THR.\ ($d=2$) & 2 & 25 & 1600 & 0.20 & 0.33 & \textbf{0.66} & 2.23\\
+PUNISH-THR.\ ($d=3$) & 2 & 31 & 1984 & 0.25 & 0.42 & \textbf{0.61} & 2.35\\
+CHARGE-SHARE ($b=3$) & 2 & 64 & 256 & 0.06 & \textbf{7.43} & 0.69 & 9.00\\
+\hline
+\end{tabular}
+\end{table}

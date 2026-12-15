@@ -157,7 +157,7 @@ published values. Per-instance values:
 * `praline_scaling_v1`: the 2-player files with the constant raised
   (power control levelMax 3, 4, 5; medium access energy
   2–6). The range was chosen after a short untimed probe
-  (`outputs/praline_probe_untimed/`, reported in PRALINE-REPORT.md).
+  (`outputs/praline_probe_untimed/`, reported in PRALINE-REPORT.md in this folder).
 * Repetitions: 5 per query, except 1 per query for the three instances the
   probe showed to time out (power control 2 players levelMax 5, both 3-player
   examples); decided with the user before the runs.
