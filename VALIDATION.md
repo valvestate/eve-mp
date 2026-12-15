@@ -40,10 +40,10 @@ answer) are superseded; its development records remain in
   carries `\newedit` markup.
 * The seven figure-data CSVs equal the paper's (row by row; the paper's
   files also match byte for byte apart from line endings).
-* Claims: 73 numbers checked, 70 match (72 when the generated PRALINE models
-  are present), 1 known deviation (App. E, "at least 0.6 seconds starting the
-  temporal checker": the per-query medians start at 0.55 s), 2 not checked
-  without the generated models (their sizes, 7.3 MB and 81 MB, were checked
+* Claims: 73 numbers checked against the revised wording of App. D, App. E
+  and Sect. 4.3 ("at most 0.10 s", "about 0.6 seconds", "10.3--11.6"): all 73
+  match when the generated PRALINE models are present; without them 71 match
+  and 2 are not checked (their sizes, 7.3 MB and 81 MB, were checked
   against the regenerated files: 7,269,954 and 81,377,730 bytes).
 * With `--plots`, inside the existing image `eve-mp:v4` with the branch
   bind-mounted: both figures render. They match the paper's PNG previews

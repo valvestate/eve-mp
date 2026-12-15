@@ -14,7 +14,10 @@ experiments themselves.
 The artifact consists of:
 
 * this repository (source, models, scripts, and the paper's tables and
-  figures under `paper-assets/`);
+  figures under `paper-assets/`). In the submitted zip it is
+  `eve-mp-source-v1.0-cav2027.tar.gz`; the Docker image already contains it
+  under `/opt/eve-mp`, so the commands below need only the image and the
+  records;
 * `eve-mp-records-cav2027.tar.gz`: the records of the runs behind the
   paper (4.6 MB, 60 MB extracted). Extract it in the repository root, which
   creates `records/`;
@@ -56,7 +59,7 @@ Licence: GNU GPL v3 (`LICENSE`); third-party notices in `NOTICE.md`.
 | Table 5 `tab:charge-enash` | Reproduced | 1; rerun 2-3 | `paper-assets/tables/charging.tex` |
 | Table 6 `tab:performance` | Reproduced | 1; rerun 2-3 | `paper-assets/tables/performance.tex` |
 | CHARGE-SHARE equilibrium certificate (Sect. 4.4) | Reproduced | 1 | `charging-certificate.json` |
-| Numbers quoted in Sects. 1, 4, 5 and the appendices | Reproduced, one deviation (see below) | 1; rerun 2-3 | `claims/claims.md` |
+| Numbers quoted in Sects. 1, 4, 5 and the appendices | Reproduced | 1; rerun 2-3 | `claims/claims.md` |
 | Table 7 `tab:gr1-validation` (App. C) | Reproduced (answers) | 1; rerun 2-3 | `claims/claims.md` |
 | Witness export and check (App. D) | Reproduced | 1; rerun 2-3 | `claims/claims.md` |
 | Table 8 `tab:praline` (App. E) | Reproduced from the records; rerunning the PRALINE column needs a PRALINE image | 1; rerun 2-3 | `paper-assets/tables/praline.tex` |
@@ -75,7 +78,7 @@ match, and the trends should match the paper.
 Run these from the directory that holds this README and the records archive:
 
 ```sh
-gunzip -c eve-mp-image-cav2027.tar.gz | docker load      # about 1 minute
+gunzip -c eve-mp-image-cav2027.tar.gz | docker load      # about 20 s
 tar -xzf eve-mp-records-cav2027.tar.gz                    # creates records/
 mkdir -p outputs
 alias evemp='docker run --rm --network none --user "$(id -u):$(id -g)" -e MPLCONFIGDIR=/tmp/mpl \
@@ -100,15 +103,14 @@ Verified extension: 10 measured runs, outcomes timeout=5, true=5; all CSV result
 Verified the analytical CHARGE-SHARE certificate (charging-certificate.json).
 ...
 Verified 7 tables (byte for byte) and 7 figure-data CSVs.
-Claims: 70 ok, 0 failed, 1 known deviations, 2 not checked (of 73); see /opt/eve-mp/outputs/paper/claims/claims.md
-  deviation app.praline.checker_startup: paper '0.6', recomputed '0.55' (...)
+Claims: 71 ok, 0 failed, 0 known deviations, 2 not checked (of 73); see /opt/eve-mp/outputs/paper/claims/claims.md
 Rendered results.pdf
 ...
 All paper tables, figure data and quoted numbers reproduced. Results: /opt/eve-mp/outputs/paper
 ```
 
-The three smoke runs take 1.3 s (E-Nash YES, direct GR(1)), 1.6 s (E-Nash
-YES, LTL) and 4.6 s (E-Nash NO) on the paper's laptop. The two claims "not
+The three smoke runs take about 1.5 s (E-Nash YES, direct GR(1)), 1.6 s
+(E-Nash YES, LTL) and 5 s (E-Nash NO) on the paper's laptop. The two claims "not
 checked" are the sizes of two generated input models, which exist only after
 `scripts/make_praline_models.sh` has run. If something fails, please include
 the console output in your review.
@@ -152,9 +154,11 @@ evemp bash scripts/run_paper_experiments.sh outputs/rerun full     # 6.5 h, 12 G
 
 The script reruns every EVE-MP batch with the paper's settings (timeout
 300 s, no warmup, the same repetitions and seeds). It writes the new records
-in the layout of `records/`. Before the first run, it generates the 24
-three-player PRALINE models (7-81 MB each, not in git, about 1 minute) and
-checks them against their recorded hashes.
+in the layout of `records/`. It first generates the 24 three-player PRALINE
+models (7-81 MB each, not in git) and checks them against their recorded
+hashes. The models are written inside the container, which `--rm` discards,
+so every call of the script regenerates them (about 30 s); naming several
+batches in one call pays this once.
 
 `laptop` leaves out the three-player PRALINE extension (levels 6-8), which
 alone takes 2.7 h and up to 8.2 GiB of memory. On a laptop half as fast as
@@ -169,7 +173,7 @@ Time per batch, summed from the records (paper's laptop; a timeout counts as
 | `main/final_cycle_core_v1` | 75 | 10 min | Tables 3, 6; Fig. 4(b) |
 | `main/final_cycle_boundary_v1` | 6 | 30 min (all time out) | Table 3; Fig. 4(b) |
 | `main/final_robot_corridor_v1` | 120 | 3 min | Tables 3, 6; Fig. 5(b) |
-| `main/final_punishment_v1` | 12 | 1 min | Tables 3, 6 |
+| `main/final_punishment_v1` | 12 | 1.5 min | Tables 3, 6 |
 | `main/final_charge_share_v1` | 9 | 2 min | Tables 3, 5, 6; Fig. 5(c) |
 | `main/final_temporal_v1` | 80 | 17 min | Tables 2, 3; Figs. 4(a), 5(a) |
 | `main/charge_share_enash_both_work_v1` | 6 | 1 min | Tables 3, 5 |
@@ -219,12 +223,6 @@ paper's by eye.
   and trends must match. Runs close to the 300 s limit can flip between
   completing and timing out: the smt-only ablation run on the service
   instance (Table 9: 1 of 5 runs completed, in 294 s) and CHARGE-SHARE b = 7.
-* **One sentence of App. E**, "at least 0.6 seconds starting the temporal
-  checker", is not supported as worded. The temporal-check phase, start-up
-  included, has per-query medians from 0.55 s. The check reports it as a
-  deviation. Two other numbers match only after the paper's own rounding of
-  already-rounded values (11.7 for 11.648 s, and 0.11 for 0.104 s); see
-  `docs/paper-mapping.md`.
 * **Host description** (CPU, RAM and OS of the paper's laptop) is recorded
   in `records/environment/` and the `RUN-RECORD.md` files, not recomputed.
 
