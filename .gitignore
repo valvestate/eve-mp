@@ -2,6 +2,9 @@ __pycache__/
 *.py[cod]
 automaton_*.hoa
 outputs/
+# Experiment records: shipped as the separate archive eve-mp-records-cav2027.tar.gz
+# (Zenodo); extract it here to create records/.
+records/
 .venv/
 .env
 .DS_Store
