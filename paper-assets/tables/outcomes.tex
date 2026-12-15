@@ -1,20 +1,22 @@
 \begin{table}[!htbp]
 \centering
-\caption{Correctness coverage of the main suite. Every completed verdict with a prespecified expected answer agrees. Matched, Analytical and Unsolved count configurations; Analytical denotes completed CHARGE-SHARE cases supported by the separate construction. The last column counts completed/attempted runs.}
+\caption{Benchmark coverage and outcomes. A configuration fixes the model, query and temporal mode. N, E and A denote Non-Emptiness, E-Nash and A-Nash. The last three columns count runs. Matched counts completed runs that returned the answer fixed before the experiment. No expected answer counts completed runs for which no answer was fixed in advance.}
 \label{tab:final-outcomes}
 \small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrrrr}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{p{3.55cm}crrrrr}
 \hline
-Family & Matched & Analytical & Unsolved & \shortstack{Completed\\runs}\\
+Benchmark & Query & Config. & \shortstack{Runs per\\config.} & Matched & \shortstack{No expected\\answer} & \shortstack{Timed\\out}\\
 \hline
-CYCLE-ANTI & 15 & 0 & 6 & 75/81\\
-ROBOT-CORRIDOR & 24 & 0 & 0 & 120/120\\
-PUNISH-THRESHOLD & 4 & 0 & 0 & 12/12\\
-CHARGE-SHARE & 0 & 3 & 0 & 9/9\\
-ROBOT-CORRIDOR-SERVICE & 16 & 0 & 0 & 80/80\\
+CYCLE-ANTI ($n=2$--$6$) & N/E/A & 15 & 5 & 75 & 0 & 0\\
+CYCLE-ANTI ($n=7,8$) & N/E/A & 6 & 1 & 0 & 0 & 6\\
+ROBOT-CORRIDOR & N/E/A & 24 & 5 & 120 & 0 & 0\\
+PUNISH-THRESHOLD & E & 4 & 3 & 12 & 0 & 0\\
+CHARGE-SHARE & N & 3 & 3 & 0 & 9 & 0\\
+ROBOT-CORRIDOR-SERVICE & E & 18 & 5 & 85 & 0 & 5\\
+CHARGE-SHARE & E & 2 & 3 & 6 & 0 & 0\\
 \hline
-Total & 59 & 3 & 6 & 296/302\\
+Total &  & 72 &  & 298 & 9 & 11\\
 \hline
 \end{tabular}
 \end{table}

@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Arena sizes, answers and median wall-clock times for CHARGE-SHARE. The expected E-Nash answer was YES at both capacities. No answer was fixed in advance for A-Nash.}
+\label{tab:charge-enash}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrrllrr}
+\hline
+$b$ & States & Transitions & Query & Result & Median (s) & Completed\\
+\hline
+2 & 36 & 144 & E-Nash & YES & 1.61 & 3/3\\
+3 & 64 & 256 & E-Nash & YES & 9.08 & 3/3\\
+2 & 36 & 144 & A-Nash & YES & 2.35 & 3/3\\
+3 & 64 & 256 & A-Nash & YES & 10.01 & 3/3\\
+\hline
+2 & 36 & 144 & Non-Emptiness & YES & 1.63 & 3/3\\
+3 & 64 & 256 & Non-Emptiness & YES & 9.00 & 3/3\\
+4 & 100 & 400 & Non-Emptiness & YES & 27.55 & 3/3\\
+\hline
+\end{tabular}
+\end{table}

@@ -1,0 +1,7 @@
+baseline,benchmark_family,true,false,timeout,no_oracle,error,mismatch,total
+Final charge share @ unknown,CHARGE-SHARE,0,0,0,9,0,0,9
+Final cycle boundary @ unknown,CYCLE-ANTI,0,0,6,0,0,0,6
+Final cycle core @ unknown,CYCLE-ANTI,40,35,0,0,0,0,75
+Final punishment @ unknown,PUNISH-THRESHOLD,9,3,0,0,0,0,12
+Final robot corridor @ unknown,ROBOT-CORRIDOR,80,40,0,0,0,0,120
+Final temporal @ unknown,ROBOT-CORRIDOR-SERVICE,80,0,0,0,0,0,80

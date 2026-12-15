@@ -1,8 +1,0 @@
-baseline,benchmark_family,true,false,timeout,no_oracle,error,mismatch,total
-Final charge share @ f0caebc661a2,CHARGE-SHARE,0,0,3,6,0,0,9
-Final cycle boundary @ f0caebc661a2,CYCLE-ANTI,0,0,6,0,0,0,6
-Final cycle core @ f0caebc661a2,CYCLE-ANTI,40,35,0,0,0,0,75
-Final punishment @ f0caebc661a2,PUNISH-THRESHOLD,9,3,0,0,0,0,12
-Final robot corridor @ f0caebc661a2,ROBOT-CORRIDOR,80,40,0,0,0,0,120
-Final temporal @ f0caebc661a2,ROBOT-CORRIDOR-SERVICE,75,0,0,0,0,0,75
-Final temporal LTL service 8-8 rerun @ d265490e59d5,ROBOT-CORRIDOR-SERVICE,1,0,4,0,0,0,5
