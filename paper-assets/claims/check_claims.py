@@ -248,9 +248,9 @@ def praline_claims(c, records):
                   "running time (smallest share)", 90, f"{100 * min(share):.1f}", "gt")
 
 
-def input_size_claims(c):
+def input_size_claims(c, repository):
     """Sizes of input files: checked if the files are present (the 3-player models are regenerated)."""
-    base = ROOT / "eve-py" / "src" / "experiments"
+    base = repository / "eve-py" / "src" / "experiments"
     for cid, text, printed, path, unit in (
             ("app.praline.size.medium5", "4.5 KB for the medium-access game with five states", "4.5",
              base / "praline_v1" / "praline_medium_access_2p_E1__ne.rml", 1e3),
@@ -266,7 +266,7 @@ def input_size_claims(c):
         else:
             c.items.append({"id": cid, "where": "Sect. 4.3 / App. E", "text": text, "printed": printed,
                             "computed": "not checked", "check": "input", "status": "not checked",
-                            "note": f"input model {path.relative_to(ROOT)} is not in git; regenerate it "
+                            "note": f"input model {path.relative_to(repository)} is not in git; regenerate it "
                                     "(see PRALINE-REPORT.md section 10) to check its size"})
 
 
@@ -382,6 +382,8 @@ def main():
     parser.add_argument("--records", type=Path, default=ROOT / "records")
     parser.add_argument("--analysis-dir", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--repository", type=Path, default=ROOT,
+                        help="repository root, for the sizes of the input models (default: two levels up)")
     args = parser.parse_args()
     c = Claims()
     evaluation(c, args.records, args.analysis_dir)
@@ -390,7 +392,7 @@ def main():
     scalability_claims(c, args.records, args.analysis_dir)
     ablation_claims(c, args.records)
     witness_claims(c, args.records)
-    input_size_claims(c)
+    input_size_claims(c, args.repository)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     (args.output_dir / "claims.json").write_text(json.dumps(c.items, indent=1) + "\n", encoding="utf-8")
     lines = ["| Claim | Where | Paper | Recomputed | Check | Result |", "|---|---|---|---|---|---|"]

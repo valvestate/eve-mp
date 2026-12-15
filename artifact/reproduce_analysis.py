@@ -47,7 +47,7 @@ def rows(path):
 
 
 def snapshot_tree(directory):
-    if (ROOT / ".git").exists():
+    if (ROOT / ".git").exists() and shutil.which("git"):
         archive = subprocess.run(["git", "-C", str(ROOT), "-c", "core.autocrlf=false",
                                   "archive", "--format=tar", "HEAD"],
                                  check=True, stdout=subprocess.PIPE).stdout
@@ -55,7 +55,7 @@ def snapshot_tree(directory):
             source.extractall(directory, filter="data")
     else:
         shutil.copytree(ROOT, directory, dirs_exist_ok=True,
-                        ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "records", "outputs"))
+                        ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "records", "outputs", ".git"))
 
 
 def analyse(snapshot, records, name, output):

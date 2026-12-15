@@ -29,8 +29,10 @@ FIGURE_DATA = ("temporal_formula", "cycle", "temporal_arena", "corridor", "corri
 FIGURES = ("results", "appendix")
 
 
-def run(*arguments, cwd=ROOT):
-    subprocess.run([sys.executable, *map(str, arguments)], cwd=cwd, check=True)
+def run(*arguments, cwd=ROOT, quiet=False):
+    sys.stdout.flush()
+    subprocess.run([sys.executable, *map(str, arguments)], cwd=cwd, check=True,
+                   stdout=subprocess.DEVNULL if quiet else None)
 
 
 def csv_rows(path):
@@ -67,7 +69,8 @@ def main():
     output.mkdir(parents=True)
 
     run(ROOT / "artifact/reproduce_analysis.py", "--records", records, "--output-dir", output / "analysis")
-    run(ROOT / "artifact/validate_charge_share.py", "--output", output / "charging-certificate.json")
+    run(ROOT / "artifact/validate_charge_share.py", "--output", output / "charging-certificate.json", quiet=True)
+    print("Verified the analytical CHARGE-SHARE certificate (charging-certificate.json).")
 
     assets = output / "paper-assets"
     shutil.copytree(ROOT / "paper-assets", assets, ignore=shutil.ignore_patterns("__pycache__"))
@@ -85,9 +88,10 @@ def main():
             raise AssertionError(f"Figure data {name}.csv differs from paper-assets/figures/{name}.csv")
     print(f"Verified {len(TABLES)} tables (byte for byte) and {len(FIGURE_DATA)} figure-data CSVs.")
 
+    sys.stdout.flush()
     claims = subprocess.run([sys.executable, str(assets / "claims/check_claims.py"), "--records", str(records),
-                             "--analysis-dir", str(output / "analysis"), "--output-dir", str(output / "claims")],
-                            cwd=ROOT)
+                             "--analysis-dir", str(output / "analysis"), "--output-dir", str(output / "claims"),
+                             "--repository", str(ROOT)], cwd=ROOT)
     if claims.returncode:
         raise AssertionError("A number quoted in the paper was not reproduced; see claims/claims.md")
 
