@@ -4,5 +4,7 @@ __pycache__/
 *.tar
 *.tar.gz
 .git/
+# Records archive extracted for reproduction; shipped separately, never in the image
+records/
 # Generated three-player PRALINE models (up to 81 MB each; scripts/make_praline_models.sh)
 eve-py/src/experiments/praline_v1/praline_power_control_3p_L[5-8]__*.rml
