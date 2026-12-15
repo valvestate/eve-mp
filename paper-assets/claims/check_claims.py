@@ -267,7 +267,7 @@ def input_size_claims(c, repository):
             c.items.append({"id": cid, "where": "Sect. 4.3 / App. E", "text": text, "printed": printed,
                             "computed": "not checked", "check": "input", "status": "not checked",
                             "note": f"input model {path.relative_to(repository)} is not in git; regenerate it "
-                                    "(see PRALINE-REPORT.md section 10) to check its size"})
+                                    "(see docs/PRALINE-REPORT.md section 10) to check its size"})
 
 
 def charging_claims(c, records, analysis):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tables for PRALINE-REPORT.md: Praline vs two EVE-MP versions.
+"""Tables for docs/PRALINE-REPORT.md: Praline vs two EVE-MP versions.
 
     python3 scripts/praline_analyze.py [OUT_DIR]      (default outputs/praline_report)
 

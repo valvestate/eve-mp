@@ -30,3 +30,23 @@ find the new ones (for example, `git rev-parse 59758ab` in
 | `e3993147ceca74cfd78aeffc9f01e0f20093ff90` | `001a250bf5c60996cb1a95184c939b63de6604fa` | generate_tables.py: accept CHARGE-SHARE b=4 as a completed no-oracle configuration |
 | `696f0740c24cbd4f835e3d3ccfaa58e16c87a42f` | `264cb864e9e37d6e25419b8719ad4644099504da` | paper-assets/tables: regenerate from rerun-opt records |
 | `03b30166dd81b480d6546a64160a1fbe754f673a` | `c25f4c40c6884f8d2faa10daad60009b85430725` | MANIFEST.sha256: refresh |
+
+## Input commits cited by the run records
+
+The `RUN-RECORD.md` files of the records archive (`records/`) and the rerun
+report cite three input commits of the local branch `rerun-opt-records` as it
+was during the runs (5-6 December 2026). That branch was rebased before it was
+published, and the 24 generated three-player PRALINE power-control models
+(`eve-py/src/experiments/praline_v1/praline_power_control_3p_L[5-8]__*.rml`,
+7-81 MB each) were dropped from the history; they are now regenerated and
+checked against `GENERATED.sha256` (see `docs/PRALINE-REPORT.md`, section 10).
+Apart from those models, each cited commit has the same tree as the published
+commit below.
+
+| Cited in the records | Published | Files that differ |
+|---|---|---|
+| `b9b772cf5289f284a85f6fe937c4237babd2cc06` | `ddf7af245cce8118868650ddb3a10afd82d74327` | the 6 models `3p_L5__*.rml` |
+| `d55d987f1d796d2531a3313fa1f08e0a87ddf025` | `778f41b38ac14a5c459e6af5b34f79426b8612a9` | the 6 models `3p_L5__*.rml` |
+| `3f32bb565c0f6a1bb88887504c21f894fae51aa8` | `6bf77dae540db7d08da479219eb82fd4ac894a4b` | the 24 models `3p_L[5-8]__*.rml` |
+
+The solver code of all records is `59758ab`, published as `04c7f7a`.
