@@ -197,11 +197,10 @@ def praline_claims(c, records):
     c.add("praline.two_player_max", "Sect. 4.3", "On the two-player games, a query took at most 3.4 seconds",
           "3.4", f1(max(two)))
     three = [q for q in queries.values() if q["game"] == ("Power", 3, 5)]
-    c.add("praline.3p.model_high", "Sect. 4.3", "building the arena took 10.3--11.7 (upper end) of the seconds "
-          "of a query", "11.7", f"{max(q['model'] for q in three):.3f}", "approx", 0.06,
-          note="The text rounds the table value 11.65 (Table tab:praline-results) up to 11.7; "
-               "the unrounded value is below 11.65.")
-    c.add("praline.3p.model", "Sect. 4.3", "building the arena took 10.3--11.7 of the 13.5--14.7 seconds of a query "
+    c.add("praline.3p.model_high", "Sect. 4.3", "building the arena took 10.3--11.6 (upper end) of the seconds "
+          "of a query", "11.6", f1(max(q["model"] for q in three)),
+          note="Largest per-query median 11.648 s, shown as 11.65 in Table tab:praline-results.")
+    c.add("praline.3p.model", "Sect. 4.3", "building the arena took 10.3--11.6 of the 13.5--14.7 seconds of a query "
           "(lower end and total)", "10.3, 13.5--14.7",
           f"{f1(min(q['model'] for q in three))}, {span([q['total'] for q in three], f1)}")
     c.add("praline.3p.solve", "Sect. 4.3", "against 2.1--2.6 seconds for solving it", "2.1--2.6",
@@ -213,10 +212,10 @@ def praline_claims(c, records):
     c.add("app.praline.python_startup", "App. E", "about 0.7 seconds starting Python and loading its libraries "
           "(median outer minus in-process time)", "0.7", f1(median(startup)), "approx", 0.05)
     checker = [median(r["profiling_v1"]["phases_s"]["checker_total"] for r in q["rows"]) for q in queries.values()]
-    c.add("app.praline.checker_startup", "App. E", "at least 0.6 seconds starting the temporal checker "
-          "(smallest temporal-check median)", 0.6, f2(min(checker)), "ge",
-          deviation="Not supported as worded: the temporal-check phase, which includes starting the checker, has "
-                    "per-query medians from 0.55 s (single runs from 0.535 s). The statement holds as 'about 0.6 s'.")
+    c.add("app.praline.checker_startup", "App. E", "about 0.6 seconds starting the temporal checker "
+          "(smallest temporal-check median)", "0.6", f1(min(checker)),
+          note=f"The temporal-check phase, which includes starting the checker, has per-query medians "
+               f"from {min(checker):.3f} s.")
     medium5 = [q for q in queries.values() if q["game"] == ("Medium", 2, 1)]
     c.add("app.praline.medium5_total", "App. E", "on the medium-access game with five states, a query takes 1.2 seconds",
           "1.2", f1(median(q["total"] for q in medium5)))
@@ -371,11 +370,9 @@ def witness_claims(c, records):
             gaps.append(abs(median(outer(rows)) - median(outer(plain))))
     c.add("witness.instances", "App. D", "On three instances, run three times each with and without export",
           "3", len(gaps))
-    c.add("witness.overhead", "App. D", "the medians differed by at most 0.11 seconds", "0.11",
-          f"{max(gaps):.4f}", "le",
-          note="Unrounded difference 0.1038 s (2.1471 - 2.0433 on PUNISH-THRESHOLD d=2); the text subtracts "
-               "the rounded medians 2.15 - 2.04.")
-
+    c.add("witness.overhead", "App. D", "the medians differed by at most 0.10 seconds", "0.10",
+          f"{max(gaps):.2f}",
+          note=f"Largest difference of medians {max(gaps):.4f} s (PUNISH-THRESHOLD d=2).")
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
